@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Agora</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="splash-features.css">
+    <link rel="modulepreload" href="splash.js">
+  </head>
+  <body class="page-splash">
+    <main id="splash" class="splash" aria-busy="true">
+      <div class="splash-body f-splash-body">
+        <div class="splash-head">
+          <span class="brand">
+            <img
+              class="brand-logo"
+              src="logo.svg"
+              alt=""
+              width="24"
+              height="24"
+            >
+            <span class="brand-name">Agora</span>
+            <span id="splash-day" class="brand-meta"></span>
+          </span>
+          <span id="f-splash-seeded" class="brand-meta" hidden
+            >Seeded board</span
+          >
+        </div>
+
+        <h1
+          id="splash-prompt"
+          class="splash-prompt f-splash-prompt"
+          aria-live="polite"
+        >
+          <span class="visually-hidden">Loading today’s prompt…</span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line is-short"></span>
+        </h1>
+
+        <section class="f-splash-board-wrap" aria-label="Your board">
+          <ol
+            id="f-splash-pips"
+            class="f-splash-pips is-loading"
+            aria-hidden="true"
+          >
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+            <li class="f-splash-pip skeleton"></li>
+          </ol>
+          <p id="f-splash-board-note" class="f-splash-note muted">
+            <span class="skeleton f-splash-skel-note"></span>
+          </p>
+        </section>
+
+        <form id="f-splash-answer" class="f-splash-answer" novalidate hidden>
+          <label class="visually-hidden" for="f-splash-input"
+            >Your answer to today’s question</label
+          >
+          <div class="f-splash-answer-row">
+            <input
+              id="f-splash-input"
+              class="ask-input f-splash-input"
+              type="text"
+              maxlength="30"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="send"
+              placeholder="Quick answer…"
+              aria-describedby="f-splash-answer-msg"
+            >
+            <button
+              id="f-splash-submit"
+              class="btn btn-ghost f-splash-submit"
+              type="submit"
+            >
+              Answer
+            </button>
+          </div>
+          <p
+            id="f-splash-answer-msg"
+            class="f-splash-answer-msg muted"
+            aria-live="polite"
+          ></p>
+        </form>
+
+        <p
+          id="f-splash-answered"
+          class="f-splash-answered"
+          role="status"
+          tabindex="-1"
+          hidden
+        ></p>
+
+        <div class="splash-foot">
+          <div class="splash-meta">
+            <span id="splash-streak" class="splash-streak"></span>
+            <span id="splash-status" class="splash-status muted">
+              <span class="skeleton f-splash-skel-status"></span>
+            </span>
+            <span
+              id="f-splash-countdown"
+              class="f-splash-countdown muted"
+              role="timer"
+              hidden
+            ></span>
+          </div>
+          <div class="f-splash-actions">
+            <button
+              id="f-splash-today"
+              class="btn btn-ghost f-splash-today"
+              type="button"
+              hidden
+            >
+              Go to today’s game
+            </button>
+            <button
+              id="play-btn"
+              class="btn btn-primary btn-play"
+              type="button"
+            >
+              Play
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="splash.js" type="module"></script>
+  </body>
+</html>

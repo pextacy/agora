@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <meta name="color-scheme" content="light dark">
+    <title>Agora</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="features.css">
+    <link rel="modulepreload" href="game.js">
+  </head>
+  <body class="page-game">
+    <div id="app" class="app">
+      <header id="top" class="top">
+        <div class="brand">
+          <img class="brand-logo" src="logo.svg" alt="" width="24" height="24">
+          <span class="brand-name">Agora</span>
+          <span id="day-label" class="brand-meta"></span>
+        </div>
+        <div
+          id="slot-toolbar"
+          class="toolbar"
+          role="toolbar"
+          aria-label="Game tools"
+        ></div>
+      </header>
+
+      <div id="slot-header" class="slot slot-header"></div>
+      <main class="stack main">
+        <div id="loading" class="loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="muted">Loading today’s board…</span>
+        </div>
+        <div id="error" class="error-box hidden" role="alert"></div>
+
+        <section
+          id="guess"
+          aria-label="Guess yesterday’s top answers"
+        ></section>
+        <div id="slot-guess-extra" class="slot stack"></div>
+        <section id="results" class="hidden" aria-label="Your result"></section>
+        <div id="slot-results-extra" class="slot stack"></div>
+        <section id="ask" aria-label="Answer today’s question"></section>
+        <div id="slot-ask-extra" class="slot stack"></div>
+        <section id="leaderboard" aria-label="Leaderboard"></section>
+        <div id="slot-footer" class="slot stack"></div>
+      </main>
+      <div id="modal-root"></div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div
+        id="sr-status"
+        class="visually-hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </div>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>

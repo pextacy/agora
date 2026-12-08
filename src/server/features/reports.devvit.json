@@ -1,0 +1,16 @@
+{
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Custom blocklist",
+        "description": "Block extra words or phrases from Agora answers and community prompts.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/reports/menu-blocklist"
+      }
+    ]
+  },
+  "forms": {
+    "reportsBlocklistForm": "/internal/f/reports/form-blocklist"
+  }
+}

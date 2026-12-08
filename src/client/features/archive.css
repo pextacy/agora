@@ -1,0 +1,279 @@
+/* Feature "archive": archive list + practice mode (inside the shared modal). */
+.f-archive-body {
+  min-height: 160px;
+}
+
+.f-archive-intro,
+.f-archive-note {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.f-archive-note {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+
+.f-archive-small {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.f-archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f-archive-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.f-archive-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.f-archive-day {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.f-archive-seeded {
+  font-size: 0.72rem;
+}
+
+.f-archive-prompt,
+.f-archive-practice-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.f-archive-practice-prompt {
+  font-size: 1.2rem;
+}
+
+.f-archive-meta {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.f-archive-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.f-archive-chips:empty {
+  display: none;
+}
+
+.f-archive-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.f-archive-chip-played {
+  background: var(--olive-wash);
+  color: var(--olive);
+  border-color: color-mix(in srgb, var(--olive) 35%, transparent);
+}
+
+.f-archive-chip-open {
+  background: var(--terra-wash);
+  color: var(--terra);
+  border-color: color-mix(in srgb, var(--terra) 35%, transparent);
+}
+
+.f-archive-chip-practice {
+  border-style: dashed;
+}
+
+.f-archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f-archive-btn {
+  min-height: var(--tap);
+}
+
+.f-archive-more {
+  align-self: center;
+}
+
+.f-archive-end {
+  margin: 0;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.f-archive-empty {
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.f-archive-empty p {
+  margin: 0 0 6px;
+}
+
+.f-archive-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--ostrakon-pale);
+  color: var(--ostrakon);
+}
+
+.f-archive-error p {
+  margin: 0 0 8px;
+}
+
+.f-archive-skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f-archive-skeleton {
+  height: 104px;
+  border-radius: var(--r);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--stone) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: f-archive-shimmer 1.4s linear infinite;
+}
+
+.f-archive-skeleton-board {
+  height: 220px;
+}
+
+@keyframes f-archive-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+[data-motion='reduced'] .f-archive-skeleton {
+  animation: none;
+}
+
+/* ---------- Practice ---------- */
+
+.f-archive-practice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.f-archive-practice-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1.5px dashed var(--bronze);
+  color: var(--bronze);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.f-archive-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.f-archive-score {
+  font-family: var(--serif);
+  color: var(--ink-soft);
+}
+
+.f-archive-score strong {
+  font-size: 1.35rem;
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-archive-feedback {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-archive-feedback-end {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.f-archive-reveal-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+
+.f-archive-reveal-confirm p {
+  margin: 0;
+}
+
+.f-archive-confirm-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.f-archive-confirm p {
+  margin: 0;
+}
+
+@media (max-width: 360px) {
+  .f-archive-actions .f-archive-btn {
+    flex: 1 1 100%;
+  }
+}

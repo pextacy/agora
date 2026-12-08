@@ -1,0 +1,155 @@
+/* Feature "titles": results summary card + hub panel to pick the equipped title. */
+.f-titles[hidden] {
+  display: none;
+}
+.f-titles-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-titles-head .card-title {
+  margin: 0;
+}
+.f-titles-count {
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.f-titles-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-titles-current.muted {
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.f-titles-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.f-titles-next {
+  display: grid;
+  gap: 4px;
+}
+.f-titles-next-text,
+.f-titles-hint {
+  font-size: 0.9rem;
+}
+.f-titles-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stone);
+  overflow: hidden;
+}
+.f-titles-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  border-radius: inherit;
+  transition: width 0.4s var(--ease-out);
+}
+.f-titles-still .f-titles-bar-fill,
+:root[data-motion='reduced'] .f-titles-bar-fill {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-titles-bar-fill {
+    transition: none;
+  }
+}
+.f-titles-open {
+  min-height: var(--tap);
+  align-self: flex-start;
+}
+
+/* ---- hub panel */
+.f-titles-intro {
+  margin: 0;
+}
+.f-titles-list {
+  display: grid;
+  gap: 6px;
+}
+.f-titles-list.is-busy {
+  opacity: 0.7;
+}
+.f-titles-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.f-titles-option:hover:not(.is-locked) {
+  border-color: var(--bronze);
+}
+.f-titles-option:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-titles-option.is-selected {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+  box-shadow: inset 3px 0 0 var(--olive);
+}
+.f-titles-option.is-locked {
+  cursor: default;
+  background: var(--surface);
+}
+.f-titles-option-icon {
+  flex: 0 0 auto;
+  width: 1.6em;
+  font-size: 1.3rem;
+  text-align: center;
+  line-height: 1;
+}
+.f-titles-option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.f-titles-option-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-titles-option.is-locked .f-titles-option-name {
+  color: var(--ink-soft);
+}
+.f-titles-option-desc {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.f-titles-check {
+  flex: 0 0 auto;
+  color: var(--olive);
+  font-weight: 700;
+}
+@media (max-width: 400px) {
+  .f-titles-option {
+    padding: 8px;
+    gap: 8px;
+  }
+  .f-titles-open {
+    align-self: stretch;
+  }
+}

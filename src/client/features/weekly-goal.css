@@ -1,0 +1,85 @@
+/* Feature "weekly-goal": card under the results and the hub panel. */
+.f-weekly-goal[hidden] {
+  display: none;
+}
+.f-weekly-goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-weekly-goal-head .card-title {
+  margin: 0;
+}
+.f-weekly-goal-run {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-weekly-goal-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-weekly-goal-line {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.f-weekly-goal-line.is-met {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-weekly-goal-h {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.f-weekly-goal-dots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 320px;
+}
+.f-weekly-goal-dot {
+  aspect-ratio: 1;
+  max-width: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+}
+.f-weekly-goal-dot.is-played {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+.f-weekly-goal-dot.is-today {
+  border-color: var(--focus);
+  border-style: dashed;
+}
+.f-weekly-goal-dot.is-missed {
+  background: var(--surface-2);
+}
+.f-weekly-goal-choices {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-weekly-goal-choice {
+  min-height: var(--tap, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.f-weekly-goal-choice.is-on {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--surface);
+}
+.f-weekly-goal-choice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

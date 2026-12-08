@@ -1,0 +1,214 @@
+/* Feature "category-mastery": theme mastery panel (bar per theme) and results card. */
+.f-category-mastery-card[hidden],
+.f-category-mastery-panel [hidden] {
+  display: none;
+}
+
+.f-category-mastery-intro,
+.f-category-mastery-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Strongest / weakest */
+.f-category-mastery-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-category-mastery-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-category-mastery-pick.is-strongest {
+  background: var(--olive-wash);
+}
+.f-category-mastery-pick.is-weakest {
+  background: var(--terra-wash);
+}
+.f-category-mastery-pick-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.f-category-mastery-pick-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-category-mastery-pick-avg {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-category-mastery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.f-category-mastery-actions .btn {
+  min-height: var(--tap);
+}
+.f-category-mastery-reset.is-confirm {
+  color: var(--ostrakon);
+  border-color: var(--ostrakon);
+}
+
+/* Bars */
+.f-category-mastery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.f-category-mastery-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.f-category-mastery-row.is-current {
+  border-color: var(--bronze);
+}
+.f-category-mastery-row.is-unplayed {
+  opacity: 0.8;
+}
+.f-category-mastery-row-head,
+.f-category-mastery-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.f-category-mastery-card-head .card-title {
+  margin: 0;
+}
+.f-category-mastery-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-category-mastery-emoji {
+  width: 1.4em;
+  text-align: center;
+}
+.f-category-mastery-today {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bronze);
+  color: var(--surface);
+}
+.f-category-mastery-tier {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.f-category-mastery-tier.badge.is-master,
+.f-category-mastery-row.is-master .f-category-mastery-tier {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-category-mastery-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.f-category-mastery-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--bronze);
+}
+.f-category-mastery-row.is-strongest .f-category-mastery-fill {
+  background: var(--olive);
+}
+.f-category-mastery-row.is-weakest .f-category-mastery-fill {
+  background: var(--terra);
+}
+.f-category-mastery-line {
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Results card */
+.f-category-mastery-card {
+  display: grid;
+  gap: 8px;
+}
+.f-category-mastery-card-line {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.f-category-mastery-delta.is-up {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-category-mastery-delta.is-down {
+  color: var(--terra);
+  font-weight: 700;
+}
+.f-category-mastery-best {
+  color: var(--bronze);
+  font-weight: 700;
+}
+.f-category-mastery-open {
+  justify-self: start;
+  min-height: var(--tap);
+}
+
+/* Motion (only when allowed; the class is added by the script) */
+.f-category-mastery-panel.is-animated .f-category-mastery-fill,
+.f-category-mastery-fill.is-grow {
+  animation: f-category-mastery-grow 600ms var(--ease-out) both;
+  transform-origin: left center;
+}
+@keyframes f-category-mastery-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-category-mastery-panel.is-animated .f-category-mastery-fill,
+  .f-category-mastery-fill.is-grow {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-category-mastery-panel .f-category-mastery-fill,
+:root[data-motion='reduced'] .f-category-mastery-fill.is-grow {
+  animation: none;
+}
+
+@media (max-width: 380px) {
+  .f-category-mastery-picks {
+    grid-template-columns: 1fr;
+  }
+}

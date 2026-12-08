@@ -1,0 +1,191 @@
+/* Feature "duels": hub panel (record, challenge form, duel lists) and the inline duels card. */
+.f-duels-card[hidden] {
+  display: none;
+}
+.f-duels-anim {
+  animation: f-duels-in 0.32s var(--ease-out) both;
+}
+@keyframes f-duels-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.f-duels-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-duels-head .card-title {
+  margin: 0;
+}
+.f-duels-open {
+  min-height: var(--tap);
+}
+.f-duels-summary {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- Record ---------- */
+.f-duels-record {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.f-duels-rec {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.f-duels-rec.is-won {
+  color: var(--olive);
+}
+.f-duels-rec.is-lost {
+  color: var(--terra);
+}
+.f-duels-rec-note {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+/* ---------- Challenge form ---------- */
+.f-duels-form {
+  gap: 6px;
+}
+.f-duels-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-duels-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-duels-input {
+  flex: 1 1 160px;
+}
+.f-duels-send {
+  min-height: var(--tap);
+  flex: 0 1 auto;
+}
+.f-duels-help {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Lists ---------- */
+.f-duels-heading {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.f-duels-empty {
+  margin: 0;
+}
+.f-duels-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-duels-item {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.f-duels-item.is-won {
+  background: var(--olive-wash);
+}
+.f-duels-item.is-lost {
+  background: var(--terra-wash);
+}
+.f-duels-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.f-duels-dir {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.f-duels-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.f-duels-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.f-duels-chip.is-won {
+  color: var(--olive);
+  border-color: currentColor;
+}
+.f-duels-chip.is-lost {
+  color: var(--terra);
+  border-color: currentColor;
+}
+.f-duels-chip.is-open {
+  color: var(--bronze);
+}
+.f-duels-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-duels-detail {
+  font-size: 0.82rem;
+}
+.f-duels-item.is-won .f-duels-detail,
+.f-duels-item.is-lost .f-duels-detail {
+  color: var(--ink-soft);
+}
+.f-duels-withdraw {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 380px) {
+  .f-duels-send {
+    flex: 1 1 100%;
+  }
+  .f-duels-chip {
+    padding: 2px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-duels-anim {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-duels-anim {
+  animation: none;
+}

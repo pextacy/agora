@@ -1,0 +1,258 @@
+/* ---------- teams: weekly tribes header chip + standings panel ---------- */
+
+/* Tribe accent colours, taken from the theme palette so light/dark/high contrast follow. */
+.f-teams-athena {
+  --f-teams-accent: var(--olive);
+  --f-teams-wash: var(--olive-wash);
+}
+.f-teams-ares {
+  --f-teams-accent: var(--ostrakon);
+  --f-teams-wash: var(--ostrakon-pale);
+}
+.f-teams-apollo {
+  --f-teams-accent: var(--bronze);
+  --f-teams-wash: var(--surface-2);
+}
+.f-teams-poseidon {
+  --f-teams-accent: var(--focus);
+  --f-teams-wash: var(--surface-2);
+}
+
+/* Header chip */
+.f-teams-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border: 1px solid var(--f-teams-accent, var(--line));
+  border-radius: 999px;
+  background: var(--f-teams-wash, var(--surface-2));
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.f-teams-chip::before {
+  /* 44px hit area without growing the header. */
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}
+.f-teams-chip[hidden] {
+  display: none;
+}
+.f-teams-chip:hover {
+  border-color: var(--focus);
+}
+.f-teams-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-teams-chip-anon {
+  color: var(--muted);
+}
+.f-teams-chip-rank {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-teams-pulse {
+  animation: f-teams-pulse 0.9s var(--ease-out) 2;
+}
+@keyframes f-teams-pulse {
+  50% {
+    box-shadow: 0 0 0 4px
+      color-mix(in srgb, var(--f-teams-accent, var(--focus)) 35%, transparent);
+  }
+}
+
+/* Panel */
+.f-teams-panel {
+  color: var(--ink);
+}
+.f-teams-you {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--f-teams-accent, var(--line));
+  border-radius: var(--r);
+  background: var(--f-teams-wash, var(--surface-2));
+}
+.f-teams-you-anon {
+  display: grid;
+}
+.f-teams-you-anon p {
+  margin: 0;
+}
+.f-teams-you-anon .btn {
+  min-height: var(--tap);
+  justify-self: start;
+}
+.f-teams-emblem {
+  font-size: 2rem;
+  line-height: 1;
+}
+.f-teams-you-text {
+  min-width: 0;
+}
+.f-teams-you-text p {
+  margin: 0;
+}
+.f-teams-you-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.f-teams-motto {
+  font-style: italic;
+  font-size: 0.9rem;
+}
+.f-teams-you-text .f-teams-you-stats {
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.f-teams-week {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.f-teams-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+.f-teams-ends {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-teams-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-teams-row {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-teams-row.is-mine {
+  border-color: var(--f-teams-accent);
+  box-shadow: inset 3px 0 0 var(--f-teams-accent);
+}
+.f-teams-row-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.f-teams-rank {
+  min-width: 2.2em;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-teams-icon {
+  font-size: 1.1rem;
+}
+.f-teams-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-teams-mine {
+  font-size: 0.72rem;
+}
+.f-teams-points {
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-teams-bar {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--stone);
+  overflow: hidden;
+}
+.f-teams-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--f-teams-accent, var(--terra));
+  transition: width 500ms var(--ease-out);
+}
+.f-teams-players,
+.f-teams-top {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.f-teams-last {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-weight: 600;
+}
+.f-teams-note {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* Reduced motion: in-game setting first, then the OS preference. */
+[data-motion='reduced'] .f-teams-pulse,
+[data-motion='reduced'] .f-teams-fill {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-teams-pulse,
+  html:not([data-motion='full']) .f-teams-fill {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .f-teams-you {
+    padding: 10px;
+    gap: 8px;
+  }
+  .f-teams-emblem {
+    font-size: 1.6rem;
+  }
+  .f-teams-chip-rank {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .f-teams-chip,
+  .f-teams-row.is-mine,
+  .f-teams-you {
+    border: 2px solid CanvasText;
+  }
+  .f-teams-fill {
+    background: Highlight;
+  }
+  .f-teams-bar {
+    border: 1px solid CanvasText;
+  }
+}

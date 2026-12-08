@@ -1,0 +1,9 @@
+{
+  "scheduler": {
+    "tasks": {
+      "predict-resolve": {
+        "endpoint": "/internal/f/predict/resolve"
+      }
+    }
+  }
+}

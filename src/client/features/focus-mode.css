@@ -1,0 +1,39 @@
+/* Feature "focus-mode" (Classic mode): secondary cards in the main-screen slots are hidden.
+   Keep this selector in step with classicCss() in src/shared/features/focus-mode.ts (tested). */
+html[data-classic='on']
+  :is(
+    #slot-header,
+    #slot-guess-extra,
+    #slot-results-extra,
+    #slot-ask-extra,
+    #slot-footer
+  )
+  > :not(
+    .f-account-gate,
+    [class^='f-account-gate-'],
+    [class*=' f-account-gate-'],
+    .f-focus-mode,
+    [class^='f-focus-mode-'],
+    [class*=' f-focus-mode-'],
+    .f-game-pause,
+    [class^='f-game-pause-'],
+    [class*=' f-game-pause-']
+  ) {
+  /* biome-ignore lint/complexity/noImportantStyles: must beat every feature's own display rules */
+  display: none !important;
+}
+.f-focus-mode-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 0.85rem;
+}
+html[data-classic='on'] .f-focus-mode-bar {
+  display: flex;
+}
+.f-focus-mode-text {
+  flex: 1 1 12rem;
+}

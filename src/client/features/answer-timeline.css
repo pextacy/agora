@@ -1,0 +1,154 @@
+/* Feature "answer-timeline": hourly answers bar chart under the ask card + hub history panel. */
+.f-answer-timeline[hidden] {
+  display: none;
+}
+.f-answer-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-answer-timeline-head .card-title {
+  margin: 0;
+}
+.f-answer-timeline-total {
+  font-variant-numeric: tabular-nums;
+}
+.f-answer-timeline-figure {
+  margin: 0;
+  min-width: 0;
+}
+.f-answer-timeline-plot {
+  height: 72px;
+  padding: 4px 0 0;
+}
+.f-answer-timeline-figure.is-compact .f-answer-timeline-plot {
+  height: 52px;
+}
+.f-answer-timeline-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.f-answer-timeline-bar {
+  fill: var(--stone-deep);
+}
+.f-answer-timeline-bar.is-peak {
+  fill: var(--terra);
+}
+.f-answer-timeline-empty {
+  fill: var(--line);
+}
+.f-answer-timeline-empty.is-future {
+  opacity: 0.45;
+}
+.f-answer-timeline-base {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.f-answer-timeline-svg.is-animated .f-answer-timeline-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: f-answer-timeline-grow 480ms var(--ease-out) both;
+}
+@keyframes f-answer-timeline-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+[data-motion='reduced']
+  .f-answer-timeline-svg.is-animated
+  .f-answer-timeline-bar {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full'])
+    .f-answer-timeline-svg.is-animated
+    .f-answer-timeline-bar {
+    animation: none;
+  }
+}
+.f-answer-timeline-ticks {
+  position: relative;
+  height: 1.3em;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.f-answer-timeline-tick {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.f-answer-timeline-peak {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.f-answer-timeline-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-answer-timeline-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.f-answer-timeline-day {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-answer-timeline-day-head {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 0.95rem;
+}
+.f-answer-timeline-day-num {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+}
+.f-answer-timeline-prompt {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-answer-timeline-status {
+  margin: 0;
+}
+@media (max-width: 360px) {
+  .f-answer-timeline-plot {
+    height: 60px;
+  }
+  .f-answer-timeline-ticks {
+    font-size: 0.7rem;
+  }
+}
+@media (forced-colors: active) {
+  .f-answer-timeline-bar {
+    fill: CanvasText;
+  }
+  .f-answer-timeline-bar.is-peak {
+    fill: Highlight;
+  }
+  .f-answer-timeline-empty {
+    fill: GrayText;
+  }
+}

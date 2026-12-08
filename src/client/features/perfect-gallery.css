@@ -1,0 +1,61 @@
+/* Feature "perfect-gallery": hub panel of perfected boards. */
+.f-perfect-gallery-summary,
+.f-perfect-gallery-empty {
+  margin: 0;
+}
+.f-perfect-gallery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.f-perfect-gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-perfect-gallery-item.is-flawless {
+  border-color: var(--olive);
+}
+.f-perfect-gallery-item.is-fresh {
+  box-shadow: 0 0 0 2px var(--bronze);
+}
+.f-perfect-gallery-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.f-perfect-gallery-day {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+}
+.f-perfect-gallery-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  overflow-wrap: anywhere;
+}
+.f-perfect-gallery-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-perfect-gallery-strikes {
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  .f-perfect-gallery-list {
+    grid-template-columns: 1fr;
+  }
+}

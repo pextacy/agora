@@ -1,0 +1,82 @@
+/* Feature "weekly-challenge": hub panel with the week's goal. */
+.f-weekly-challenge-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.f-weekly-challenge-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.f-weekly-challenge-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.f-weekly-challenge-label {
+  font-family: var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-weekly-challenge-left,
+.f-weekly-challenge-week {
+  font-size: 0.85rem;
+}
+.f-weekly-challenge-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-weekly-challenge-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  transition: width 0.4s var(--ease-out);
+}
+.f-weekly-challenge-bar.is-done .f-weekly-challenge-fill {
+  background: var(--olive);
+}
+.f-weekly-challenge-count,
+.f-weekly-challenge-help,
+.f-weekly-challenge-empty {
+  margin: 0;
+}
+.f-weekly-challenge-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.f-weekly-challenge-help {
+  font-size: 0.85rem;
+}
+.f-weekly-challenge-sub {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-family: var(--serif);
+}
+.f-weekly-challenge-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-weekly-challenge-past {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-weekly-challenge-past-label {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-weekly-challenge-fill {
+    transition: none;
+  }
+}

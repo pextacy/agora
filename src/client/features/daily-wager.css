@@ -1,0 +1,227 @@
+/* Feature "daily-wager": wager card under the board (slider before the first guess, locked
+   progress meter during the game, outcome after) and the hub record panel. */
+.f-daily-wager[hidden] {
+  display: none;
+}
+.f-daily-wager-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-daily-wager-head .card-title {
+  margin: 0;
+}
+.f-daily-wager-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.f-daily-wager-badge {
+  background: var(--olive-wash);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--olive) 55%, transparent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-daily-wager-won {
+  border-color: var(--olive);
+  background: color-mix(in srgb, var(--olive) 8%, var(--surface));
+}
+
+/* Picker */
+.f-daily-wager-picker {
+  gap: 6px;
+}
+.f-daily-wager-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.f-daily-wager-range {
+  width: 100%;
+  min-height: var(--tap);
+  margin: 0;
+  accent-color: var(--olive);
+  background: transparent;
+  cursor: pointer;
+}
+.f-daily-wager-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.f-daily-wager-range:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.f-daily-wager-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-top: -6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-wager-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-wager-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-daily-wager-place {
+  flex: 1 1 180px;
+  min-height: var(--tap);
+}
+.f-daily-wager-withdraw {
+  min-height: var(--tap);
+}
+.f-daily-wager-place:focus-visible,
+.f-daily-wager-withdraw:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Locked progress */
+.f-daily-wager-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--stone);
+  overflow: hidden;
+}
+.f-daily-wager-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+  border-radius: inherit;
+  transition: width 400ms var(--ease-out, ease-out);
+}
+
+/* Hub panel */
+.f-daily-wager-panel {
+  font-size: 0.95rem;
+}
+.f-daily-wager-rules {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+}
+.f-daily-wager-sub {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.f-daily-wager-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+.f-daily-wager-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  text-align: center;
+}
+.f-daily-wager-stat-value {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-wager-stat-label {
+  font-size: 0.75rem;
+}
+.f-daily-wager-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-daily-wager-recent li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-wager-recent li.is-won {
+  border-left-color: var(--olive);
+}
+.f-daily-wager-recent li.is-lost {
+  border-left-color: var(--stone-deep);
+}
+.f-daily-wager-recent-day {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.f-daily-wager-recent-points {
+  font-weight: 700;
+}
+.is-lost .f-daily-wager-recent-points {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.f-daily-wager-fresh {
+  animation: f-daily-wager-pop 600ms var(--ease-out, ease-out);
+}
+@keyframes f-daily-wager-pop {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--olive) 60%, transparent);
+  }
+  60% {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--olive) 0%, transparent);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-daily-wager-fresh {
+    animation: none;
+  }
+  .f-daily-wager-meter-fill {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .f-daily-wager-fresh {
+  animation: none;
+}
+:root[data-motion='reduced'] .f-daily-wager-meter-fill {
+  transition: none;
+}
+@media (max-width: 400px) {
+  .f-daily-wager-place,
+  .f-daily-wager-withdraw {
+    flex-basis: 100%;
+  }
+  .f-daily-wager-recent li {
+    grid-template-columns: 1fr auto;
+  }
+  .f-daily-wager-recent-day {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,116 @@
+/* Feature "reverse-agora": pick the prompt behind a past board's answers (hub panel). */
+.f-reverse-agora-status {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-reverse-agora-ask,
+.f-reverse-agora-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.f-reverse-agora-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-reverse-agora-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-reverse-agora-tile {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.f-reverse-agora-share {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.f-reverse-agora-options {
+  display: grid;
+  gap: 6px;
+}
+.f-reverse-agora-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap, 44px);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.f-reverse-agora-option:hover:not(:disabled) {
+  border-color: var(--terra);
+}
+.f-reverse-agora-option:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.f-reverse-agora-option:disabled {
+  cursor: default;
+}
+.f-reverse-agora-letter {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.f-reverse-agora-option.is-answer {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-reverse-agora-option.is-wrong {
+  border-color: var(--ostrakon);
+  background: var(--ostrakon-pale);
+}
+.f-reverse-agora-verdict {
+  margin: 0;
+  font-weight: 700;
+}
+.f-reverse-agora-verdict.is-right {
+  color: var(--olive);
+}
+.f-reverse-agora-verdict.is-wrong {
+  color: var(--ostrakon);
+}
+.f-reverse-agora-squares {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+.f-reverse-agora-recap {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.f-reverse-agora-recap .is-right::marker {
+  color: var(--olive);
+}
+.f-reverse-agora-recap .is-wrong::marker {
+  color: var(--ostrakon);
+}

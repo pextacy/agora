@@ -1,0 +1,189 @@
+/* Feature "prompt-reactions": 👍/👎 card under the ask card and the mod approval panel. */
+.f-prompt-reactions[hidden] {
+  display: none;
+}
+.f-prompt-reactions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.f-prompt-reactions-title {
+  margin: 0;
+}
+.f-prompt-reactions-actions {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.f-prompt-reactions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  min-width: 72px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.f-prompt-reactions-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-prompt-reactions-up.is-on {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+  font-weight: 700;
+}
+.f-prompt-reactions-down.is-on {
+  border-color: var(--terra);
+  background: var(--terra-wash);
+  font-weight: 700;
+}
+.f-prompt-reactions-icon {
+  line-height: 1;
+}
+.f-prompt-reactions-count {
+  font-weight: 600;
+  min-width: 1ch;
+}
+.f-prompt-reactions .btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.f-prompt-reactions-tally {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.f-prompt-reactions-track {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--terra-wash);
+  overflow: hidden;
+}
+.f-prompt-reactions-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--olive);
+  transition: width 300ms var(--ease-out);
+}
+.f-prompt-reactions-pct {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.f-prompt-reactions-help {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-prompt-reactions-pop {
+  animation: f-prompt-reactions-pop 360ms var(--ease-out) both;
+}
+@keyframes f-prompt-reactions-pop {
+  from {
+    transform: scale(0.88);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Mod panel */
+.f-prompt-reactions-mod-overall {
+  margin: 0;
+}
+.f-prompt-reactions-mod-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-prompt-reactions-mod-row {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-prompt-reactions-mod-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.f-prompt-reactions-mod-day {
+  font-weight: 600;
+}
+.f-prompt-reactions-mod-pct {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--olive);
+  font-variant-numeric: tabular-nums;
+}
+.f-prompt-reactions-mod-n {
+  margin-inline-start: auto;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-prompt-reactions-mod-prompt {
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+.f-prompt-reactions-mod-tag {
+  margin-inline-start: 6px;
+  font-size: 0.75rem;
+}
+
+[data-motion='reduced'] .f-prompt-reactions-pop {
+  animation: none;
+}
+[data-motion='reduced'] .f-prompt-reactions-fill {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-prompt-reactions-pop {
+    animation: none;
+  }
+  html:not([data-motion='full']) .f-prompt-reactions-fill {
+    transition: none;
+  }
+}
+@media (max-width: 380px) {
+  .f-prompt-reactions-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .f-prompt-reactions-actions .btn {
+    flex: 1 1 0;
+  }
+}
+@media (forced-colors: active) {
+  .f-prompt-reactions-btn.is-on {
+    border: 2px solid Highlight;
+  }
+  .f-prompt-reactions-track {
+    border: 1px solid CanvasText;
+  }
+  .f-prompt-reactions-fill {
+    background: Highlight;
+  }
+}

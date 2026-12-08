@@ -1,0 +1,109 @@
+/* Feature "instant-load": "last seen" preview card, offline banner and the hub panel. */
+.f-instant-load-preview {
+  display: grid;
+  gap: 6px;
+  border-style: dashed;
+  opacity: 0.92;
+  transition: opacity 160ms var(--ease-out);
+}
+.f-instant-load-preview.is-leaving {
+  opacity: 0;
+}
+.f-instant-load-preview.is-stale {
+  opacity: 1;
+  border-color: var(--stone-deep);
+}
+.f-instant-load-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.f-instant-load-when {
+  font-size: 0.85rem;
+}
+.f-instant-load-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-instant-load-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-instant-load-bars .skeleton:first-child {
+  width: 85%;
+}
+.f-instant-load-preview.is-still .skeleton {
+  animation: none;
+}
+
+.f-instant-load-offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ostrakon);
+  border-radius: var(--r-sm);
+  background: var(--ostrakon-pale);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.f-instant-load-offline[data-phase='reconnecting'] {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-instant-load-offline-text {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.f-instant-load-retry {
+  min-height: var(--tap);
+}
+
+.f-instant-load-panel p {
+  margin: 0;
+}
+.f-instant-load-net {
+  font-weight: 600;
+  color: var(--olive);
+}
+.f-instant-load-net.is-offline {
+  color: var(--ostrakon);
+}
+.f-instant-load-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.f-instant-load-switch input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--terra);
+}
+.f-instant-load-actions .btn {
+  min-height: var(--tap);
+}
+.f-instant-load-count {
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-instant-load-preview,
+  .f-instant-load-preview .skeleton {
+    transition: none;
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-instant-load-preview,
+:root[data-motion='reduced'] .f-instant-load-preview .skeleton {
+  transition: none;
+  animation: none;
+}

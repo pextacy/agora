@@ -1,0 +1,188 @@
+/* Feature "combo": live combo badge under the board, results card and "Combos" hub panel. */
+.f-combo-badge[hidden],
+.f-combo-results[hidden] {
+  display: none;
+}
+.f-combo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-self: center;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid var(--terra);
+  border-radius: 999px;
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  width: fit-content;
+}
+.f-combo-flame {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.f-combo-word {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.f-combo-mult {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--terra);
+}
+.f-combo-pb {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--terra);
+  color: var(--terra-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.f-combo-best {
+  font-size: 0.8rem;
+}
+/* Visually hidden text read by screen readers. */
+.f-combo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.f-combo-pulse {
+  animation: f-combo-pulse 460ms var(--ease-out) both;
+}
+@keyframes f-combo-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--terra);
+  }
+  35% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+[data-motion='reduced'] .f-combo-pulse {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-combo-pulse {
+    animation: none;
+  }
+}
+
+.f-combo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-combo-head .card-title {
+  margin: 0;
+}
+.f-combo-newbest {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-combo-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+.f-combo-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-combo-stat-value {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+}
+.f-combo-stat-label {
+  font-size: 0.8rem;
+  text-align: center;
+}
+.f-combo-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.f-combo-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-combo-row {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 2.5em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.f-combo-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-combo-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+}
+.f-combo-bar-fill.is-best {
+  background: var(--terra);
+}
+.f-combo-row-value {
+  text-align: end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 360px) {
+  .f-combo-badge {
+    padding: 4px 10px;
+  }
+  .f-combo-mult {
+    font-size: 1.1rem;
+  }
+  .f-combo-row {
+    grid-template-columns: 4em 1fr 2.2em;
+  }
+}
+@media (forced-colors: active) {
+  .f-combo-badge,
+  .f-combo-bar {
+    border-color: CanvasText;
+  }
+  .f-combo-bar-fill,
+  .f-combo-bar-fill.is-best {
+    background: Highlight;
+  }
+}

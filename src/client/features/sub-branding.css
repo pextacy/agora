@@ -1,0 +1,126 @@
+/* Feature "sub-branding": the moderators' accent colour replaces the accent tokens, and the
+   optional subtitle sits under the game title. High-contrast mode keeps its own palette. The
+   :root[data-sub-accent] selectors outrank the forced-theme blocks in styles.css. */
+:root[data-sub-accent]:not([data-contrast='high']) {
+  --accent: var(--f-sub-branding-l-accent);
+  --accent-ink: var(--f-sub-branding-l-ink);
+  --accent-wash: var(--f-sub-branding-l-wash);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-sub-accent]:not([data-contrast='high']):not([data-theme='light']) {
+    --accent: var(--f-sub-branding-d-accent);
+    --accent-ink: var(--f-sub-branding-d-ink);
+    --accent-wash: var(--f-sub-branding-d-wash);
+  }
+}
+:root[data-sub-accent][data-theme='dark']:not([data-contrast='high']) {
+  --accent: var(--f-sub-branding-d-accent);
+  --accent-ink: var(--f-sub-branding-d-ink);
+  --accent-wash: var(--f-sub-branding-d-wash);
+}
+
+/* Subtitle under the title */
+.brand.f-sub-branding-has-sub {
+  flex-wrap: wrap;
+  row-gap: 0;
+  max-width: 100%;
+}
+.f-sub-branding-subtitle {
+  flex-basis: 100%;
+  padding-left: 30px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Editor */
+.f-sub-branding-small {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-sub-branding-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.f-sub-branding-label {
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: 6px;
+}
+.f-sub-branding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.f-sub-branding-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.f-sub-branding-option:has(:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.f-sub-branding-option:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-sub-branding-radio {
+  margin: 0;
+  accent-color: var(--ink);
+}
+.f-sub-branding-swatch {
+  display: inline-flex;
+  flex: none;
+  width: 28px;
+  height: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.f-sub-branding-half {
+  flex: 1 1 50%;
+}
+.f-sub-branding-name {
+  font-size: 0.9rem;
+}
+.f-sub-branding-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.f-sub-branding-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-sub-branding-count.is-over {
+  color: var(--ostrakon);
+  font-weight: 700;
+}
+.f-sub-branding-input {
+  width: 100%;
+  min-width: 0;
+}
+.f-sub-branding-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-sub-branding-err:empty {
+  display: none;
+}
+.f-sub-branding-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}

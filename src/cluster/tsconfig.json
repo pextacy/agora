@@ -1,0 +1,5 @@
+// Pure, isomorphic clustering + matching code (no Devvit imports).
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {"lib": ["ES2023"]}
+}

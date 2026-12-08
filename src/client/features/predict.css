@@ -1,0 +1,121 @@
+/* Feature "predict": prediction card (ask-extra slot) and yesterday's prediction results. */
+.f-predict-root[hidden] {
+  display: none;
+}
+.f-predict-title {
+  margin: 0;
+}
+.f-predict-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+}
+.f-predict-line {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-predict-mine strong {
+  font-family: var(--serif);
+}
+.f-predict-form label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-predict-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-predict-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r);
+  border: 1.5px solid var(--stone-deep);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px; /* prevents iOS zoom */
+  box-shadow: inset 0 2px 3px rgba(60, 44, 24, 0.08);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.f-predict-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.f-predict-input:focus {
+  outline: none;
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--terra) 25%, transparent);
+}
+.f-predict-input:disabled {
+  opacity: 0.6;
+}
+.f-predict-submit,
+.f-predict-login {
+  min-height: var(--tap);
+  min-width: var(--tap);
+}
+.f-predict-login {
+  align-self: flex-start;
+}
+.f-predict-note,
+.f-predict-summary,
+.f-predict-record {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-predict-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.f-predict-oracle {
+  background: color-mix(in srgb, var(--bronze) 16%, var(--surface));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--bronze) 50%, transparent);
+  font-weight: 700;
+}
+.f-predict-partial {
+  background: var(--olive-wash);
+  color: var(--olive);
+  border: 1px solid color-mix(in srgb, var(--olive) 35%, transparent);
+}
+.f-predict-outcome-oracle .f-predict-line {
+  font-weight: 700;
+}
+.f-predict-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-predict-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.f-predict-stat-value {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-predict-stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+@media (max-width: 360px) {
+  .f-predict-stat-value {
+    font-size: 1.05rem;
+  }
+}

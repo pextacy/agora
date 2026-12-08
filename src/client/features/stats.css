@@ -1,0 +1,259 @@
+/* Feature "stats": stats modal. */
+.f-stats-body {
+  min-height: 120px;
+}
+
+.f-stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.f-stats-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 76px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  text-align: center;
+}
+
+.f-stats-tile-value {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-stats-tile-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.f-stats-tile-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.f-stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.f-stats-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-stats-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.f-stats-bar-row {
+  display: grid;
+  grid-template-columns: 5em 1fr 2.4em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-stats-bar-label {
+  color: var(--muted);
+  text-align: right;
+}
+
+.f-stats-bar-track {
+  height: 16px;
+  border-radius: var(--r-sm);
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.f-stats-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-sm);
+  background: var(--bronze);
+  transform-origin: left center;
+  animation: f-stats-grow 0.5s var(--ease-out) both;
+}
+
+.f-stats-bar-fill.is-latest {
+  background: var(--terra);
+}
+
+.f-stats-bar-count {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@keyframes f-stats-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-stats-bar-fill {
+    animation: none;
+  }
+}
+
+html[data-motion='reduced'] .f-stats-bar-fill {
+  animation: none;
+}
+
+.f-stats-spark-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  padding: 4px;
+}
+
+.f-stats-spark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.f-stats-spark-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.f-stats-spark-area {
+  fill: var(--terra-wash);
+  opacity: 0.8;
+}
+
+.f-stats-spark-line {
+  fill: none;
+  stroke: var(--terra);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.f-stats-spark-dot {
+  stroke-width: 2;
+}
+
+.f-stats-spark-dot.is-won {
+  fill: var(--olive);
+  stroke: var(--surface);
+}
+
+.f-stats-spark-dot.is-lost {
+  fill: var(--surface);
+  stroke: var(--ostrakon);
+}
+
+.f-stats-spark-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.f-stats-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.75rem;
+}
+
+.f-stats-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.f-stats-key::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.f-stats-key.is-won::before {
+  background: var(--olive);
+}
+
+.f-stats-key.is-lost::before {
+  border: 2px solid var(--ostrakon);
+}
+
+.f-stats-note {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.f-stats-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.f-stats-empty p {
+  margin: 0;
+}
+
+.f-stats-empty .f-stats-tiles {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.f-stats-empty .btn {
+  min-height: var(--tap);
+}
+
+.f-stats-empty-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-stats-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f-stats-loading .f-stats-tile {
+  align-items: stretch;
+}
+
+@media (max-width: 360px) {
+  .f-stats-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .f-stats-tile-value {
+    font-size: 1.25rem;
+  }
+}

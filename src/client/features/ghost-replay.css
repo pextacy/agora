@@ -1,0 +1,250 @@
+/* Feature "ghost-replay": results card + modal replaying the top scorer's run. */
+.f-ghost-replay-card[hidden] {
+  display: none;
+}
+.f-ghost-replay-card .card-title {
+  margin: 0;
+}
+.f-ghost-replay-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-ghost-replay-open,
+.f-ghost-replay-controls .btn,
+.f-ghost-replay-tab,
+.f-ghost-replay-mode {
+  min-height: var(--tap);
+}
+.f-ghost-replay-head p {
+  margin: 0;
+}
+.f-ghost-replay-who {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-ghost-replay-sum {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-ghost-replay-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.f-ghost-replay-tab {
+  flex: 1 1 120px;
+}
+.f-ghost-replay-tab[aria-pressed='true'] {
+  background: var(--terra-wash);
+  border-color: var(--terra);
+  color: var(--ink);
+  font-weight: 700;
+}
+.f-ghost-replay-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-ghost-replay-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  transition:
+    background-color 240ms var(--ease-out),
+    color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+.f-ghost-replay-tile .f-ghost-replay-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.55;
+}
+.f-ghost-replay-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 2em;
+}
+.f-ghost-replay-share {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-ghost-replay-tile.is-hit {
+  border-style: solid;
+  border-color: var(--olive);
+  background: var(--olive-wash);
+  color: var(--ink);
+}
+.f-ghost-replay-tile.is-hit .f-ghost-replay-label {
+  opacity: 1;
+  font-weight: 600;
+}
+.f-ghost-replay-tile.is-fresh {
+  animation: f-ghost-replay-pop 380ms var(--ease-out) both;
+}
+.f-ghost-replay-strikes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.f-ghost-replay-pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ostrakon);
+  background: transparent;
+}
+.f-ghost-replay-pip.is-struck {
+  background: var(--ostrakon);
+}
+.f-ghost-replay-pip.is-fresh {
+  animation: f-ghost-replay-pop 380ms var(--ease-out) both;
+}
+.f-ghost-replay-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.f-ghost-replay-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stone);
+  overflow: hidden;
+}
+.f-ghost-replay-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--terra);
+  transition: width 240ms var(--ease-out);
+}
+.f-ghost-replay-clock {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  min-width: 3.2em;
+  text-align: end;
+}
+.f-ghost-replay-caption {
+  margin: 0;
+  min-height: 1.4em;
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-ghost-replay-controls,
+.f-ghost-replay-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-ghost-replay-controls .btn {
+  flex: 1 1 70px;
+}
+.f-ghost-replay-play {
+  flex-basis: 110px;
+}
+.f-ghost-replay-speed {
+  font-variant-numeric: tabular-nums;
+}
+.f-ghost-replay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-ghost-replay-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-ghost-replay-step.is-hit {
+  background: var(--olive-wash);
+}
+.f-ghost-replay-step.is-miss {
+  background: var(--ostrakon-pale);
+}
+.f-ghost-replay-step-n {
+  min-width: 1.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.f-ghost-replay-step-mark {
+  font-weight: 700;
+}
+.is-hit > .f-ghost-replay-step-mark {
+  color: var(--olive);
+}
+.is-miss > .f-ghost-replay-step-mark {
+  color: var(--ostrakon);
+}
+.f-ghost-replay-step-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-ghost-replay-step-t {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+@keyframes f-ghost-replay-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+[data-motion='reduced'] .f-ghost-replay-tile,
+[data-motion='reduced'] .f-ghost-replay-bar-fill {
+  transition: none;
+}
+[data-motion='reduced'] .f-ghost-replay-tile.is-fresh,
+[data-motion='reduced'] .f-ghost-replay-pip.is-fresh {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-ghost-replay-tile,
+  html:not([data-motion='full']) .f-ghost-replay-bar-fill {
+    transition: none;
+  }
+  html:not([data-motion='full']) .f-ghost-replay-tile.is-fresh,
+  html:not([data-motion='full']) .f-ghost-replay-pip.is-fresh {
+    animation: none;
+  }
+}
+@media (max-width: 400px) {
+  .f-ghost-replay-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .f-ghost-replay-tile.is-hit {
+    border: 2px solid Highlight;
+  }
+  .f-ghost-replay-pip.is-struck {
+    background: CanvasText;
+  }
+  .f-ghost-replay-bar-fill {
+    background: Highlight;
+  }
+}

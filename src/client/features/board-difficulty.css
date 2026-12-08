@@ -1,0 +1,26 @@
+/* Feature "board-difficulty": difficulty chip on the guess card. */
+.f-board-difficulty-chip {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+}
+.f-board-difficulty-easy {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-board-difficulty-medium {
+  background: var(--surface-2);
+  color: var(--bronze);
+}
+.f-board-difficulty-hard {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-board-difficulty-brutal {
+  background: var(--terra);
+  color: var(--terra-ink);
+  border-color: var(--terra);
+}

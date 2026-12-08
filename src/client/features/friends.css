@@ -1,0 +1,193 @@
+/* Feature "friends": hub panel (follow form + list) and the "Friends today" results card. */
+.f-friends-card[hidden] {
+  display: none;
+}
+.f-friends-card .card-title {
+  margin: 0;
+}
+.f-friends-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-friends-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-friends-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 160px;
+}
+
+/* ------------------------------------------------------------ mini leaderboard */
+.f-friends-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-friends-row {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-friends-row.is-you {
+  background: var(--terra-wash);
+  border-color: var(--terra);
+  font-weight: 600;
+}
+.f-friends-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+.f-friends-row.is-you .f-friends-rank {
+  color: var(--ink-soft);
+}
+.f-friends-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-friends-score {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ hub panel */
+.f-friends-form {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.f-friends-prefix {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+.f-friends-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.f-friends-input[aria-invalid='true'] {
+  border-color: var(--ostrakon);
+}
+.f-friends-follow {
+  min-height: var(--tap);
+  flex: 0 0 auto;
+}
+.f-friends-count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.f-friends-count.is-full {
+  color: var(--terra);
+  font-weight: 600;
+}
+.f-friends-empty {
+  margin: 0;
+}
+.f-friends-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.f-friends-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+}
+.f-friends-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-friends-who {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+.f-friends-badge {
+  background: var(--olive-wash);
+  color: var(--olive);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-friends-pending {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.f-friends-unfollow {
+  min-height: var(--tap);
+  padding-inline: 10px;
+  flex: 0 0 auto;
+}
+.f-friends-panel .btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.f-friends-row,
+.f-friends-item {
+  animation: f-friends-in 240ms var(--ease-out) both;
+}
+@keyframes f-friends-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-motion='reduced'] .f-friends-row,
+[data-motion='reduced'] .f-friends-item {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-friends-row,
+  html:not([data-motion='full']) .f-friends-item {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .f-friends-pending {
+    display: none;
+  }
+  .f-friends-unfollow {
+    padding-inline: 8px;
+    font-size: 0.85rem;
+  }
+  .f-friends-row {
+    grid-template-columns: 2.2em minmax(0, 1fr) auto;
+    padding: 6px 8px;
+  }
+}
+@media (forced-colors: active) {
+  .f-friends-row.is-you {
+    border: 2px solid Highlight;
+  }
+}

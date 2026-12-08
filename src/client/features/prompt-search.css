@@ -1,0 +1,115 @@
+/* Feature "prompt-search": "Search past questions" hub panel. */
+.f-prompt-search-form {
+  display: grid;
+  gap: 6px;
+}
+
+.f-prompt-search-label {
+  font-weight: 600;
+}
+
+.f-prompt-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.f-prompt-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1px solid var(--stone-deep);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.f-prompt-search-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.f-prompt-search-hint,
+.f-prompt-search-status {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.f-prompt-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.f-prompt-search-result {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.f-prompt-search-meta {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.f-prompt-search-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.f-prompt-search-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.f-prompt-search-tile {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+
+.f-prompt-search-tile.is-hit {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+
+.f-prompt-search-rank,
+.f-prompt-search-share {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-prompt-search-mark {
+  background: color-mix(in srgb, var(--bronze) 28%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.f-prompt-search-practice {
+  justify-self: start;
+  min-height: var(--tap);
+}
+
+.f-prompt-search-practice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

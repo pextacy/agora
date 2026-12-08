@@ -1,0 +1,109 @@
+/* Feature "golden-guess": arm toggle card under the board, armed glow on the guess box. */
+.f-golden-guess[hidden] {
+  display: none;
+}
+.f-golden-guess-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-golden-guess-head .card-title {
+  margin: 0;
+}
+.f-golden-guess-rules,
+.f-golden-guess-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-golden-guess-status {
+  color: var(--ink);
+}
+.f-golden-guess-bonus,
+.f-golden-guess-state {
+  background: color-mix(in srgb, var(--bronze) 18%, var(--surface));
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--bronze) 55%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.f-golden-guess-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-golden-guess-toggle {
+  min-height: var(--tap);
+  flex: 1 1 180px;
+  border: 2px solid var(--bronze);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+.f-golden-guess-toggle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bronze) 14%, var(--surface));
+}
+.f-golden-guess-toggle.is-armed {
+  background: color-mix(in srgb, var(--bronze) 30%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bronze) 35%, transparent);
+}
+.f-golden-guess-toggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.f-golden-guess-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-golden-guess.f-golden-guess-armed {
+  border-color: var(--bronze);
+}
+.f-golden-guess-hit {
+  border-color: var(--bronze);
+  background: color-mix(in srgb, var(--bronze) 8%, var(--surface));
+}
+
+/* Armed: the guess box itself glows so the player sees it while typing. */
+:root.f-golden-guess-armed .guess-input {
+  border-color: var(--bronze);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bronze) 40%, transparent);
+}
+
+.f-golden-guess-panel {
+  font-size: 0.95rem;
+}
+.f-golden-guess-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.f-golden-guess-fresh {
+  animation: f-golden-guess-pop 600ms var(--ease-out, ease-out);
+}
+@keyframes f-golden-guess-pop {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--bronze) 60%, transparent);
+  }
+  60% {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--bronze) 0%, transparent);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-golden-guess-fresh {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-golden-guess-fresh {
+  animation: none;
+}
+@media (max-width: 400px) {
+  .f-golden-guess-toggle {
+    flex-basis: 100%;
+  }
+}

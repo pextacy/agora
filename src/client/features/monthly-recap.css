@@ -1,0 +1,62 @@
+/* Feature "monthly-recap": "Your month in the Agora" hub panel. */
+.f-monthly-recap-card {
+  background: var(--surface-2);
+}
+.f-monthly-recap-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.f-monthly-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-monthly-recap-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  text-align: center;
+}
+.f-monthly-recap-value {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+.f-monthly-recap-name {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+.f-monthly-recap-facts {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 4px;
+  color: var(--ink-soft);
+}
+.f-monthly-recap-actions {
+  gap: 8px;
+  justify-content: flex-end;
+}
+.f-monthly-recap-actions .btn {
+  min-height: var(--tap);
+}
+.f-monthly-recap-empty,
+.f-monthly-recap-help {
+  margin: 0;
+}
+.f-monthly-recap-help {
+  font-size: 0.85rem;
+}
+@media (max-width: 400px) {
+  .f-monthly-recap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,6 @@
+export * from './cluster.ts'
+export * from './distance.ts'
+export * from './match.ts'
+export * from './normalise.ts'
+export * from './synonyms.ts'
+export type * from './types.ts'

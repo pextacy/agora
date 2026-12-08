@@ -1,0 +1,143 @@
+/* Feature "cheers": footer cheer bar + emoji floating up the screen. */
+.f-cheers[hidden] {
+  display: none;
+}
+.f-cheers {
+  gap: 10px;
+  padding: 14px 14px 12px;
+}
+.f-cheers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-cheers-title {
+  margin: 0;
+}
+.f-cheers-toggle {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.f-cheers-toggle[aria-pressed='true'] {
+  color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-cheers-toggle:focus-visible,
+.f-cheers-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-cheers-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-cheers-btn {
+  min-width: 0;
+  padding: 6px 4px;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.f-cheers-btn.is-cooling,
+.f-cheers-btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.f-cheers-emoji {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.f-cheers-count {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.f-cheers-bump {
+  background: var(--terra-wash);
+  border-color: color-mix(in srgb, var(--terra) 45%, transparent);
+}
+.f-cheers-bump .f-cheers-count {
+  color: var(--terra);
+}
+.f-cheers-cool {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.f-cheers-cool[hidden] {
+  display: none;
+}
+.f-cheers-cool-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  transform-origin: left center;
+}
+.f-cheers-status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Floating layer over the whole view; never intercepts taps. */
+.f-cheers-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+.f-cheers-float {
+  position: absolute;
+  bottom: -2.5rem;
+  font-size: 2rem;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: f-cheers-rise 2.4s var(--ease-out) forwards;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+}
+@keyframes f-cheers-rise {
+  0% {
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, -12vh) scale(1.1) rotate(var(--f-cheers-tilt, 0deg));
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--f-cheers-drift, 0px), -78vh) scale(0.9)
+      rotate(calc(var(--f-cheers-tilt, 0deg) * -1));
+    opacity: 0;
+  }
+}
+
+/* Motion off (in-game setting or OS): no floats, no pop; the counter colour change remains. */
+:root[data-motion='reduced'] .f-cheers-float {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-cheers-float {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .f-cheers-btn {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

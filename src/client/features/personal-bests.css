@@ -1,0 +1,58 @@
+/* Feature "personal-bests": results card line and the hub list. */
+.f-personal-bests[hidden] {
+  display: none;
+}
+.f-personal-bests {
+  border-color: var(--bronze);
+}
+.f-personal-bests-title {
+  margin: 0;
+  color: var(--bronze);
+}
+.f-personal-bests-beaten {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.f-personal-bests-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-personal-bests-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-personal-bests-row.is-empty {
+  background: transparent;
+  border-style: dashed;
+}
+.f-personal-bests-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.f-personal-bests-label {
+  font-weight: 700;
+}
+.f-personal-bests-when {
+  font-size: 0.85rem;
+}
+.f-personal-bests-value {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

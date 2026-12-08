@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "subreddit": {
+      "agoraMysteryTileEnabled": {
+        "type": "boolean",
+        "label": "Agora: mystery tile bonus",
+        "helpText": "Each board hides one bonus tile (never #1). Finding it adds half its share to the player's score. Default off. Turning it on or off changes scores of games finished after the change.",
+        "defaultValue": false
+      }
+    }
+  }
+}

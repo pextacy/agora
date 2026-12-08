@@ -1,0 +1,218 @@
+/* Feature "hivemind-score": ask-card summary + hub panel "Hive mind" (in sync with the crowd). */
+.f-hivemind-score-card[hidden],
+.f-hivemind-score-list[hidden],
+.f-hivemind-score-more[hidden],
+.f-hivemind-score-reset[hidden] {
+  display: none;
+}
+.f-hivemind-score-card,
+.f-hivemind-score-panel {
+  min-width: 0;
+}
+.f-hivemind-score-heading {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.f-hivemind-score-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.f-hivemind-score-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.f-hivemind-score-pct {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+}
+.f-hivemind-score-summary.is-compact .f-hivemind-score-pct {
+  font-size: 1.8rem;
+}
+.f-hivemind-score-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-hivemind-score-meter {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2, var(--stone));
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-hivemind-score-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--bronze), var(--terra));
+}
+.f-hivemind-score-panel.is-animated .f-hivemind-score-fill {
+  animation: f-hivemind-score-grow 520ms var(--ease-out) both;
+  transform-origin: left center;
+}
+@keyframes f-hivemind-score-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.f-hivemind-score-facts,
+.f-hivemind-score-empty,
+.f-hivemind-score-intro,
+.f-hivemind-score-status,
+.f-hivemind-score-last {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-hivemind-score-status:focus {
+  outline: none;
+}
+.f-hivemind-score-status:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-hivemind-score-last {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.f-hivemind-score-open {
+  align-self: flex-start;
+}
+.f-hivemind-score-chip {
+  min-height: 22px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+}
+.f-hivemind-score-chip.is-sync {
+  background: var(--olive-wash);
+  color: var(--olive);
+  border-color: color-mix(in srgb, var(--olive) 35%, transparent);
+}
+.f-hivemind-score-chip.is-off {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-hivemind-score-chip.is-hidden {
+  background: var(--ostrakon-pale);
+  color: var(--ostrakon);
+}
+.f-hivemind-score-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-hivemind-score-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--stone-deep);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.f-hivemind-score-item.is-sync {
+  border-left-color: var(--olive);
+}
+.f-hivemind-score-item.is-off {
+  border-left-color: var(--terra);
+}
+.f-hivemind-score-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-hivemind-score-panel.is-animated .f-hivemind-score-item {
+  animation: f-hivemind-score-in 240ms var(--ease-out) both;
+}
+@keyframes f-hivemind-score-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-motion='reduced']
+  .f-hivemind-score-panel.is-animated
+  .f-hivemind-score-item,
+[data-motion='reduced']
+  .f-hivemind-score-panel.is-animated
+  .f-hivemind-score-fill {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full'])
+    .f-hivemind-score-panel.is-animated
+    .f-hivemind-score-item,
+  html:not([data-motion='full'])
+    .f-hivemind-score-panel.is-animated
+    .f-hivemind-score-fill {
+    animation: none;
+  }
+}
+.f-hivemind-score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.f-hivemind-score-day {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.f-hivemind-score-prompt,
+.f-hivemind-score-answer,
+.f-hivemind-score-outcome,
+.f-hivemind-score-crowd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-hivemind-score-prompt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.f-hivemind-score-answer {
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-hivemind-score-outcome,
+.f-hivemind-score-crowd {
+  font-size: 0.82rem;
+}
+.f-hivemind-score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 400px) {
+  .f-hivemind-score-actions .btn {
+    flex: 1 1 100%;
+  }
+  .f-hivemind-score-pct {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,97 @@
+/* Feature "reminders": opt-in switch on the results card and in the ✦ More panel. */
+.f-reminders-card[hidden] {
+  display: none;
+}
+.f-reminders-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.f-reminders-head .card-title {
+  margin: 0;
+}
+.f-reminders-control {
+  gap: 6px;
+}
+.f-reminders-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+}
+.f-reminders-switch-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-reminders-knob {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--stone-deep);
+  border: 1px solid var(--line);
+  transition: background-color 0.18s var(--ease-out);
+}
+.f-reminders-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px var(--carve-dark);
+  transition: transform 0.18s var(--ease-out);
+}
+[data-motion='reduced'] .f-reminders-knob,
+[data-motion='reduced'] .f-reminders-knob::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-reminders-knob,
+  :root:not([data-motion='full']) .f-reminders-knob::after {
+    transition: none;
+  }
+}
+.f-reminders-switch.is-on {
+  border-color: var(--olive);
+  color: var(--olive);
+}
+.f-reminders-switch.is-on .f-reminders-knob {
+  background: var(--olive);
+}
+.f-reminders-switch.is-on .f-reminders-knob::after {
+  transform: translateX(16px);
+}
+.f-reminders-switch[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.f-reminders-switch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-reminders-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-reminders-intro {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.f-reminders-notes {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.88rem;
+}
+.f-reminders-notes li + li {
+  margin-top: 4px;
+}

@@ -1,0 +1,12 @@
+/* Feature "gift-freeze": hub modal form. */
+.f-gift-freeze-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-gift-freeze-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.f-gift-freeze-input {
+  width: 100%;
+}

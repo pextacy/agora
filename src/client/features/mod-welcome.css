@@ -1,0 +1,119 @@
+/* Feature "mod-welcome": one-time welcome card (header slot) and the moderator editor. */
+.f-mod-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 var(--gap);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--olive);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.f-mod-welcome[hidden] {
+  display: none;
+}
+.f-mod-welcome.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.f-mod-welcome-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.f-mod-welcome-kicker {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-mod-welcome-text {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.f-mod-welcome-ok {
+  align-self: flex-end;
+  min-height: var(--tap);
+  min-width: 120px;
+}
+.f-mod-welcome-ok:focus-visible,
+.f-mod-welcome-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Editor */
+.f-mod-welcome-small {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-mod-welcome-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.f-mod-welcome-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-mod-welcome-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-mod-welcome-count.is-near,
+.f-mod-welcome-count.is-over {
+  color: var(--ostrakon);
+  font-weight: 700;
+}
+.f-mod-welcome-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 5em;
+  resize: vertical;
+  font: inherit;
+}
+.f-mod-welcome-preview {
+  padding: 12px 14px;
+  border: 1px dashed var(--stone-deep);
+  border-top: 4px solid var(--olive);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.f-mod-welcome-preview .muted {
+  margin: 0;
+}
+.f-mod-welcome-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-mod-welcome-err:empty {
+  display: none;
+}
+.f-mod-welcome-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+.f-mod-welcome-danger {
+  color: var(--ostrakon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-mod-welcome {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .f-mod-welcome {
+  transition: none;
+}

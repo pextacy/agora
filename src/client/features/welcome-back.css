@@ -1,0 +1,42 @@
+/* Feature "welcome-back": one-off header card for returning players. */
+.f-welcome-back[hidden] {
+  display: none;
+}
+.f-welcome-back {
+  border-color: var(--olive);
+}
+.f-welcome-back-title {
+  margin: 0;
+}
+.f-welcome-back-lead,
+.f-welcome-back-streak {
+  margin: 0;
+}
+.f-welcome-back-h {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.f-welcome-back-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-welcome-back-board {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-welcome-back-prompt {
+  font-weight: 700;
+}
+.f-welcome-back-meta {
+  font-size: 0.85rem;
+}

@@ -1,0 +1,77 @@
+/* Feature "faq": FAQ and house rules panel and the moderator editor. */
+.f-faq-intro {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-faq-list {
+  display: grid;
+  gap: 6px;
+}
+.f-faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  padding: 0 12px;
+}
+.f-faq-q {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-faq-a {
+  margin: 0 0 12px;
+  white-space: pre-line;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.f-faq-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-faq-edit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.f-faq-edit-row {
+  padding: 10px;
+  border: 1px dashed var(--stone-deep);
+  border-radius: var(--r-sm);
+}
+.f-faq-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.f-faq-input {
+  width: 100%;
+}
+.f-faq-textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+.f-faq-count {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-faq-count.is-over {
+  color: var(--ostrakon);
+}
+.f-faq-row-actions {
+  justify-content: flex-end;
+}
+.f-faq-err {
+  margin: 0;
+  color: var(--ostrakon);
+}
+.f-faq-err:empty {
+  display: none;
+}

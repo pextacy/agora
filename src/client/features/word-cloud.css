@@ -1,0 +1,232 @@
+/* Feature "word-cloud": results card and the word cloud modal. */
+.f-word-cloud-card .card-sub {
+  margin: 0;
+}
+
+.f-word-cloud-open {
+  min-height: var(--tap);
+  align-self: flex-start;
+}
+
+.f-word-cloud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+}
+
+.f-word-cloud-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 160px;
+}
+
+.f-word-cloud-intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.f-word-cloud-tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.f-word-cloud-toggle {
+  min-height: var(--tap);
+}
+
+.f-word-cloud-stage {
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* The cloud: a centred, wrapping row of sized words placed centre-out by layoutCloud(). */
+.f-word-cloud-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.f-word-cloud-word {
+  max-width: 100%;
+  font-family: var(--serif);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+
+.f-word-cloud-s1 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.f-word-cloud-s2 {
+  font-size: 1rem;
+}
+.f-word-cloud-s3 {
+  font-size: 1.2rem;
+}
+.f-word-cloud-s4 {
+  font-size: 1.5rem;
+}
+.f-word-cloud-s5 {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+.f-word-cloud-s6 {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.f-word-cloud-t0 {
+  color: var(--terra);
+}
+.f-word-cloud-t1 {
+  color: var(--olive);
+}
+.f-word-cloud-t2 {
+  color: var(--bronze);
+}
+.f-word-cloud-t3 {
+  color: var(--ink);
+}
+.f-word-cloud-t4 {
+  color: var(--ostrakon);
+}
+
+.f-word-cloud-cloud.is-animated .f-word-cloud-word {
+  animation: f-word-cloud-in 360ms var(--ease-out) both;
+  animation-delay: var(--f-word-cloud-delay, 0ms);
+}
+
+@keyframes f-word-cloud-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-word-cloud-cloud.is-animated .f-word-cloud-word {
+    animation: none;
+  }
+}
+
+/* Ranked list view. */
+.f-word-cloud-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.f-word-cloud-row {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) minmax(48px, 30%) 2.6em;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.f-word-cloud-rank,
+.f-word-cloud-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-word-cloud-count {
+  text-align: right;
+}
+
+.f-word-cloud-label {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.f-word-cloud-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.f-word-cloud-bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--terra);
+}
+
+.f-word-cloud-foot {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Moderator tools. */
+.f-word-cloud-mod summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.f-word-cloud-mod-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.f-word-cloud-remove {
+  min-height: 36px;
+  padding: 4px 10px;
+}
+
+.f-word-cloud-remove.is-armed {
+  border-color: var(--ostrakon);
+  color: var(--ostrakon);
+}
+
+.f-word-cloud-toggle:focus-visible,
+.f-word-cloud-open:focus-visible,
+.f-word-cloud-remove:focus-visible,
+.f-word-cloud-mod summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  .f-word-cloud-s5 {
+    font-size: 1.6rem;
+  }
+  .f-word-cloud-s6 {
+    font-size: 1.95rem;
+  }
+  .f-word-cloud-cloud {
+    gap: 2px 8px;
+  }
+}

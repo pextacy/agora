@@ -1,0 +1,50 @@
+/* Feature "keyboard-shortcuts": the cheat sheet. */
+.f-keyboard-shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.f-keyboard-shortcuts-table th,
+.f-keyboard-shortcuts-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.f-keyboard-shortcuts-table th {
+  width: 1%;
+  padding-right: 14px;
+  white-space: nowrap;
+}
+.f-keyboard-shortcuts-table td {
+  color: var(--ink-soft);
+}
+.f-keyboard-shortcuts-table tr:last-child th,
+.f-keyboard-shortcuts-table tr:last-child td {
+  border-bottom: 0;
+}
+.f-keyboard-shortcuts-kbd {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 7px;
+  border: 1px solid var(--stone-deep);
+  border-bottom-width: 2px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.f-keyboard-shortcuts-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+#leaderboard:focus {
+  outline: none;
+}
+#leaderboard:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: var(--r);
+}

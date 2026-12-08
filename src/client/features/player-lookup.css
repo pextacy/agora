@@ -1,0 +1,109 @@
+/* Feature "player-lookup": moderator view of a player's game record. */
+.f-player-lookup-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-player-lookup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.f-player-lookup-prefix {
+  flex: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.f-player-lookup-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.f-player-lookup-bar .btn {
+  flex: none;
+  min-height: var(--tap);
+}
+.f-player-lookup-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-player-lookup-err:empty,
+.f-player-lookup-out:empty {
+  display: none;
+}
+.f-player-lookup-out {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.f-player-lookup-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-player-lookup-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.f-player-lookup-stat {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.f-player-lookup-stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.f-player-lookup-stat-value {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-player-lookup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f-player-lookup-section .muted {
+  margin: 0;
+}
+.f-player-lookup-h {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.f-player-lookup-games,
+.f-player-lookup-flags,
+.f-player-lookup-bans {
+  margin: 0;
+  padding-left: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f-player-lookup-games {
+  font-variant-numeric: tabular-nums;
+}
+.f-player-lookup-flags li,
+.f-player-lookup-ban {
+  display: flex;
+  flex-direction: column;
+}
+.f-player-lookup-ban.is-active {
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-player-lookup-note {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.f-player-lookup-small {
+  margin: 0;
+  font-size: 0.82rem;
+}

@@ -1,0 +1,378 @@
+/* Feature "weekly-recap": "Our Agora" personality card modal + toolbar badge. */
+.tool-btn.f-weekly-recap-new {
+  position: relative;
+}
+.tool-btn.f-weekly-recap-new::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--terra);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.f-weekly-recap-body {
+  min-height: 140px;
+}
+
+.f-weekly-recap-loading,
+.f-weekly-recap-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 8px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.f-weekly-recap-empty p {
+  margin: 0;
+  max-width: 34ch;
+}
+
+/* ---------- hero card */
+.f-weekly-recap-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, var(--r));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--terra) 12%, var(--surface)) 0%,
+    var(--surface) 55%,
+    color-mix(in srgb, var(--olive) 10%, var(--surface)) 100%
+  );
+  color: var(--ink);
+}
+
+.f-weekly-recap-hero.is-animated {
+  animation: f-weekly-recap-rise 360ms var(--ease-out, ease-out) both;
+}
+
+@keyframes f-weekly-recap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-motion='reduced'] .f-weekly-recap-hero.is-animated {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-weekly-recap-hero.is-animated {
+    animation: none;
+  }
+}
+
+.f-weekly-recap-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft, var(--muted));
+}
+
+.f-weekly-recap-archetype {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.f-weekly-recap-label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.f-weekly-recap-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.f-weekly-recap-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-weekly-recap-trait {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.f-weekly-recap-trait-blurb {
+  color: var(--ink-soft, var(--ink));
+}
+
+.f-weekly-recap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.f-weekly-recap-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: var(--r-sm, 6px);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.f-weekly-recap-stat-value {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.f-weekly-recap-stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- actions */
+.f-weekly-recap-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f-weekly-recap-actions .btn,
+.f-weekly-recap-nav .btn,
+.f-weekly-recap-link {
+  min-height: var(--tap, 44px);
+}
+
+.f-weekly-recap-share summary {
+  min-height: var(--tap, 44px);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.f-weekly-recap-share-text {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--r-sm, 6px);
+  background: var(--surface-2, var(--surface));
+  color: var(--ink);
+  font-family: var(--mono, monospace);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- day list */
+.f-weekly-recap-h {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.f-weekly-recap-days {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-weekly-recap-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.f-weekly-recap-day.is-seeded {
+  background: var(--surface-2, var(--surface));
+}
+
+.f-weekly-recap-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.f-weekly-recap-day-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft, var(--muted));
+  margin-inline-end: auto;
+}
+
+.f-weekly-recap-chip {
+  font-size: 0.72rem;
+}
+.f-weekly-recap-chip.is-unanimous {
+  background: var(--olive-wash, transparent);
+  color: var(--olive);
+}
+.f-weekly-recap-chip.is-split {
+  background: color-mix(in srgb, var(--bronze) 16%, var(--surface));
+  color: var(--ink);
+}
+.f-weekly-recap-chip.is-chaotic {
+  background: var(--terra-wash, transparent);
+  color: var(--terra);
+}
+
+.f-weekly-recap-mark {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.f-weekly-recap-mark.is-unanimous {
+  color: var(--olive);
+}
+.f-weekly-recap-mark.is-divisive {
+  color: var(--terra);
+}
+
+.f-weekly-recap-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.f-weekly-recap-seeded,
+.f-weekly-recap-day-meta,
+.f-weekly-recap-note {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.f-weekly-recap-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-weekly-recap-answer {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) minmax(48px, 30%) 3em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.f-weekly-recap-answer.is-lead {
+  font-weight: 700;
+}
+
+.f-weekly-recap-answer-rank {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-weekly-recap-answer-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.f-weekly-recap-answer-share {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-weekly-recap-bar {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2, var(--line));
+  overflow: hidden;
+}
+
+.f-weekly-recap-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bronze);
+}
+.f-weekly-recap-bar-fill.is-lead {
+  background: var(--terra);
+}
+
+.f-weekly-recap-post {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.f-weekly-recap-nav {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.f-weekly-recap-nav .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 360px) {
+  .f-weekly-recap-hero {
+    padding: 12px;
+  }
+  .f-weekly-recap-name {
+    font-size: 1.3rem;
+  }
+  .f-weekly-recap-answer {
+    grid-template-columns: 2em minmax(0, 1fr) 3em;
+  }
+  .f-weekly-recap-answer .f-weekly-recap-bar {
+    display: none;
+  }
+}
+
+:root[data-contrast='high'] .f-weekly-recap-day,
+:root[data-contrast='high'] .f-weekly-recap-hero,
+:root[data-contrast='high'] .f-weekly-recap-stat {
+  border-color: var(--ink);
+}

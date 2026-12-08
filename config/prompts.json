@@ -1,0 +1,1689 @@
+{
+  "prologue": {
+    "id": "p00",
+    "prompt": "Name something you always forget at home",
+    "category": "home",
+    "seed": [
+      ["Phone", 26],
+      ["Keys", 21],
+      ["Wallet", 15],
+      ["Phone charger", 12],
+      ["Headphones", 11],
+      ["Water bottle", 8],
+      ["Lunch", 7],
+      ["Umbrella", 6],
+      ["Sunglasses", 5],
+      ["Glasses", 4],
+      ["Jacket", 3],
+      ["Homework", 3],
+      ["Lip balm", 2]
+    ]
+  },
+  "prompts": [
+    {
+      "id": "p01",
+      "prompt": "Name a thing people do while waiting for the microwave",
+      "category": "home",
+      "seed": [
+        ["Stare at it", 27],
+        ["Scroll on phone", 22],
+        ["Open it early", 14],
+        ["Count down", 10],
+        ["Tap their foot", 8],
+        ["Clean the counter", 6],
+        ["Dance", 5],
+        ["Check the fridge", 4],
+        ["Make a drink", 3],
+        ["Sigh loudly", 3],
+        ["Stop it at 0:01", 2]
+      ]
+    },
+    {
+      "id": "p02",
+      "prompt": "Best snack at 2 a.m.",
+      "category": "food",
+      "seed": [
+        ["Cereal", 23],
+        ["Chips", 20],
+        ["Ice cream", 15],
+        ["Cold pizza", 13],
+        ["Instant noodles", 10],
+        ["Cookies", 8],
+        ["Peanut butter", 6],
+        ["Popcorn", 5],
+        ["Cheese", 4],
+        ["Leftovers", 4],
+        ["Toast", 3],
+        ["Pickles", 2]
+      ]
+    },
+    {
+      "id": "p03",
+      "prompt": "Name something people lie about on the internet",
+      "category": "internet",
+      "seed": [
+        ["Age", 25],
+        ["Height", 19],
+        ["Reading the article", 14],
+        ["Job", 11],
+        ["Being fine", 9],
+        ["Weight", 7],
+        ["Location", 6],
+        ["Salary", 5],
+        ["Having a girlfriend", 4],
+        ["Being a doctor", 3],
+        ["Reading the terms", 3],
+        ["Being a lawyer", 2]
+      ]
+    },
+    {
+      "id": "p04",
+      "prompt": "Name a reason you'd be late to school or work",
+      "category": "work",
+      "seed": [
+        ["Overslept", 30],
+        ["Traffic", 22],
+        ["Missed the bus", 13],
+        ["Alarm didn't go off", 10],
+        ["Couldn't find keys", 7],
+        ["Coffee line", 6],
+        ["Car trouble", 5],
+        ["Bad weather", 4],
+        ["Train delay", 4],
+        ["Pet emergency", 3],
+        ["Wrong shoes", 2]
+      ]
+    },
+    {
+      "id": "p05",
+      "prompt": "Name something you find in every junk drawer",
+      "category": "home",
+      "seed": [
+        ["Batteries", 22],
+        ["Rubber bands", 18],
+        ["Pens", 15],
+        ["Takeout menus", 11],
+        ["Tape", 9],
+        ["Mystery keys", 8],
+        ["Scissors", 6],
+        ["Old charger", 5],
+        ["Twist ties", 4],
+        ["Coupons", 4],
+        ["Birthday candles", 3],
+        ["Soy sauce packets", 3],
+        ["Screwdriver", 2]
+      ]
+    },
+    {
+      "id": "p06",
+      "prompt": "Name a pizza topping people argue about",
+      "category": "food",
+      "seed": [
+        ["Pineapple", 41],
+        ["Anchovies", 19],
+        ["Olives", 11],
+        ["Mushrooms", 8],
+        ["Ham", 5],
+        ["Jalapenos", 5],
+        ["Onions", 4],
+        ["Corn", 3],
+        ["Broccoli", 3],
+        ["Peppers", 2],
+        ["Tuna", 2]
+      ]
+    },
+    {
+      "id": "p07",
+      "prompt": "Name a word you'd use to describe a cat",
+      "category": "home",
+      "seed": [
+        ["Fluffy", 21],
+        ["Lazy", 17],
+        ["Independent", 14],
+        ["Cute", 12],
+        ["Sassy", 9],
+        ["Curious", 7],
+        ["Grumpy", 6],
+        ["Chaotic", 5],
+        ["Soft", 4],
+        ["Sleepy", 4],
+        ["Judgy", 3],
+        ["Majestic", 2]
+      ]
+    },
+    {
+      "id": "p08",
+      "prompt": "Name something people do before going to bed",
+      "category": "home",
+      "seed": [
+        ["Brush teeth", 32],
+        ["Scroll on phone", 21],
+        ["Read a book", 12],
+        ["Shower", 9],
+        ["Set an alarm", 8],
+        ["Drink water", 5],
+        ["Check the locks", 5],
+        ["Wash face", 4],
+        ["Watch a show", 4],
+        ["Pray", 3],
+        ["Snack", 2]
+      ]
+    },
+    {
+      "id": "p09",
+      "prompt": "Name a thing every group chat has",
+      "category": "internet",
+      "seed": [
+        ["Memes", 26],
+        ["Silent one", 18],
+        ["Someone who never replies", 13],
+        ["Inside jokes", 11],
+        ["Too many emojis", 9],
+        ["Plans that never happen", 7],
+        ["Voice notes", 6],
+        ["GIFs", 5],
+        ["Drama", 4],
+        ["Typos", 3],
+        ["Mom", 2]
+      ]
+    },
+    {
+      "id": "p10",
+      "prompt": "Name something you'd bring to a desert island",
+      "category": "travel",
+      "seed": [
+        ["Water", 24],
+        ["Knife", 17],
+        ["Lighter", 13],
+        ["Phone", 11],
+        ["Book", 9],
+        ["Sunscreen", 7],
+        ["Dog", 6],
+        ["Tent", 5],
+        ["Fishing rod", 4],
+        ["Rope", 4],
+        ["Hammock", 3],
+        ["Snacks", 3],
+        ["Volleyball", 2]
+      ]
+    },
+    {
+      "id": "p11",
+      "prompt": "Name a thing you do on Reddit at least once a day",
+      "category": "reddit",
+      "seed": [
+        ["Upvote", 26],
+        ["Scroll", 21],
+        ["Read comments first", 14],
+        ["Lurk", 11],
+        ["Look at memes", 9],
+        ["Comment", 7],
+        ["Check notifications", 5],
+        ["Look at cute animals", 5],
+        ["Downvote", 4],
+        ["Post", 3],
+        ["Save a post", 3],
+        ["Sort by new", 2]
+      ]
+    },
+    {
+      "id": "p12",
+      "prompt": "Name a food that's better the next day",
+      "category": "food",
+      "seed": [
+        ["Pizza", 33],
+        ["Chili", 15],
+        ["Lasagna", 13],
+        ["Curry", 10],
+        ["Soup", 8],
+        ["Fried rice", 6],
+        ["Spaghetti", 5],
+        ["Stew", 4],
+        ["Chinese takeout", 4],
+        ["Mac and cheese", 3],
+        ["Cake", 2]
+      ]
+    },
+    {
+      "id": "p13",
+      "prompt": "Name something people collect",
+      "category": "hobbies",
+      "seed": [
+        ["Stamps", 22],
+        ["Coins", 20],
+        ["Trading cards", 15],
+        ["Rocks", 10],
+        ["Vinyl records", 9],
+        ["Plushies", 7],
+        ["Magnets", 6],
+        ["Shoes", 5],
+        ["Books", 4],
+        ["Mugs", 3],
+        ["Funko Pops", 3],
+        ["Plastic bags", 2]
+      ]
+    },
+    {
+      "id": "p14",
+      "prompt": "Name a sound that instantly wakes you up",
+      "category": "home",
+      "seed": [
+        ["Alarm", 27],
+        ["Dog barking", 17],
+        ["Baby crying", 13],
+        ["Thunder", 11],
+        ["Phone ringing", 9],
+        ["Cat throwing up", 7],
+        ["Doorbell", 6],
+        ["Smoke alarm", 5],
+        ["Garbage truck", 4],
+        ["Someone calling my name", 3],
+        ["Glass breaking", 2]
+      ]
+    },
+    {
+      "id": "p15",
+      "prompt": "Name the best way to spend a lazy Sunday",
+      "category": "weekend",
+      "seed": [
+        ["Sleep in", 30],
+        ["Binge Netflix", 20],
+        ["Brunch", 14],
+        ["Read", 10],
+        ["Nap", 9],
+        ["Take a walk", 6],
+        ["Video games", 5],
+        ["Cook", 4],
+        ["Stay in pajamas", 4],
+        ["Do nothing", 3],
+        ["Bake", 2],
+        ["Picnic", 2]
+      ]
+    },
+    {
+      "id": "p16",
+      "prompt": "Name something every student forgets",
+      "category": "school",
+      "seed": [
+        ["Homework", 30],
+        ["Pencil", 20],
+        ["Lunch", 14],
+        ["Calculator", 11],
+        ["Gym clothes", 9],
+        ["Permission slip", 7],
+        ["Charger", 5],
+        ["Textbook", 5],
+        ["Locker combination", 4],
+        ["Password", 3],
+        ["Eraser", 2]
+      ]
+    },
+    {
+      "id": "p17",
+      "prompt": "Name a chore people put off until the weekend",
+      "category": "weekend",
+      "seed": [
+        ["Laundry", 34],
+        ["Vacuuming", 15],
+        ["Dishes", 13],
+        ["Grocery run", 10],
+        ["Cleaning the bathroom", 8],
+        ["Mowing the lawn", 7],
+        ["Taking out the trash", 5],
+        ["Changing the sheets", 4],
+        ["Dusting", 3],
+        ["Meal prep", 2],
+        ["Organizing the closet", 2]
+      ]
+    },
+    {
+      "id": "p18",
+      "prompt": "Name a toy every 90s kid had",
+      "category": "nostalgia",
+      "seed": [
+        ["Tamagotchi", 26],
+        ["Game Boy", 22],
+        ["Furby", 16],
+        ["Beanie Babies", 12],
+        ["Yo-yo", 9],
+        ["Pogs", 7],
+        ["Polly Pocket", 5],
+        ["Etch A Sketch", 4],
+        ["Slinky", 4],
+        ["Bop It", 3],
+        ["Lite-Brite", 2],
+        ["Tickle Me Elmo", 2]
+      ]
+    },
+    {
+      "id": "p19",
+      "prompt": "Name something people do on a Friday night",
+      "category": "weekend",
+      "seed": [
+        ["Order pizza", 22],
+        ["Go out with friends", 18],
+        ["Watch a movie", 16],
+        ["Sleep early", 11],
+        ["Play video games", 9],
+        ["Go to a party", 7],
+        ["Date night", 6],
+        ["Netflix", 5],
+        ["Go dancing", 4],
+        ["Karaoke", 3],
+        ["Bowling", 2]
+      ]
+    },
+    {
+      "id": "p20",
+      "prompt": "Name a school subject people love to hate",
+      "category": "school",
+      "seed": [
+        ["Math", 38],
+        ["Chemistry", 15],
+        ["Gym", 12],
+        ["History", 10],
+        ["Physics", 7],
+        ["French", 5],
+        ["Spanish", 5],
+        ["English", 4],
+        ["Algebra", 4],
+        ["Biology", 3],
+        ["Geography", 2]
+      ]
+    },
+    {
+      "id": "p21",
+      "prompt": "Name a type of post you'll always upvote",
+      "category": "reddit",
+      "seed": [
+        ["Cute animals", 30],
+        ["Memes", 22],
+        ["Wholesome stories", 14],
+        ["Before and after", 10],
+        ["Food pics", 8],
+        ["Funny videos", 6],
+        ["Life pro tips", 5],
+        ["Art", 4],
+        ["Showerthoughts", 3],
+        ["Puns", 3],
+        ["Nature photos", 2]
+      ]
+    },
+    {
+      "id": "p22",
+      "prompt": "Name something you always pack for a trip",
+      "category": "travel",
+      "seed": [
+        ["Phone charger", 26],
+        ["Toothbrush", 20],
+        ["Underwear", 16],
+        ["Socks", 12],
+        ["Passport", 10],
+        ["Snacks", 8],
+        ["Headphones", 6],
+        ["Sunglasses", 5],
+        ["Pajamas", 4],
+        ["Book", 3],
+        ["Medicine", 3],
+        ["Pillow", 2]
+      ]
+    },
+    {
+      "id": "p23",
+      "prompt": "Name something from the 2000s you miss",
+      "category": "nostalgia",
+      "seed": [
+        ["Flip phones", 22],
+        ["MySpace", 18],
+        ["Blockbuster", 15],
+        ["iPods", 13],
+        ["MSN Messenger", 11],
+        ["Burned CDs", 8],
+        ["Club Penguin", 7],
+        ["Dial-up", 5],
+        ["Snake on Nokia", 4],
+        ["Disney Channel", 3],
+        ["Webkinz", 3],
+        ["LimeWire", 2]
+      ]
+    },
+    {
+      "id": "p24",
+      "prompt": "Name something people do in a boring meeting",
+      "category": "work",
+      "seed": [
+        ["Doodle", 25],
+        ["Check phone", 21],
+        ["Zone out", 15],
+        ["Check email", 11],
+        ["Daydream", 9],
+        ["Nod along", 7],
+        ["Take fake notes", 6],
+        ["Fall asleep", 5],
+        ["Watch the clock", 4],
+        ["Snack", 3],
+        ["Text a coworker", 2]
+      ]
+    },
+    {
+      "id": "p25",
+      "prompt": "Name a hobby people pick up and quit",
+      "category": "hobbies",
+      "seed": [
+        ["Guitar", 28],
+        ["Gym workouts", 20],
+        ["Knitting", 14],
+        ["Running", 11],
+        ["Painting", 9],
+        ["Learning a language", 7],
+        ["Yoga", 5],
+        ["Baking bread", 5],
+        ["Journaling", 4],
+        ["Piano", 3],
+        ["Chess", 2],
+        ["Skateboarding", 2]
+      ]
+    },
+    {
+      "id": "p26",
+      "prompt": "Name a brunch item worth waking up for",
+      "category": "weekend",
+      "seed": [
+        ["Pancakes", 24],
+        ["Eggs Benedict", 20],
+        ["French toast", 16],
+        ["Avocado toast", 12],
+        ["Waffles", 10],
+        ["Bacon", 8],
+        ["Omelette", 6],
+        ["Hash browns", 5],
+        ["Chicken and waffles", 4],
+        ["Breakfast burrito", 3],
+        ["Bagels", 2],
+        ["Fruit salad", 2]
+      ]
+    },
+    {
+      "id": "p27",
+      "prompt": "Name something you find in a school backpack",
+      "category": "school",
+      "seed": [
+        ["Books", 25],
+        ["Pencil case", 19],
+        ["Notebook", 16],
+        ["Laptop", 12],
+        ["Water bottle", 9],
+        ["Snacks", 7],
+        ["Calculator", 5],
+        ["Gum", 4],
+        ["Crumpled homework", 4],
+        ["Headphones", 3],
+        ["Old banana", 2]
+      ]
+    },
+    {
+      "id": "p28",
+      "prompt": "Name a phrase you see in every Reddit thread",
+      "category": "reddit",
+      "seed": [
+        ["This", 26],
+        ["Username checks out", 18],
+        ["Came here to say this", 15],
+        ["Edit: thanks for the gold", 11],
+        ["Source?", 9],
+        ["Take my upvote", 7],
+        ["Underrated comment", 5],
+        ["Happy cake day", 5],
+        ["OP delivers", 4],
+        ["Am I the only one", 3],
+        ["Instructions unclear", 2],
+        ["Found the Canadian", 2]
+      ]
+    },
+    {
+      "id": "p29",
+      "prompt": "Name something that happens at the airport",
+      "category": "travel",
+      "seed": [
+        ["Long security line", 22],
+        ["Delayed flight", 20],
+        ["Expensive food", 14],
+        ["Lost luggage", 11],
+        ["Taking off shoes", 9],
+        ["Running to the gate", 8],
+        ["People watching", 6],
+        ["Boarding announcements", 5],
+        ["Waiting", 5],
+        ["Duty free shopping", 4],
+        ["Crying babies", 3],
+        ["Overpriced water", 2]
+      ]
+    },
+    {
+      "id": "p30",
+      "prompt": "Name a snack from your childhood",
+      "category": "nostalgia",
+      "seed": [
+        ["Gushers", 22],
+        ["Dunkaroos", 18],
+        ["Fruit Roll-Ups", 15],
+        ["Lunchables", 13],
+        ["Goldfish", 10],
+        ["Capri Sun", 8],
+        ["Pudding cups", 6],
+        ["Fruit snacks", 5],
+        ["Go-Gurt", 4],
+        ["Ants on a log", 3],
+        ["Bagel Bites", 3],
+        ["Pop-Tarts", 2]
+      ]
+    },
+    {
+      "id": "p31",
+      "prompt": "Name a thing that's always broken at the office",
+      "category": "work",
+      "seed": [
+        ["Printer", 38],
+        ["Coffee machine", 18],
+        ["Wifi", 13],
+        ["Microwave", 8],
+        ["Elevator", 6],
+        ["AC", 5],
+        ["Projector", 5],
+        ["Stapler", 4],
+        ["Chair", 3],
+        ["Vending machine", 3],
+        ["Door", 2]
+      ]
+    },
+    {
+      "id": "p32",
+      "prompt": "Name a board game that ruins friendships",
+      "category": "hobbies",
+      "seed": [
+        ["Monopoly", 45],
+        ["Uno", 18],
+        ["Risk", 12],
+        ["Scrabble", 9],
+        ["Catan", 7],
+        ["Sorry", 5],
+        ["Jenga", 4],
+        ["Clue", 3],
+        ["Pictionary", 2],
+        ["Trivial Pursuit", 2]
+      ]
+    },
+    {
+      "id": "p33",
+      "prompt": "Name a reason to cancel weekend plans",
+      "category": "weekend",
+      "seed": [
+        ["Too tired", 26],
+        ["Rain", 18],
+        ["Sick", 14],
+        ["No money", 12],
+        ["Netflix", 9],
+        ["Family stuff", 7],
+        ["Work", 6],
+        ["Social battery is dead", 5],
+        ["Forgot", 4],
+        ["Bad hair day", 3],
+        ["Car broke down", 2]
+      ]
+    },
+    {
+      "id": "p34",
+      "prompt": "Name a food you put hot sauce on",
+      "category": "food",
+      "seed": [
+        ["Eggs", 28],
+        ["Tacos", 22],
+        ["Pizza", 15],
+        ["Wings", 12],
+        ["Burritos", 9],
+        ["Fries", 7],
+        ["Everything", 6],
+        ["Rice", 5],
+        ["Mac and cheese", 4],
+        ["Noodles", 4],
+        ["Popcorn", 3],
+        ["Avocado toast", 2]
+      ]
+    },
+    {
+      "id": "p35",
+      "prompt": "Name an excuse for not doing homework",
+      "category": "school",
+      "seed": [
+        ["Dog ate it", 30],
+        ["Forgot", 22],
+        ["Too tired", 12],
+        ["Left it at home", 10],
+        ["Didn't understand it", 8],
+        ["Computer crashed", 7],
+        ["Was sick", 5],
+        ["Too busy", 4],
+        ["Internet was down", 3],
+        ["Didn't know it was due", 3],
+        ["Lost it", 2]
+      ]
+    },
+    {
+      "id": "p36",
+      "prompt": "Name a rule every subreddit has",
+      "category": "reddit",
+      "seed": [
+        ["No spam", 26],
+        ["Be nice", 22],
+        ["No reposts", 16],
+        ["Stay on topic", 11],
+        ["No self-promotion", 9],
+        ["Search before posting", 7],
+        ["Use flair", 5],
+        ["No memes", 4],
+        ["No low-effort posts", 3],
+        ["Read the rules", 3],
+        ["No personal info", 2]
+      ]
+    },
+    {
+      "id": "p37",
+      "prompt": "Name something you find in a hotel room",
+      "category": "travel",
+      "seed": [
+        ["Bed", 26],
+        ["TV", 19],
+        ["Mini fridge", 14],
+        ["Bible", 10],
+        ["Towels", 9],
+        ["Tiny soaps", 8],
+        ["Iron", 6],
+        ["Coffee maker", 5],
+        ["Safe", 4],
+        ["Hair dryer", 3],
+        ["Room service menu", 3],
+        ["Ice bucket", 2]
+      ]
+    },
+    {
+      "id": "p38",
+      "prompt": "Name a TV show you watched after school",
+      "category": "nostalgia",
+      "seed": [
+        ["SpongeBob", 30],
+        ["Pokémon", 18],
+        ["Arthur", 13],
+        ["Rugrats", 10],
+        ["Hey Arnold", 7],
+        ["Scooby-Doo", 7],
+        ["Power Rangers", 6],
+        ["Hannah Montana", 5],
+        ["Magic School Bus", 4],
+        ["Bill Nye", 3],
+        ["Recess", 2],
+        ["Dragon Ball Z", 2]
+      ]
+    },
+    {
+      "id": "p39",
+      "prompt": "Name a thing you'd find on a coworker's desk",
+      "category": "work",
+      "seed": [
+        ["Coffee mug", 26],
+        ["Family photo", 18],
+        ["Plant", 15],
+        ["Sticky notes", 12],
+        ["Snacks", 9],
+        ["Stapler", 7],
+        ["Water bottle", 6],
+        ["Hand sanitizer", 5],
+        ["Headphones", 4],
+        ["Calendar", 3],
+        ["Stress ball", 3],
+        ["Fidget toy", 2]
+      ]
+    },
+    {
+      "id": "p40",
+      "prompt": "Name something people grow in a garden",
+      "category": "hobbies",
+      "seed": [
+        ["Tomatoes", 34],
+        ["Flowers", 17],
+        ["Herbs", 12],
+        ["Carrots", 9],
+        ["Lettuce", 7],
+        ["Peppers", 6],
+        ["Strawberries", 5],
+        ["Cucumbers", 5],
+        ["Zucchini", 4],
+        ["Potatoes", 3],
+        ["Sunflowers", 3],
+        ["Weeds", 2]
+      ]
+    },
+    {
+      "id": "p41",
+      "prompt": "Name a reason you'd unfollow someone",
+      "category": "internet",
+      "seed": [
+        ["Too many posts", 24],
+        ["Politics", 20],
+        ["Oversharing", 15],
+        ["Ads", 12],
+        ["Drama", 10],
+        ["Selfies", 8],
+        ["Spoilers", 6],
+        ["Bragging", 5],
+        ["Rude comments", 4],
+        ["Fake news", 3],
+        ["Vague posts", 3],
+        ["Spam", 2]
+      ]
+    },
+    {
+      "id": "p42",
+      "prompt": "Name a weekend activity for the whole family",
+      "category": "weekend",
+      "seed": [
+        ["Movie night", 26],
+        ["Board games", 20],
+        ["Picnic", 14],
+        ["Bike ride", 11],
+        ["Beach day", 8],
+        ["Zoo", 7],
+        ["Bowling", 6],
+        ["Hiking", 5],
+        ["Barbecue", 4],
+        ["Mini golf", 3],
+        ["Baking", 2]
+      ]
+    },
+    {
+      "id": "p43",
+      "prompt": "Name a food you'd never share",
+      "category": "food",
+      "seed": [
+        ["Fries", 24],
+        ["Pizza", 20],
+        ["Chocolate", 16],
+        ["Ice cream", 12],
+        ["Dessert", 9],
+        ["Sushi", 7],
+        ["Chicken nuggets", 6],
+        ["Candy", 5],
+        ["Steak", 4],
+        ["Popcorn", 3],
+        ["Cheesecake", 3],
+        ["Dumplings", 2]
+      ]
+    },
+    {
+      "id": "p44",
+      "prompt": "Name something that happens on the last day of school",
+      "category": "school",
+      "seed": [
+        ["Party", 22],
+        ["Signing yearbooks", 18],
+        ["Cleaning out lockers", 15],
+        ["Movies in class", 12],
+        ["Water fights", 9],
+        ["Crying", 8],
+        ["Early dismissal", 7],
+        ["Saying goodbye", 6],
+        ["Pranks", 5],
+        ["No homework", 4],
+        ["Field day", 3],
+        ["Happy teachers", 2]
+      ]
+    },
+    {
+      "id": "p45",
+      "prompt": "Name a subreddit everyone has visited at least once",
+      "category": "reddit",
+      "seed": [
+        ["AskReddit", 32],
+        ["Today I Learned", 16],
+        ["Funny", 13],
+        ["Aww", 11],
+        ["Gaming", 8],
+        ["News", 6],
+        ["Mildly Interesting", 5],
+        ["Showerthoughts", 4],
+        ["Explain Like I'm Five", 3],
+        ["Movies", 3],
+        ["Cats", 2]
+      ]
+    },
+    {
+      "id": "p46",
+      "prompt": "Name a souvenir people bring back from vacation",
+      "category": "travel",
+      "seed": [
+        ["T-shirt", 26],
+        ["Magnet", 20],
+        ["Keychain", 15],
+        ["Postcard", 11],
+        ["Shot glass", 9],
+        ["Snow globe", 7],
+        ["Sand", 5],
+        ["Seashells", 5],
+        ["Hat", 4],
+        ["Mug", 3],
+        ["Local snacks", 3],
+        ["Sunburn", 2]
+      ]
+    },
+    {
+      "id": "p47",
+      "prompt": "Name a sound that takes you back",
+      "category": "nostalgia",
+      "seed": [
+        ["Dial-up internet", 26],
+        ["Nokia ringtone", 18],
+        ["Ice cream truck", 15],
+        ["Windows startup", 12],
+        ["Game Boy ding", 8],
+        ["School bell", 7],
+        ["VHS rewinding", 5],
+        ["Mario coin", 5],
+        ["Mom calling for dinner", 3],
+        ["AIM door", 3],
+        ["Tamagotchi beep", 2]
+      ]
+    },
+    {
+      "id": "p48",
+      "prompt": "Name a question you hear in every job interview",
+      "category": "work",
+      "seed": [
+        ["Tell me about yourself", 30],
+        ["Where do you see yourself", 22],
+        ["What's your biggest weakness", 18],
+        ["Why do you want this job", 12],
+        ["Any questions for us", 8],
+        ["What are your strengths", 7],
+        ["Why should we hire you", 6],
+        ["Salary expectations", 5],
+        ["Why did you leave", 4],
+        ["Can you work weekends", 3],
+        ["When can you start", 3]
+      ]
+    },
+    {
+      "id": "p49",
+      "prompt": "Name an instrument people learn as a kid",
+      "category": "hobbies",
+      "seed": [
+        ["Piano", 36],
+        ["Recorder", 22],
+        ["Guitar", 14],
+        ["Violin", 10],
+        ["Drums", 7],
+        ["Flute", 5],
+        ["Trumpet", 4],
+        ["Clarinet", 3],
+        ["Triangle", 2],
+        ["Ukulele", 2],
+        ["Saxophone", 2]
+      ]
+    },
+    {
+      "id": "p50",
+      "prompt": "Name something that makes a website annoying",
+      "category": "internet",
+      "seed": [
+        ["Pop-ups", 28],
+        ["Autoplay videos", 19],
+        ["Cookie banners", 15],
+        ["Ads", 13],
+        ["Paywalls", 9],
+        ["Slow loading", 7],
+        ["Captchas", 6],
+        ["Making an account", 5],
+        ["No dark mode", 4],
+        ["Tiny text", 3],
+        ["Chatbots", 3],
+        ["Infinite scroll", 2]
+      ]
+    },
+    {
+      "id": "p51",
+      "prompt": "Name something you find at a farmers market",
+      "category": "weekend",
+      "seed": [
+        ["Vegetables", 24],
+        ["Honey", 18],
+        ["Fruit", 15],
+        ["Flowers", 11],
+        ["Bread", 9],
+        ["Jam", 7],
+        ["Eggs", 6],
+        ["Cheese", 5],
+        ["Baked goods", 4],
+        ["Candles", 3],
+        ["Kettle corn", 2],
+        ["Live music", 2]
+      ]
+    },
+    {
+      "id": "p52",
+      "prompt": "Name something you order at a coffee shop",
+      "category": "food",
+      "seed": [
+        ["Latte", 27],
+        ["Iced coffee", 20],
+        ["Cappuccino", 15],
+        ["Espresso", 11],
+        ["Black coffee", 9],
+        ["Muffin", 7],
+        ["Tea", 6],
+        ["Croissant", 5],
+        ["Hot chocolate", 5],
+        ["Frappuccino", 4],
+        ["Cold brew", 3],
+        ["Water", 2]
+      ]
+    },
+    {
+      "id": "p53",
+      "prompt": "Name something you see in a school cafeteria",
+      "category": "school",
+      "seed": [
+        ["Pizza", 24],
+        ["Lunch trays", 18],
+        ["Chicken nuggets", 14],
+        ["Mystery meat", 11],
+        ["Chocolate milk", 10],
+        ["Food fights", 8],
+        ["Lunch ladies", 6],
+        ["Tater tots", 5],
+        ["Long lines", 4],
+        ["Sloppy joes", 3],
+        ["Spilled milk", 3],
+        ["Jello", 2]
+      ]
+    },
+    {
+      "id": "p54",
+      "prompt": "Name a word that describes Reddit",
+      "category": "reddit",
+      "seed": [
+        ["Addictive", 26],
+        ["Funny", 18],
+        ["Chaotic", 15],
+        ["Wholesome", 11],
+        ["Nerdy", 9],
+        ["Informative", 7],
+        ["Toxic", 5],
+        ["Weird", 5],
+        ["Endless", 4],
+        ["Helpful", 3],
+        ["Sarcastic", 3],
+        ["Home", 2]
+      ]
+    },
+    {
+      "id": "p55",
+      "prompt": "Name the worst part of a road trip",
+      "category": "travel",
+      "seed": [
+        ["Traffic", 24],
+        ["Bathroom breaks", 18],
+        ["Getting lost", 14],
+        ["Car sickness", 12],
+        ["Fighting over music", 9],
+        ["Bored kids", 7],
+        ["Gas prices", 6],
+        ["Sitting for hours", 5],
+        ["Are we there yet", 4],
+        ["Bad snacks", 3],
+        ["Flat tire", 2],
+        ["Construction", 2]
+      ]
+    },
+    {
+      "id": "p56",
+      "prompt": "Name something kids today will never experience",
+      "category": "nostalgia",
+      "seed": [
+        ["Dial-up internet", 24],
+        ["Rewinding tapes", 18],
+        ["Phone cords", 13],
+        ["Blockbuster", 12],
+        ["Payphones", 10],
+        ["Waiting for photos", 7],
+        ["Encyclopedias", 6],
+        ["Paper maps", 5],
+        ["Busy signals", 4],
+        ["Saturday cartoons", 3],
+        ["Floppy disks", 3],
+        ["Writing letters", 2]
+      ]
+    },
+    {
+      "id": "p57",
+      "prompt": "Name something people do on their lunch break",
+      "category": "work",
+      "seed": [
+        ["Eat", 26],
+        ["Scroll on phone", 20],
+        ["Take a walk", 15],
+        ["Nap", 10],
+        ["Run errands", 9],
+        ["Call family", 6],
+        ["Read", 5],
+        ["Go to the gym", 5],
+        ["Online shopping", 4],
+        ["Gossip", 3],
+        ["Work through it", 3],
+        ["Play games", 2]
+      ]
+    },
+    {
+      "id": "p58",
+      "prompt": "Name something you need to go camping",
+      "category": "hobbies",
+      "seed": [
+        ["Tent", 34],
+        ["Sleeping bag", 18],
+        ["Flashlight", 12],
+        ["Bug spray", 9],
+        ["Marshmallows", 7],
+        ["Firewood", 6],
+        ["Water", 5],
+        ["Matches", 4],
+        ["Cooler", 3],
+        ["Map", 2],
+        ["Hiking boots", 2],
+        ["First aid kit", 2]
+      ]
+    },
+    {
+      "id": "p59",
+      "prompt": "Name an app you check first thing in the morning",
+      "category": "internet",
+      "seed": [
+        ["Reddit", 24],
+        ["Email", 19],
+        ["Weather", 16],
+        ["Instagram", 13],
+        ["Texts", 10],
+        ["News", 8],
+        ["TikTok", 6],
+        ["YouTube", 4],
+        ["Calendar", 4],
+        ["Twitter", 3],
+        ["Duolingo", 3],
+        ["Bank app", 2]
+      ]
+    },
+    {
+      "id": "p60",
+      "prompt": "Name something you can never find when you need it",
+      "category": "home",
+      "seed": [
+        ["TV remote", 26],
+        ["Matching socks", 19],
+        ["Hair tie", 15],
+        ["Tupperware lid", 12],
+        ["Bottle opener", 9],
+        ["Flashlight", 7],
+        ["Bobby pins", 6],
+        ["Lighter", 5],
+        ["Passport", 4],
+        ["Measuring tape", 3],
+        ["Instruction manual", 2]
+      ]
+    },
+    {
+      "id": "p61",
+      "prompt": "Name something you'd find under a couch cushion",
+      "category": "home",
+      "seed": [
+        ["Coins", 27],
+        ["Remote", 20],
+        ["Crumbs", 15],
+        ["Pen", 10],
+        ["Hair tie", 8],
+        ["Popcorn", 6],
+        ["Phone", 5],
+        ["Lego", 4],
+        ["Receipt", 3],
+        ["Sock", 3],
+        ["Lip balm", 2],
+        ["Pet toy", 2]
+      ]
+    },
+    {
+      "id": "p62",
+      "prompt": "Name something that makes a house feel cozy",
+      "category": "home",
+      "seed": [
+        ["Blanket", 26],
+        ["Candles", 20],
+        ["Fireplace", 14],
+        ["Pets", 11],
+        ["Soft lighting", 9],
+        ["Plants", 7],
+        ["Rug", 5],
+        ["Books", 4],
+        ["Tea", 3],
+        ["Pillows", 3],
+        ["Rain sounds", 2],
+        ["Smell of baking", 2]
+      ]
+    },
+    {
+      "id": "p63",
+      "prompt": "Name something people have way too many of at home",
+      "category": "home",
+      "seed": [
+        ["Mugs", 24],
+        ["Plastic bags", 19],
+        ["Pens", 14],
+        ["Chargers", 11],
+        ["Pillows", 8],
+        ["Shoes", 7],
+        ["Candles", 6],
+        ["Hair ties", 5],
+        ["Chopsticks", 4],
+        ["Tote bags", 3],
+        ["Spoons", 2],
+        ["Blankets", 2]
+      ]
+    },
+    {
+      "id": "p64",
+      "prompt": "Name a food you eat with your hands",
+      "category": "food",
+      "seed": [
+        ["Pizza", 27],
+        ["Burger", 21],
+        ["Tacos", 14],
+        ["Fries", 11],
+        ["Chicken wings", 9],
+        ["Sandwich", 7],
+        ["Sushi", 5],
+        ["Corn on the cob", 4],
+        ["Ribs", 3],
+        ["Hot dog", 3],
+        ["Popcorn", 2]
+      ]
+    },
+    {
+      "id": "p65",
+      "prompt": "Name something people put on toast",
+      "category": "food",
+      "seed": [
+        ["Butter", 28],
+        ["Avocado", 18],
+        ["Jam", 15],
+        ["Peanut butter", 12],
+        ["Eggs", 8],
+        ["Cheese", 6],
+        ["Honey", 5],
+        ["Cinnamon sugar", 4],
+        ["Chocolate spread", 3],
+        ["Beans", 3],
+        ["Tomato", 2]
+      ]
+    },
+    {
+      "id": "p66",
+      "prompt": "Name a snack people buy at the movies",
+      "category": "food",
+      "seed": [
+        ["Popcorn", 40],
+        ["Nachos", 16],
+        ["Candy", 13],
+        ["Soda", 10],
+        ["Hot dog", 7],
+        ["Pretzel", 5],
+        ["Ice cream", 4],
+        ["Chocolate", 3],
+        ["Slushie", 3],
+        ["Pizza", 2],
+        ["Water", 2]
+      ]
+    },
+    {
+      "id": "p67",
+      "prompt": "Name something people search online at 3 a.m.",
+      "category": "internet",
+      "seed": [
+        ["Symptoms", 22],
+        ["Random facts", 16],
+        ["Song lyrics", 12],
+        ["Recipes", 10],
+        ["Weird noises", 8],
+        ["Celebrity ages", 7],
+        ["Conspiracy theories", 6],
+        ["How to sleep", 6],
+        ["Old classmates", 4],
+        ["Flights", 3],
+        ["Shopping", 3],
+        ["Dream meanings", 2]
+      ]
+    },
+    {
+      "id": "p68",
+      "prompt": "Name a kind of video you can't stop watching",
+      "category": "internet",
+      "seed": [
+        ["Cat videos", 26],
+        ["Cooking videos", 18],
+        ["Fails", 13],
+        ["Satisfying clips", 11],
+        ["Pranks", 8],
+        ["Unboxings", 6],
+        ["Makeovers", 5],
+        ["Animal rescues", 4],
+        ["Life hacks", 4],
+        ["Travel vlogs", 3],
+        ["Reaction videos", 2]
+      ]
+    },
+    {
+      "id": "p69",
+      "prompt": "Name something people forget the password to",
+      "category": "internet",
+      "seed": [
+        ["Email", 28],
+        ["Wi-Fi", 18],
+        ["Bank account", 15],
+        ["Streaming service", 10],
+        ["Old social media", 8],
+        ["Laptop", 6],
+        ["Phone", 5],
+        ["Work login", 4],
+        ["Router", 3],
+        ["Gaming account", 3],
+        ["Online shopping", 2]
+      ]
+    },
+    {
+      "id": "p70",
+      "prompt": "Name something people bring on their first day at a new job",
+      "category": "work",
+      "seed": [
+        ["Lunch", 24],
+        ["Notebook", 18],
+        ["Pen", 14],
+        ["Laptop", 10],
+        ["Photo ID", 8],
+        ["Coffee", 7],
+        ["Water bottle", 6],
+        ["Snacks", 5],
+        ["A smile", 4],
+        ["Resume", 3],
+        ["Phone charger", 2]
+      ]
+    },
+    {
+      "id": "p71",
+      "prompt": "Name a job kids dream of having",
+      "category": "work",
+      "seed": [
+        ["Astronaut", 22],
+        ["Firefighter", 18],
+        ["Doctor", 14],
+        ["Teacher", 11],
+        ["Vet", 9],
+        ["Police officer", 7],
+        ["Pilot", 6],
+        ["Athlete", 5],
+        ["Singer", 4],
+        ["YouTuber", 4],
+        ["Chef", 3],
+        ["Paleontologist", 2]
+      ]
+    },
+    {
+      "id": "p72",
+      "prompt": "Name a reason people call in sick",
+      "category": "work",
+      "seed": [
+        ["Fever", 20],
+        ["Stomach bug", 18],
+        ["Not feeling well", 16],
+        ["Migraine", 12],
+        ["Food poisoning", 10],
+        ["Cold", 8],
+        ["Lost my voice", 5],
+        ["Flu", 5],
+        ["Doctor's appointment", 4],
+        ["Back pain", 3],
+        ["Family emergency", 3]
+      ]
+    },
+    {
+      "id": "p73",
+      "prompt": "Name something you'd find in a teacher's desk",
+      "category": "school",
+      "seed": [
+        ["Red pen", 22],
+        ["Snacks", 18],
+        ["Confiscated phones", 12],
+        ["Stapler", 11],
+        ["Coffee mug", 9],
+        ["Tissues", 8],
+        ["Answer key", 6],
+        ["Candy", 5],
+        ["Hand sanitizer", 4],
+        ["Sticky notes", 3],
+        ["Painkillers", 2]
+      ]
+    },
+    {
+      "id": "p74",
+      "prompt": "Name a reason to get sent to the principal's office",
+      "category": "school",
+      "seed": [
+        ["Fighting", 26],
+        ["Talking back", 18],
+        ["Cheating", 13],
+        ["Skipping class", 11],
+        ["Phone in class", 9],
+        ["Pranks", 7],
+        ["Throwing things", 5],
+        ["Swearing", 4],
+        ["Late again", 3],
+        ["Food fight", 3],
+        ["Running in the halls", 2]
+      ]
+    },
+    {
+      "id": "p75",
+      "prompt": "Name a school supply everyone needs",
+      "category": "school",
+      "seed": [
+        ["Pencils", 25],
+        ["Notebook", 20],
+        ["Backpack", 15],
+        ["Eraser", 10],
+        ["Calculator", 9],
+        ["Ruler", 7],
+        ["Highlighters", 5],
+        ["Glue stick", 4],
+        ["Binder", 4],
+        ["Scissors", 3],
+        ["Folder", 2],
+        ["Pencil case", 2]
+      ]
+    },
+    {
+      "id": "p76",
+      "prompt": "Name something people do on a long flight",
+      "category": "travel",
+      "seed": [
+        ["Sleep", 30],
+        ["Watch movies", 22],
+        ["Read", 12],
+        ["Eat snacks", 9],
+        ["Listen to music", 8],
+        ["Walk the aisle", 5],
+        ["Play games", 5],
+        ["Work", 4],
+        ["Chat", 3],
+        ["Stare out the window", 3],
+        ["Drink water", 2]
+      ]
+    },
+    {
+      "id": "p77",
+      "prompt": "Name a place people go on a honeymoon",
+      "category": "travel",
+      "seed": [
+        ["Hawaii", 24],
+        ["Paris", 20],
+        ["Caribbean", 14],
+        ["Italy", 11],
+        ["Maldives", 9],
+        ["Bali", 7],
+        ["Mexico", 6],
+        ["Greece", 5],
+        ["Cruise", 4],
+        ["Fiji", 3],
+        ["Japan", 2],
+        ["Iceland", 2]
+      ]
+    },
+    {
+      "id": "p78",
+      "prompt": "Name something people lose on vacation",
+      "category": "travel",
+      "seed": [
+        ["Sunglasses", 25],
+        ["Phone charger", 18],
+        ["Room key", 15],
+        ["Socks", 10],
+        ["Sunscreen", 8],
+        ["Patience", 7],
+        ["Passport", 5],
+        ["Hat", 4],
+        ["Earbuds", 4],
+        ["Toothbrush", 3],
+        ["Receipts", 2]
+      ]
+    },
+    {
+      "id": "p79",
+      "prompt": "Name something people make by hand",
+      "category": "hobbies",
+      "seed": [
+        ["Knitting", 24],
+        ["Pottery", 20],
+        ["Candles", 12],
+        ["Paintings", 11],
+        ["Clothes", 9],
+        ["Crochet", 7],
+        ["Scrapbooks", 6],
+        ["Origami", 5],
+        ["Furniture", 4],
+        ["Jewelry", 3],
+        ["Bread", 3],
+        ["Cards", 2]
+      ]
+    },
+    {
+      "id": "p80",
+      "prompt": "Name a sport that's fun to watch but hard to play",
+      "category": "hobbies",
+      "seed": [
+        ["Golf", 22],
+        ["Hockey", 18],
+        ["Tennis", 14],
+        ["Gymnastics", 12],
+        ["Football", 10],
+        ["Basketball", 8],
+        ["Soccer", 7],
+        ["Figure skating", 5],
+        ["Surfing", 4],
+        ["Baseball", 3],
+        ["Rugby", 3],
+        ["Curling", 2]
+      ]
+    },
+    {
+      "id": "p81",
+      "prompt": "Name something you need to start running",
+      "category": "hobbies",
+      "seed": [
+        ["Shoes", 32],
+        ["Water", 16],
+        ["Motivation", 13],
+        ["Playlist", 10],
+        ["Headphones", 8],
+        ["Watch", 6],
+        ["Stretching", 4],
+        ["Socks", 4],
+        ["Shorts", 3],
+        ["Snacks", 3],
+        ["Running buddy", 2]
+      ]
+    },
+    {
+      "id": "p82",
+      "prompt": "Name a reason to make a throwaway account",
+      "category": "reddit",
+      "seed": [
+        ["Asking for advice", 22],
+        ["Embarrassing story", 18],
+        ["Venting", 15],
+        ["Relationship drama", 10],
+        ["Work gossip", 8],
+        ["Privacy", 7],
+        ["Secret hobby", 5],
+        ["Unpopular opinion", 5],
+        ["Medical question", 4],
+        ["Confession", 3],
+        ["Lurking", 2]
+      ]
+    },
+    {
+      "id": "p83",
+      "prompt": "Name something people do before they post",
+      "category": "reddit",
+      "seed": [
+        ["Proofread", 22],
+        ["Check the rules", 18],
+        ["Search for repeats", 13],
+        ["Take a screenshot", 10],
+        ["Edit the title", 8],
+        ["Pick a flair", 7],
+        ["Hesitate", 6],
+        ["Crop the photo", 5],
+        ["Ask a friend", 3],
+        ["Delete the draft", 3],
+        ["Check karma", 2]
+      ]
+    },
+    {
+      "id": "p84",
+      "prompt": "Name a kind of comment that always gets upvoted",
+      "category": "reddit",
+      "seed": [
+        ["Puns", 25],
+        ["Jokes", 20],
+        ["Wholesome", 14],
+        ["Movie quotes", 10],
+        ["Fun facts", 9],
+        ["Clever comebacks", 7],
+        ["Expert answers", 6],
+        ["Relatable stories", 5],
+        ["Song lyrics", 4],
+        ["Callbacks", 3],
+        ["Corrections", 2]
+      ]
+    },
+    {
+      "id": "p85",
+      "prompt": "Name a game you played at recess",
+      "category": "nostalgia",
+      "seed": [
+        ["Tag", 28],
+        ["Four square", 18],
+        ["Hopscotch", 13],
+        ["Kickball", 11],
+        ["Jump rope", 9],
+        ["Red rover", 7],
+        ["Dodgeball", 5],
+        ["Hide and seek", 4],
+        ["Tetherball", 3],
+        ["Marbles", 3],
+        ["Freeze tag", 2]
+      ]
+    },
+    {
+      "id": "p86",
+      "prompt": "Name something you used before smartphones",
+      "category": "nostalgia",
+      "seed": [
+        ["Map", 22],
+        ["Alarm clock", 18],
+        ["Phone book", 14],
+        ["Camera", 12],
+        ["Calculator", 8],
+        ["MP3 player", 7],
+        ["Calendar", 6],
+        ["Flashlight", 5],
+        ["Dictionary", 4],
+        ["Pager", 3],
+        ["Encyclopedia", 3]
+      ]
+    },
+    {
+      "id": "p87",
+      "prompt": "Name something every grandma's house has",
+      "category": "nostalgia",
+      "seed": [
+        ["Cookies", 20],
+        ["Candy dish", 18],
+        ["Doilies", 14],
+        ["Old photos", 12],
+        ["Knitted blanket", 10],
+        ["Cuckoo clock", 6],
+        ["Fancy china", 6],
+        ["Potpourri", 5],
+        ["Cat", 4],
+        ["Puzzle", 3],
+        ["Rocking chair", 3]
+      ]
+    },
+    {
+      "id": "p88",
+      "prompt": "Name something people bring to a picnic",
+      "category": "weekend",
+      "seed": [
+        ["Sandwiches", 26],
+        ["Blanket", 20],
+        ["Fruit", 14],
+        ["Chips", 10],
+        ["Lemonade", 8],
+        ["Basket", 7],
+        ["Cooler", 5],
+        ["Frisbee", 4],
+        ["Sunscreen", 3],
+        ["Cookies", 3],
+        ["Bug spray", 2]
+      ]
+    },
+    {
+      "id": "p89",
+      "prompt": "Name a place to go on a rainy Saturday",
+      "category": "weekend",
+      "seed": [
+        ["Movies", 26],
+        ["Mall", 18],
+        ["Museum", 14],
+        ["Library", 10],
+        ["Bowling alley", 8],
+        ["Coffee shop", 7],
+        ["Arcade", 5],
+        ["Aquarium", 4],
+        ["Bookstore", 4],
+        ["Bed", 3],
+        ["Indoor pool", 2]
+      ]
+    },
+    {
+      "id": "p90",
+      "prompt": "Name something people do at a backyard barbecue",
+      "category": "weekend",
+      "seed": [
+        ["Grill burgers", 25],
+        ["Lawn games", 15],
+        ["Eat", 14],
+        ["Chat", 11],
+        ["Swim", 9],
+        ["Drink lemonade", 7],
+        ["Play music", 6],
+        ["Swat flies", 5],
+        ["Toss a ball", 4],
+        ["Nap", 3],
+        ["Tell stories", 2]
+      ]
+    }
+  ]
+}

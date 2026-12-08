@@ -1,0 +1,156 @@
+/* Feature "speedrun": results card (your time + top 10) and the hub panel. */
+.f-speedrun[hidden] {
+  display: none;
+}
+.f-speedrun-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-speedrun-head .card-title {
+  margin: 0;
+}
+.f-speedrun-pb {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-speedrun-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.f-speedrun-clock {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-speedrun-clock.is-perfect {
+  color: var(--terra);
+}
+.f-speedrun-pop {
+  animation: f-speedrun-pop 420ms var(--ease-out) both;
+}
+@keyframes f-speedrun-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+:root[data-motion='reduced'] .f-speedrun-pop {
+  animation: none;
+}
+.f-speedrun-line {
+  margin: 0;
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--ink-soft);
+}
+.f-speedrun-best,
+.f-speedrun-help,
+.f-speedrun-empty {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-speedrun-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.f-speedrun-list,
+.f-speedrun-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-speedrun-row,
+.f-speedrun-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-speedrun-row.is-me,
+.f-speedrun-recent-row.is-best {
+  background: var(--terra-wash);
+  border-color: var(--terra);
+}
+.f-speedrun-rank {
+  min-width: 2.2em;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-speedrun-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-speedrun-recent-row {
+  justify-content: space-between;
+}
+.f-speedrun-time {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-speedrun-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+.f-speedrun-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-speedrun-stat-value {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-speedrun-stat-label,
+.f-speedrun-stat-hint {
+  font-size: 0.8rem;
+}
+.f-speedrun-panel .btn {
+  min-height: var(--tap);
+}
+@media (max-width: 400px) {
+  .f-speedrun-clock {
+    font-size: 1.7rem;
+  }
+  .f-speedrun-row {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+}

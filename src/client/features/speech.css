@@ -1,0 +1,234 @@
+/* Feature "speech": the "Speak aloud" hub panel (switches, detail choice, sliders, voice picker). */
+.f-speech {
+  gap: 4px;
+  min-width: 0;
+}
+
+.f-speech-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-speech-hint {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.f-speech-note {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.f-speech-unsupported {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.f-speech-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+}
+
+/* Switch rows */
+.f-speech-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.f-speech-toggle:first-child {
+  border-top: 0;
+}
+.f-speech-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  cursor: pointer;
+}
+.f-speech-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+.f-speech-switch-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.f-speech-switch-input:disabled {
+  cursor: not-allowed;
+}
+.f-speech-track {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--stone);
+  border: 1.5px solid var(--stone-deep);
+  transition: background-color 0.18s;
+}
+.f-speech-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s var(--ease-out);
+}
+.f-speech-switch-input:checked + .f-speech-track {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+.f-speech-switch-input:checked + .f-speech-track::after {
+  transform: translateX(22px);
+}
+.f-speech-switch-input:disabled + .f-speech-track {
+  opacity: 0.5;
+}
+.f-speech-switch-input:focus-visible + .f-speech-track {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Detail choice */
+.f-speech-fieldset {
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.f-speech-fieldset legend {
+  padding: 0;
+  margin-bottom: 4px;
+  float: left;
+  width: 100%;
+}
+.f-speech-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.f-speech-choice:has(input:checked) {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-speech-choice:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.f-speech-choice input {
+  margin: 3px 0 0;
+  accent-color: var(--olive);
+  flex: 0 0 auto;
+}
+.f-speech-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Sliders + voice picker */
+.f-speech-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.f-speech-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-speech-value {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-speech-range {
+  width: 100%;
+  min-height: var(--tap);
+  margin: 0;
+  accent-color: var(--terra);
+  cursor: pointer;
+}
+.f-speech-range:disabled,
+.f-speech-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.f-speech-select {
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border: 1px solid var(--stone-deep);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.f-speech-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.f-speech-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+
+:root[data-contrast='high'] .f-speech-track,
+:root[data-contrast='high'] .f-speech-choice,
+:root[data-contrast='high'] .f-speech-select {
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-speech-track,
+  .f-speech-track::after {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .f-speech-track,
+:root[data-motion='reduced'] .f-speech-track::after {
+  transition: none;
+}

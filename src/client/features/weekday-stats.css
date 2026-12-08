@@ -1,0 +1,67 @@
+/* Feature "weekday-stats": your scores by weekday and time of day (hub panel). */
+.f-weekday-stats-help,
+.f-weekday-stats-best {
+  margin: 0;
+}
+.f-weekday-stats-best {
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-weekday-stats-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.f-weekday-stats-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-weekday-stats-row {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr) 3ch 3.5ch;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.f-weekday-stats-label {
+  white-space: nowrap;
+}
+.f-weekday-stats-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-weekday-stats-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+}
+.f-weekday-stats-row.is-best .f-weekday-stats-fill {
+  background: var(--olive);
+}
+.f-weekday-stats-row.is-best .f-weekday-stats-label {
+  font-weight: 700;
+}
+.f-weekday-stats-row.is-empty {
+  color: var(--muted);
+}
+.f-weekday-stats-value,
+.f-weekday-stats-games {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.f-weekday-stats-reset {
+  min-height: var(--tap);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .f-weekday-stats-fill {
+    transition: width 0.3s var(--ease-out);
+  }
+}

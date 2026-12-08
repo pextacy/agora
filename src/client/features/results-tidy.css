@@ -1,0 +1,46 @@
+.f-results-tidy {
+  padding: 0;
+  gap: 0;
+}
+.f-results-tidy[hidden] {
+  display: none;
+}
+.f-results-tidy-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.f-results-tidy-summary::-webkit-details-marker {
+  display: none;
+}
+.f-results-tidy-summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.f-results-tidy[open] > .f-results-tidy-summary::before {
+  transform: rotate(90deg);
+}
+.f-results-tidy-summary:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: -2px;
+  border-radius: var(--r-lg);
+}
+.f-results-tidy-body {
+  padding: 0 10px 12px;
+  min-width: 0;
+}
+.f-results-tidy-body > .card {
+  box-shadow: none;
+  padding: 14px 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-results-tidy-summary::before {
+    transition: none;
+  }
+}

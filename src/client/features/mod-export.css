@@ -1,0 +1,85 @@
+/* Feature "mod-export": moderators-only board CSV export. */
+.f-mod-export {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.f-mod-export > p {
+  margin: 0;
+}
+.f-mod-export-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.f-mod-export-day {
+  width: 6em;
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.f-mod-export-form .btn,
+.f-mod-export-actions .btn {
+  min-height: var(--tap);
+}
+.f-mod-export-status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-mod-export-out {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.f-mod-export-preview p {
+  margin: 0 0 4px;
+}
+.f-mod-export-prompt {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-mod-export-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.f-mod-export-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-mod-export-table th,
+.f-mod-export-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.f-mod-export-table tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-mod-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-mod-export-actions a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.f-mod-export-csv {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}

@@ -1,0 +1,91 @@
+/* Feature "rival-target": target card under the guess board and the picker modal. */
+.f-rival-target[hidden] {
+  display: none;
+}
+.f-rival-target-empty,
+.f-rival-target-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.f-rival-target-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-rival-target-actions {
+  gap: 4px;
+}
+.f-rival-target-bars {
+  display: grid;
+  gap: 6px;
+}
+.f-rival-target-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 2.5em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.f-rival-target-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-rival-target-bar-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.f-rival-target-track {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-rival-target-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  transition: width 320ms var(--ease-out);
+}
+.f-rival-target-still .f-rival-target-fill {
+  transition: none;
+}
+.f-rival-target-bar.is-mine .f-rival-target-fill {
+  background: var(--terra);
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-rival-target-fill {
+    transition: none;
+  }
+}
+.f-rival-target-line {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-rival-target-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-rival-target-option {
+  width: 100%;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.f-rival-target-score {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.f-rival-target-friend {
+  background: var(--olive-wash);
+  color: var(--olive);
+}

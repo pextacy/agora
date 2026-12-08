@@ -1,0 +1,47 @@
+/* Feature "inbox": header notice and the hub modal list. */
+.f-inbox-notice[hidden] {
+  display: none;
+}
+.f-inbox-notice {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0;
+}
+.f-inbox-notice-btn {
+  min-height: var(--tap);
+  font-size: 0.9rem;
+}
+.f-inbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-inbox-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-inbox-row.is-unread {
+  border-color: var(--terra);
+  background: var(--terra-wash);
+}
+.f-inbox-icon {
+  font-size: 1.1rem;
+}
+.f-inbox-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+.f-inbox-when {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}

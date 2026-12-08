@@ -1,0 +1,168 @@
+/* Feature "hard-mode": hard-mode switch, game clock, HARD badge, results time. */
+.f-hard-mode-guess[hidden],
+.f-hard-mode-results[hidden] {
+  display: none;
+}
+
+.f-hard-mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.f-hard-mode-card.is-on {
+  border-color: color-mix(in srgb, var(--terra) 55%, transparent);
+}
+
+.f-hard-mode-row {
+  display: flex;
+  align-items: center;
+}
+
+.f-hard-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap, 44px);
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--r-sm, 8px);
+}
+
+.f-hard-mode-switch:focus-visible {
+  outline: 3px solid var(--terra);
+  outline-offset: 2px;
+}
+
+.f-hard-mode-switch[disabled],
+.f-hard-mode-switch[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.f-hard-mode-switch-label {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.f-hard-mode-track {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 2px solid var(--muted);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.f-hard-mode-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.f-hard-mode-switch.is-on .f-hard-mode-track {
+  background: var(--terra);
+  border-color: var(--terra);
+}
+
+.f-hard-mode-switch.is-on .f-hard-mode-thumb {
+  transform: translateX(20px);
+  background: var(--terra-ink);
+}
+
+.f-hard-mode-desc {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.f-hard-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+.f-hard-mode-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft, var(--ink));
+  font-weight: 600;
+}
+
+.f-hard-mode-time {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--serif);
+}
+
+.f-hard-mode-badge {
+  align-self: flex-start;
+  background: var(--terra-wash);
+  color: var(--terra);
+  border-color: color-mix(in srgb, var(--terra) 45%, transparent);
+  letter-spacing: 0.08em;
+}
+
+.f-hard-mode-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.f-hard-mode-result {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.strikes .strike.f-hard-mode-pip-off {
+  display: none;
+}
+
+[data-contrast='high'] .f-hard-mode-badge {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+[data-contrast='high'] .f-hard-mode-switch .f-hard-mode-track {
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-hard-mode-card,
+  :root:not([data-motion='full']) .f-hard-mode-track,
+  :root:not([data-motion='full']) .f-hard-mode-thumb {
+    transition: none;
+  }
+}
+
+:root[data-motion='reduced'] .f-hard-mode-card,
+:root[data-motion='reduced'] .f-hard-mode-track,
+:root[data-motion='reduced'] .f-hard-mode-thumb {
+  transition: none;
+}

@@ -1,0 +1,129 @@
+/* Feature "my-data": privacy panel (what is stored, download, reset this device). */
+.f-my-data {
+  display: grid;
+  gap: 14px;
+  color: var(--ink);
+  min-width: 0;
+}
+.f-my-data-intro {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.f-my-data-section {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.f-my-data-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.f-my-data-list {
+  margin: 0;
+  display: grid;
+  gap: 4px 12px;
+  grid-template-columns: minmax(7.5em, max-content) 1fr;
+}
+.f-my-data-term {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-my-data-def {
+  margin: 0 0 6px;
+  display: grid;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.f-my-data-ret {
+  font-size: 0.85rem;
+}
+.f-my-data-note,
+.f-my-data-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-my-data-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-my-data-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 160px;
+}
+.f-my-data-btn[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.f-my-data-out {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.f-my-data-out:empty {
+  display: none;
+}
+.f-my-data-details summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.f-my-data-json {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 14rem;
+  padding: 8px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  resize: vertical;
+}
+.f-my-data-json:focus-visible,
+.f-my-data-details summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-my-data-confirm {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+}
+.f-my-data-warn {
+  margin: 0;
+  color: var(--ink);
+}
+.f-my-data-danger {
+  background: var(--ostrakon);
+  border-color: var(--ostrakon);
+  color: var(--terra-ink);
+}
+.f-my-data-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.f-my-data-status:empty {
+  display: none;
+}
+@media (max-width: 420px) {
+  .f-my-data-list {
+    grid-template-columns: 1fr;
+  }
+  .f-my-data-section {
+    padding: 10px;
+  }
+}

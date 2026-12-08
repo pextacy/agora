@@ -1,0 +1,13 @@
+/* Feature "draft-saver": note under a form whose text was restored after a reload. */
+.f-draft-saver-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+.f-draft-saver-clear {
+  min-height: 32px;
+  padding: 4px 10px;
+}

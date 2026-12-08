@@ -1,0 +1,86 @@
+/* Feature "guess-efficiency": three trend lines and a table in the hub panel. */
+.f-guess-efficiency-metric {
+  display: grid;
+  gap: 4px;
+}
+.f-guess-efficiency-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-guess-efficiency-h {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.f-guess-efficiency-dir {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.f-guess-efficiency-dir.is-better {
+  color: var(--olive);
+}
+.f-guess-efficiency-dir.is-worse {
+  color: var(--terra-ink);
+}
+.f-guess-efficiency-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.f-guess-efficiency-base {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.f-guess-efficiency-line {
+  stroke: var(--bronze);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.f-guess-efficiency-dot {
+  fill: var(--bronze);
+  stroke: var(--surface);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.f-guess-efficiency-avg {
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-guess-efficiency-details summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+.f-guess-efficiency-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-guess-efficiency-table th,
+.f-guess-efficiency-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.f-guess-efficiency-table th:first-child {
+  text-align: left;
+}
+@media (forced-colors: active) {
+  .f-guess-efficiency-line,
+  .f-guess-efficiency-dot {
+    stroke: CanvasText;
+    fill: CanvasText;
+  }
+  .f-guess-efficiency-line {
+    fill: none;
+  }
+}

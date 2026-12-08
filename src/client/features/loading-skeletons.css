@@ -1,0 +1,97 @@
+/* Feature "loading-skeletons": placeholders while the first state loads, and the failure box. */
+#loading.f-loading-skeletons-quiet {
+  padding: 0;
+}
+#loading.f-loading-skeletons-quiet > * {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.f-loading-skeletons-bar,
+.f-loading-skeletons-tile,
+.f-loading-skeletons-input {
+  display: block;
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(
+      90deg,
+      var(--stone) 25%,
+      var(--surface-2) 50%,
+      var(--stone) 75%
+    )
+    0 0 / 200% 100%;
+  animation: f-loading-skeletons-shimmer 1.4s linear infinite;
+}
+.f-loading-skeletons-bar {
+  height: 0.9em;
+  width: 100%;
+}
+.f-loading-skeletons-title {
+  height: 1.3em;
+  width: 85%;
+}
+.f-loading-skeletons-short {
+  width: 45%;
+}
+.f-loading-skeletons-board {
+  margin-top: 4px;
+}
+.f-loading-skeletons-tile {
+  min-height: 64px;
+  list-style: none;
+}
+.f-loading-skeletons-input {
+  height: var(--tap);
+  border-radius: var(--r);
+}
+.f-loading-skeletons-rows {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.f-loading-skeletons-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.f-loading-skeletons-name {
+  width: 55%;
+}
+.f-loading-skeletons-score {
+  width: 15%;
+}
+@keyframes f-loading-skeletons-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+/* Reduced motion: static placeholders (same rule as the global Motion setting). */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-loading-skeletons-bar,
+  :root:not([data-motion='full']) .f-loading-skeletons-tile,
+  :root:not([data-motion='full']) .f-loading-skeletons-input {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-loading-skeletons-bar,
+:root[data-motion='reduced'] .f-loading-skeletons-tile,
+:root[data-motion='reduced'] .f-loading-skeletons-input {
+  animation: none;
+}
+.f-loading-skeletons-fail {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.f-loading-skeletons-fail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+}
+.f-loading-skeletons-fail p {
+  margin: 0;
+}

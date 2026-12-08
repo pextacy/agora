@@ -1,0 +1,83 @@
+/* Feature "on-this-day": boards from a week and a month ago, under the results and in the hub. */
+.f-on-this-day[hidden] {
+  display: none;
+}
+
+.f-on-this-day-title {
+  margin: 0 0 4px;
+}
+
+.f-on-this-day-entry {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.f-on-this-day-lead {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--bronze);
+  font-weight: 600;
+}
+
+.f-on-this-day-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.f-on-this-day-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.f-on-this-day-tile {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.f-on-this-day-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-on-this-day-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.f-on-this-day-share {
+  font-variant-numeric: tabular-nums;
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.f-on-this-day-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.f-on-this-day-practice {
+  min-height: var(--tap);
+}
+
+.f-on-this-day-practice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

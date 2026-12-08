@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "subreddit": {
+      "agoraHolidayPrompts": {
+        "type": "boolean",
+        "label": "Agora: special day questions",
+        "helpText": "On dates like New Year's Day or Halloween, ask a matching question instead of the next seed question. Questions queued by moderators or the community always go first.",
+        "defaultValue": true
+      }
+    }
+  }
+}

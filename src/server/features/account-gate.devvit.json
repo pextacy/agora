@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "subreddit": {
+      "agoraAccountGateMinAgeDays": {
+        "type": "number",
+        "label": "Agora: minimum account age to answer (days, 0 = off)",
+        "helpText": "Players with younger Reddit accounts can still play the board but cannot submit answers. Default 0 (off). Moderators are never gated. Account details are cached for up to an hour.",
+        "validationEndpoint": "/internal/f/account-gate/validate/minAgeDays",
+        "defaultValue": 0
+      },
+      "agoraAccountGateMinKarma": {
+        "type": "number",
+        "label": "Agora: minimum karma to answer (0 = off)",
+        "helpText": "Link + comment karma a player needs to submit answers. Default 0 (off). Moderators are never gated. Account details are cached for up to an hour.",
+        "validationEndpoint": "/internal/f/account-gate/validate/minKarma",
+        "defaultValue": 0
+      }
+    }
+  }
+}

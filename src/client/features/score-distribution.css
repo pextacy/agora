@@ -1,0 +1,108 @@
+/* Feature "score-distribution": results card with an inline SVG histogram of today's scores. */
+.f-score-distribution[hidden] {
+  display: none;
+}
+.f-score-distribution-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-score-distribution-head .card-title {
+  margin: 0;
+}
+.f-score-distribution-refresh {
+  min-height: var(--tap);
+  padding-inline: 12px;
+}
+.f-score-distribution-refresh[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.f-score-distribution-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-score-distribution-figure {
+  margin: 0;
+  padding: 8px 6px 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.f-score-distribution-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 150;
+  max-height: 220px;
+  overflow: visible;
+}
+.f-score-distribution-axis {
+  stroke: var(--stone-deep);
+  stroke-width: 1;
+}
+.f-score-distribution-bar {
+  fill: var(--stone-deep);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.f-score-distribution-animate .f-score-distribution-bar {
+  animation: f-score-distribution-grow 520ms var(--ease-out) both;
+  animation-delay: calc(var(--f-score-distribution-i, 0) * 30ms);
+}
+.f-score-distribution-col.is-mine .f-score-distribution-bar {
+  fill: var(--terra);
+}
+.f-score-distribution-tick {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.f-score-distribution-col.is-mine .f-score-distribution-tick {
+  fill: var(--terra);
+  font-weight: 700;
+}
+.f-score-distribution-you {
+  fill: var(--terra);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+}
+@keyframes f-score-distribution-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.f-score-distribution-pct {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full'])
+    .f-score-distribution-animate
+    .f-score-distribution-bar {
+    animation: none;
+  }
+}
+:root[data-motion='reduced']
+  .f-score-distribution-animate
+  .f-score-distribution-bar {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .f-score-distribution-bar {
+    fill: CanvasText;
+  }
+  .f-score-distribution-col.is-mine .f-score-distribution-bar,
+  .f-score-distribution-you {
+    fill: Highlight;
+  }
+}

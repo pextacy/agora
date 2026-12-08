@@ -1,0 +1,152 @@
+/* Feature "anti-cheat": mod-only review panel for flagged games (hub → Flagged games). */
+.f-anti-cheat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.f-anti-cheat[aria-busy='true'] {
+  cursor: progress;
+}
+.f-anti-cheat-heading {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.f-anti-cheat-heading:focus {
+  outline: none;
+}
+.f-anti-cheat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-anti-cheat-subtitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.f-anti-cheat-list,
+.f-anti-cheat-reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-anti-cheat-flag,
+.f-anti-cheat-decided,
+.f-anti-cheat-ban {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-anti-cheat-flag-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.f-anti-cheat-user {
+  overflow-wrap: anywhere;
+}
+.f-anti-cheat-reason {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.f-anti-cheat-time,
+.f-anti-cheat-stats {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-anti-cheat-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--terra-wash);
+  color: var(--terra);
+  white-space: nowrap;
+}
+.f-anti-cheat-chip-ban {
+  background: var(--ostrakon-pale);
+  color: var(--ostrakon);
+}
+.f-anti-cheat-chip-ok {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-anti-cheat-note {
+  width: 100%;
+  min-height: var(--tap);
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.f-anti-cheat-note:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+.f-anti-cheat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.f-anti-cheat-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+.f-anti-cheat-actions .btn[aria-disabled='true'],
+.f-anti-cheat-ban .btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.f-anti-cheat-confirm-q {
+  flex: 1 1 100%;
+  font-weight: 600;
+}
+.f-anti-cheat-danger {
+  background: var(--ostrakon);
+  border-color: var(--ostrakon);
+}
+.f-anti-cheat-danger-ghost {
+  color: var(--ostrakon);
+}
+.f-anti-cheat-error {
+  margin: 0;
+  color: var(--ostrakon);
+}
+
+@media (max-width: 400px) {
+  .f-anti-cheat-flag,
+  .f-anti-cheat-decided,
+  .f-anti-cheat-ban {
+    padding: 8px 10px;
+  }
+  .f-anti-cheat-actions .btn {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .f-anti-cheat-flag {
+    transition: border-color 160ms var(--ease-out);
+  }
+}
+.f-anti-cheat-flag:focus-within {
+  border-color: var(--focus);
+}

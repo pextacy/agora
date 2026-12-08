@@ -1,0 +1,83 @@
+/* Feature "tile-bingo": weekly 4x4 card in the hub. */
+.f-tile-bingo-summary,
+.f-tile-bingo-help {
+  margin: 0;
+}
+.f-tile-bingo-help {
+  font-size: 0.85rem;
+}
+.f-tile-bingo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--f-tile-bingo-cols, 4), minmax(0, 1fr));
+  gap: 6px;
+}
+.f-tile-bingo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 6px 4px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-soft);
+  text-align: center;
+}
+.f-tile-bingo-cell.is-marked {
+  border-style: solid;
+  border-color: var(--bronze);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-tile-bingo-cell.is-line {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-tile-bingo-cell.is-fresh {
+  animation: f-tile-bingo-stamp 0.6s var(--ease-out) 1;
+}
+.f-tile-bingo-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.f-tile-bingo-cell.is-marked .f-tile-bingo-icon {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-tile-bingo-text {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@keyframes f-tile-bingo-stamp {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-tile-bingo-cell.is-fresh {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-tile-bingo-cell.is-fresh {
+  animation: none;
+}
+@media (max-width: 360px) {
+  .f-tile-bingo-cell {
+    min-height: 68px;
+  }
+  .f-tile-bingo-text {
+    font-size: 0.66rem;
+  }
+}

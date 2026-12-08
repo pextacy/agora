@@ -1,0 +1,148 @@
+/* Feature "mod-announcements": dismissible moderator banner (header slot) and the mod panel. */
+.f-mod-announcements {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 var(--gap);
+  padding: 10px 6px 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: var(--r);
+  background: var(--terra-wash);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.f-mod-announcements[hidden] {
+  display: none;
+}
+.f-mod-announcements.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.f-mod-announcements-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.f-mod-announcements-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.f-mod-announcements-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.f-mod-announcements-link {
+  align-self: flex-start;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--terra);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.f-mod-announcements-link:focus-visible,
+.f-mod-announcements-dismiss:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+.f-mod-announcements-dismiss {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  margin: -6px 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.f-mod-announcements-dismiss:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+/* Mod panel */
+.f-mod-announcements-current {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--terra);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.f-mod-announcements-small {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.f-mod-announcements-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.f-mod-announcements-form-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-mod-announcements-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-mod-announcements-count.is-near {
+  color: var(--ostrakon);
+  font-weight: 700;
+}
+.f-mod-announcements-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.f-mod-announcements-textarea {
+  resize: vertical;
+  min-height: 4.5em;
+  font: inherit;
+}
+.f-mod-announcements-select {
+  min-height: var(--tap);
+}
+.f-mod-announcements-form-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-mod-announcements-form-err:empty {
+  display: none;
+}
+.f-mod-announcements-form-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 160px;
+}
+.f-mod-announcements-danger {
+  color: var(--ostrakon);
+  border-color: var(--ostrakon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-mod-announcements {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .f-mod-announcements {
+  transition: none;
+}

@@ -1,0 +1,22 @@
+/* Feature "streak-repair": header offer and confirm dialog. */
+.f-streak-repair[hidden] {
+  display: none;
+}
+.f-streak-repair {
+  display: grid;
+  gap: 8px;
+  border-color: var(--terra);
+  background: var(--terra-wash);
+}
+.f-streak-repair-text {
+  margin: 0;
+  color: var(--ink);
+}
+.f-streak-repair-actions {
+  flex-wrap: wrap;
+}
+.f-streak-repair-short {
+  margin: 0;
+  color: var(--terra-ink);
+  font-weight: 700;
+}

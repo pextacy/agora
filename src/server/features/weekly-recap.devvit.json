@@ -1,0 +1,31 @@
+{
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Post weekly recap now",
+        "description": "Post this week's Agora recap (once per week; normally posted Sundays 01:00 UTC).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/weekly-recap/menu-post"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "weekly-recap-post": {
+        "endpoint": "/internal/f/weekly-recap/scheduler",
+        "cron": "0 1 * * 0"
+      }
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "weeklyRecapPosts": {
+        "type": "boolean",
+        "label": "Agora: weekly recap posts",
+        "helpText": "Every Sunday at 01:00 UTC, post a recap of the week's Agora boards to the subreddit.",
+        "defaultValue": true
+      }
+    }
+  }
+}

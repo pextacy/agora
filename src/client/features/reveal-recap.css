@@ -1,0 +1,89 @@
+/* Feature "reveal-recap": your own guesses in order, under the results and in a modal. */
+.f-reveal-recap[hidden] {
+  display: none;
+}
+.f-reveal-recap .card-title {
+  margin: 0;
+}
+.f-reveal-recap p {
+  margin: 0;
+}
+.f-reveal-recap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.f-reveal-recap-sq {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+}
+.f-reveal-recap-sq.is-hit {
+  background: var(--olive);
+  color: var(--surface);
+}
+.f-reveal-recap-sq.is-miss {
+  background: var(--ostrakon);
+  color: var(--surface);
+}
+/* Colour-blind setting: tell hits and misses apart by shape too. */
+:root[data-colorblind='true'] .f-reveal-recap-sq.is-miss {
+  border-radius: 50%;
+}
+.f-reveal-recap-sq.is-pending {
+  background: transparent;
+  border-style: dashed;
+}
+.f-reveal-recap-sq.is-current {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.f-reveal-recap-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-reveal-recap-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-reveal-recap-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-reveal-recap-step-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-reveal-recap-step-meta {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-reveal-recap-help {
+  font-size: 0.9rem;
+}
+.f-reveal-recap-missed {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.f-reveal-recap-end {
+  margin: 0;
+  font-weight: 600;
+}

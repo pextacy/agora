@@ -1,0 +1,123 @@
+/* Feature "mystery-tile": teaser under the board, results card, ✨ marks on the mystery tile. */
+.f-mystery-tile-teaser[hidden],
+.f-mystery-tile-results[hidden] {
+  display: none;
+}
+.f-mystery-tile-teaser {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px dashed color-mix(in srgb, var(--bronze) 55%, transparent);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.f-mystery-tile-teaser.is-found {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--olive) 45%, transparent);
+  background: var(--olive-wash);
+}
+.f-mystery-tile-icon {
+  flex: none;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.f-mystery-tile-text {
+  min-width: 0;
+}
+.f-mystery-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.f-mystery-tile-head .card-title {
+  margin: 0;
+}
+.f-mystery-tile-results.is-found {
+  border-color: color-mix(in srgb, var(--olive) 45%, transparent);
+}
+.f-mystery-tile-detail,
+.f-mystery-tile-finders {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-mystery-tile-finders {
+  font-size: 0.85rem;
+}
+.f-mystery-tile-panel p {
+  margin: 0;
+}
+.f-mystery-tile-status {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* The mystery tile on the revealed board and in the results chart. */
+.f-mystery-tile-mark {
+  position: relative;
+}
+li.tile.f-mystery-tile-mark .tile-back {
+  box-shadow: inset 0 0 0 2px var(--bronze);
+}
+.f-mystery-tile-spark {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.8rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.f-results-polish-bar.f-mystery-tile-mark {
+  outline: 2px dashed color-mix(in srgb, var(--bronze) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.f-mystery-tile-fresh {
+  animation: f-mystery-tile-glow 900ms var(--ease-out) both;
+}
+@keyframes f-mystery-tile-glow {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--bronze) 60%, transparent);
+  }
+  60% {
+    transform: none;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--bronze) 0%, transparent);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+[data-motion='reduced'] .f-mystery-tile-fresh {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-mystery-tile-fresh {
+    animation: none;
+  }
+}
+@media (max-width: 360px) {
+  .f-mystery-tile-teaser {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+}
+@media (forced-colors: active) {
+  .f-mystery-tile-teaser,
+  .f-results-polish-bar.f-mystery-tile-mark {
+    border-color: CanvasText;
+    outline-color: CanvasText;
+  }
+  li.tile.f-mystery-tile-mark .tile-back {
+    box-shadow: none;
+    outline: 2px solid CanvasText;
+  }
+}

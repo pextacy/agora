@@ -1,0 +1,339 @@
+/* ---------- streak-freeze: header chip + streak calendar ---------- */
+
+.f-streak-freeze-streak-link {
+  cursor: pointer;
+  position: relative;
+}
+.f-streak-freeze-streak-link::before,
+.f-streak-freeze-chip::before {
+  /* Expand the hit area to 44px without growing the header. */
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}
+.f-streak-freeze-streak-link:hover {
+  border-color: var(--terra);
+}
+
+.f-streak-freeze-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--focus) 12%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--focus) 35%, var(--line));
+}
+.f-streak-freeze-chip[hidden] {
+  display: none;
+}
+.f-streak-freeze-chip:hover {
+  border-color: var(--focus);
+}
+.f-streak-freeze-chip-empty {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+.f-streak-freeze-chip-pending {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 30%, transparent);
+}
+
+.f-streak-freeze-pulse {
+  animation: f-streak-freeze-pulse 0.9s var(--ease-out) 2;
+}
+@keyframes f-streak-freeze-pulse {
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--focus) 25%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-streak-freeze-pulse {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-streak-freeze-pulse {
+  animation: none;
+}
+
+/* ---------- modal ---------- */
+
+.f-streak-freeze-modal {
+  gap: 14px;
+}
+
+.f-streak-freeze-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 120px;
+  justify-content: center;
+}
+
+.f-streak-freeze-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.f-streak-freeze-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.f-streak-freeze-stat-value {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-streak-freeze-stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.f-streak-freeze-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.f-streak-freeze-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2px 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-soft);
+  background: var(--surface);
+}
+.f-streak-freeze-cell-pad {
+  visibility: hidden;
+}
+.f-streak-freeze-cell-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+.f-streak-freeze-cell-miss {
+  background: var(--surface);
+  color: var(--muted);
+}
+.f-streak-freeze-lv1 {
+  background: color-mix(in srgb, var(--olive) 30%, var(--surface));
+  color: var(--ink);
+}
+.f-streak-freeze-lv2 {
+  background: color-mix(in srgb, var(--olive) 45%, var(--surface));
+  color: var(--ink);
+}
+.f-streak-freeze-lv3 {
+  background: color-mix(in srgb, var(--olive) 85%, var(--surface));
+  color: var(--surface);
+}
+.f-streak-freeze-lv4 {
+  background: var(--olive);
+  color: var(--surface);
+}
+/* Played days carry a non-colour cue (2px olive border + corner dot) so a low score
+   never reads like a missed day, whatever the fill contrast. */
+.f-streak-freeze-cell.f-streak-freeze-lv1,
+.f-streak-freeze-cell.f-streak-freeze-lv2,
+.f-streak-freeze-cell.f-streak-freeze-lv3,
+.f-streak-freeze-cell.f-streak-freeze-lv4,
+.f-streak-freeze-swatch.f-streak-freeze-lv1,
+.f-streak-freeze-swatch.f-streak-freeze-lv2,
+.f-streak-freeze-swatch.f-streak-freeze-lv3,
+.f-streak-freeze-swatch.f-streak-freeze-lv4 {
+  position: relative;
+  border: 2px solid var(--olive);
+}
+.f-streak-freeze-lv1::after,
+.f-streak-freeze-lv2::after,
+.f-streak-freeze-lv3::after,
+.f-streak-freeze-lv4::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.f-streak-freeze-swatch.f-streak-freeze-lv1::after,
+.f-streak-freeze-swatch.f-streak-freeze-lv2::after,
+.f-streak-freeze-swatch.f-streak-freeze-lv3::after,
+.f-streak-freeze-swatch.f-streak-freeze-lv4::after {
+  right: 2px;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+}
+.f-streak-freeze-cell-frozen {
+  background: color-mix(in srgb, var(--focus) 22%, var(--surface));
+  border-color: color-mix(in srgb, var(--focus) 50%, var(--line));
+  color: var(--ink);
+}
+.f-streak-freeze-cell-late {
+  background: var(--surface-2);
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+.f-streak-freeze-cell-today {
+  outline: 2px solid var(--terra);
+  outline-offset: 1px;
+}
+
+.f-streak-freeze-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.75rem;
+}
+.f-streak-freeze-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.f-streak-freeze-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.f-streak-freeze-bankrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--focus) 8%, var(--surface-2));
+  border: 1px solid var(--line);
+}
+.f-streak-freeze-bankrow .stack {
+  gap: 2px;
+}
+.f-streak-freeze-banktext {
+  font-size: 0.85rem;
+  min-width: 0;
+}
+.f-streak-freeze-bank {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.f-streak-freeze-slot {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+  font-size: 1.05rem;
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.f-streak-freeze-slot.is-full {
+  border: 2px solid color-mix(in srgb, var(--focus) 55%, var(--line));
+  background: color-mix(in srgb, var(--focus) 15%, var(--surface));
+  filter: none;
+  opacity: 1;
+}
+
+.f-streak-freeze-how summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-streak-freeze-how ul {
+  margin: 0;
+  padding-left: 1.2em;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 360px) {
+  .f-streak-freeze-cell {
+    font-size: 0.55rem;
+    padding: 1px 2px;
+  }
+  .f-streak-freeze-bankrow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+[data-contrast='high'] .f-streak-freeze-cell,
+[data-contrast='high'] .f-streak-freeze-chip {
+  border-color: var(--ink);
+}
+
+/* Forced colours drop the heat-map fills: keep played / frozen / missed apart with
+   system-colour borders and the played dot. */
+@media (forced-colors: active) {
+  .f-streak-freeze-cell,
+  .f-streak-freeze-swatch {
+    border: 1px solid CanvasText;
+  }
+  .f-streak-freeze-cell.f-streak-freeze-lv1,
+  .f-streak-freeze-cell.f-streak-freeze-lv2,
+  .f-streak-freeze-cell.f-streak-freeze-lv3,
+  .f-streak-freeze-cell.f-streak-freeze-lv4,
+  .f-streak-freeze-swatch.f-streak-freeze-lv1,
+  .f-streak-freeze-swatch.f-streak-freeze-lv2,
+  .f-streak-freeze-swatch.f-streak-freeze-lv3,
+  .f-streak-freeze-swatch.f-streak-freeze-lv4 {
+    border: 3px solid Highlight;
+  }
+  .f-streak-freeze-lv1::after,
+  .f-streak-freeze-lv2::after,
+  .f-streak-freeze-lv3::after,
+  .f-streak-freeze-lv4::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .f-streak-freeze-cell-frozen,
+  .f-streak-freeze-cell-late {
+    border: 2px dashed CanvasText;
+  }
+  .f-streak-freeze-cell-today {
+    outline: 2px solid LinkText;
+  }
+}

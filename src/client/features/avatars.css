@@ -1,0 +1,131 @@
+/* Feature "avatars": header greeting with the player's avatar and the avatar picker grid. */
+.f-avatars-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: var(--tap);
+  padding: 4px 12px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.f-avatars-greeting[hidden] {
+  display: none;
+}
+.f-avatars-greeting:hover {
+  background: var(--surface-2);
+}
+.f-avatars-greeting:focus-visible,
+.f-avatars-choice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-avatars-greeting-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--terra-wash);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.f-avatars-greeting-empty .f-avatars-greeting-icon {
+  background: var(--surface-2);
+  opacity: 0.8;
+}
+.f-avatars-greeting-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+.f-avatars-greeting-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-avatars-pop .f-avatars-greeting-icon {
+  animation: f-avatars-pop 360ms var(--ease-out);
+}
+@keyframes f-avatars-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-avatars-pop .f-avatars-greeting-icon {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-avatars-pop .f-avatars-greeting-icon {
+  animation: none;
+}
+
+.f-avatars-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-avatars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+}
+.f-avatars-choice {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.f-avatars-choice:hover:not(:disabled) {
+  border-color: var(--terra);
+}
+.f-avatars-choice.is-selected {
+  border-color: var(--terra);
+  background: var(--terra-wash);
+  box-shadow: inset 0 0 0 1px var(--terra);
+}
+.f-avatars-choice:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.f-avatars-actions {
+  justify-content: flex-end;
+}
+.f-avatars-clear {
+  min-height: var(--tap);
+}
+.f-avatars-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+}
+@media (max-width: 400px) {
+  .f-avatars-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+  }
+  .f-avatars-choice {
+    font-size: 1.3rem;
+  }
+}

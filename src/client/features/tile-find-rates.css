@@ -1,0 +1,155 @@
+/* Feature "tile-find-rates": results card with per-tile "found by X% of players" bars and rare finds. */
+.f-tile-find-rates[hidden] {
+  display: none;
+}
+.f-tile-find-rates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-tile-find-rates-head .card-title {
+  margin: 0;
+}
+.f-tile-find-rates-refresh {
+  min-height: var(--tap);
+  padding-inline: 12px;
+}
+.f-tile-find-rates-refresh[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.f-tile-find-rates-summary {
+  margin: 0;
+  color: var(--ink);
+}
+.f-tile-find-rates-summary.has-rare {
+  font-weight: 600;
+}
+.f-tile-find-rates-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-tile-find-rates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-tile-find-rates-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-tile-find-rates-row.is-mine {
+  background: var(--olive-wash);
+}
+.f-tile-find-rates-row.is-rare {
+  border-color: var(--bronze);
+  box-shadow: inset 3px 0 0 var(--bronze);
+}
+.f-tile-find-rates-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.f-tile-find-rates-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  min-width: 2em;
+  font-variant-numeric: tabular-nums;
+}
+/* Bronze is under 4.5:1 on the olive wash: found rows use the soft ink instead. */
+.f-tile-find-rates-row.is-mine .f-tile-find-rates-rank {
+  color: var(--ink-soft);
+}
+.f-tile-find-rates-label {
+  flex: 1 1 8em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.f-tile-find-rates-badge,
+.f-tile-find-rates-mine {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.f-tile-find-rates-badge {
+  background: var(--terra);
+  color: var(--terra-ink);
+}
+.f-tile-find-rates-mine {
+  background: var(--surface);
+  color: var(--olive);
+  border: 1px solid var(--line);
+}
+.f-tile-find-rates-pct {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.f-tile-find-rates-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--stone);
+  overflow: hidden;
+}
+.f-tile-find-rates-bar {
+  display: block;
+  height: 100%;
+  width: var(--f-tile-find-rates-w, 0%);
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--stone-deep);
+  transform-origin: 0 50%;
+}
+.f-tile-find-rates-animate .f-tile-find-rates-bar {
+  animation: f-tile-find-rates-grow 520ms var(--ease-out) both;
+  animation-delay: calc(var(--f-tile-find-rates-i, 0) * 40ms);
+}
+.f-tile-find-rates-row.is-mine .f-tile-find-rates-bar {
+  background: var(--olive);
+}
+.f-tile-find-rates-row.is-rare .f-tile-find-rates-bar {
+  background: var(--terra);
+}
+.f-tile-find-rates-meta {
+  margin: 0;
+  font-size: 0.85rem;
+}
+@keyframes f-tile-find-rates-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-tile-find-rates-animate .f-tile-find-rates-bar {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .f-tile-find-rates-track {
+    border: 1px solid CanvasText;
+  }
+  .f-tile-find-rates-bar {
+    background: CanvasText;
+  }
+}

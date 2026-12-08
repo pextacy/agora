@@ -1,0 +1,235 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "agora-daily",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {},
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    },
+    "realtime": true
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Create today's post",
+        "description": "Post today's Agora game (if missing).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/new-post"
+      },
+      {
+        "label": "Agora: Review today's answers",
+        "description": "Merge or reject answer groups before tonight's board is built.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/review"
+      },
+      {
+        "label": "Agora: Queue a prompt",
+        "description": "Add a custom question for an upcoming day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/queue-prompt"
+      },
+      {
+        "label": "Agora: Roll over to next day now",
+        "description": "Close today's answers, build the board and start the next day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/rollover-now"
+      },
+      {
+        "label": "Agora: Remove an answer from this board",
+        "description": "Hide an inappropriate tile from this post's board.",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/remove-tile"
+      },
+      {
+        "label": "Agora: Pick Citizen of the Week now",
+        "description": "Crown the top scorer of the last 7 game days (normally automatic on Sundays).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/flair/menu-pick"
+      },
+      {
+        "label": "Agora: Remove Agora flairs",
+        "description": "Take back the streak and Citizen flairs Agora set (flairs players chose themselves are untouched).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/flair/menu-clear"
+      },
+      {
+        "label": "Agora: Post today's results comment",
+        "description": "Post and pin yesterday's results on today's Agora post (if missing).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/reddit-comments/menu/post-results"
+      },
+      {
+        "label": "Agora: Custom blocklist",
+        "description": "Block extra words or phrases from Agora answers and community prompts.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/reports/menu-blocklist"
+      },
+      {
+        "label": "Agora: Upcoming questions",
+        "description": "See the question schedule, remove queued questions or move one to the front.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/subreddit-settings/menu/upcoming"
+      },
+      {
+        "label": "Agora: Post weekly recap now",
+        "description": "Post this week's Agora recap (once per week; normally posted Sundays 01:00 UTC).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/weekly-recap/menu-post"
+      }
+    ]
+  },
+  "forms": {
+    "reviewForm": "/internal/form/review",
+    "queuePromptForm": "/internal/form/queue-prompt",
+    "rolloverForm": "/internal/form/rollover",
+    "removeTileForm": "/internal/form/remove-tile",
+    "reportsBlocklistForm": "/internal/f/reports/form-blocklist",
+    "subredditSettingsUpcomingForm": "/internal/f/subreddit-settings/form/upcoming"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-rollover": {
+        "endpoint": "/internal/scheduler/rollover",
+        "cron": "*/5 * * * *"
+      },
+      "flair-citizen-weekly": {
+        "endpoint": "/internal/f/flair/citizen-weekly",
+        "cron": "30 0 * * 0"
+      },
+      "predict-resolve": {
+        "endpoint": "/internal/f/predict/resolve"
+      },
+      "weekly-recap-post": {
+        "endpoint": "/internal/f/weekly-recap/scheduler",
+        "cron": "0 1 * * 0"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on/app/install",
+    "onAppUpgrade": "/internal/on/app/upgrade"
+  },
+  "scripts": {
+    "dev": "npm run watch"
+  },
+  "settings": {
+    "subreddit": {
+      "agoraAccountGateMinAgeDays": {
+        "type": "number",
+        "label": "Agora: minimum account age to answer (days, 0 = off)",
+        "helpText": "Players with younger Reddit accounts can still play the board but cannot submit answers. Default 0 (off). Moderators are never gated. Account details are cached for up to an hour.",
+        "validationEndpoint": "/internal/f/account-gate/validate/minAgeDays",
+        "defaultValue": 0
+      },
+      "agoraAccountGateMinKarma": {
+        "type": "number",
+        "label": "Agora: minimum karma to answer (0 = off)",
+        "helpText": "Link + comment karma a player needs to submit answers. Default 0 (off). Moderators are never gated. Account details are cached for up to an hour.",
+        "validationEndpoint": "/internal/f/account-gate/validate/minKarma",
+        "defaultValue": 0
+      },
+      "flairRewards": {
+        "type": "boolean",
+        "label": "Agora: flair rewards",
+        "helpText": "Give players a user flair for 3/7/14/30-day streaks and for Citizen of the Week. Flairs players chose themselves are never replaced. When turned off, Agora takes its flairs back over time (or at once via the 'Remove Agora flairs' menu item).",
+        "defaultValue": false
+      },
+      "agoraHolidayPrompts": {
+        "type": "boolean",
+        "label": "Agora: special day questions",
+        "helpText": "On dates like New Year's Day or Halloween, ask a matching question instead of the next seed question. Questions queued by moderators or the community always go first.",
+        "defaultValue": true
+      },
+      "agoraMysteryTileEnabled": {
+        "type": "boolean",
+        "label": "Agora: mystery tile bonus",
+        "helpText": "Each board hides one bonus tile (never #1). Finding it adds half its share to the player's score. Default off. Turning it on or off changes scores of games finished after the change.",
+        "defaultValue": false
+      },
+      "redditCommentsResults": {
+        "type": "boolean",
+        "label": "Agora: post a daily results comment",
+        "helpText": "At each rollover, comment yesterday's top answers, total answers and top 3 players on the new day's post, distinguished and pinned.",
+        "defaultValue": true
+      },
+      "redditCommentsPlayerShare": {
+        "type": "boolean",
+        "label": "Agora: let players comment their result",
+        "helpText": "Shows a \"Post my result\" button after a game. Players choose to post their score as a comment on their own account. While the daily results comment is on, score-only results are replies in that pinned thread (the app creates it if missing); otherwise they are top-level comments.",
+        "defaultValue": true
+      },
+      "remindersEnabled": {
+        "type": "boolean",
+        "label": "Agora: daily reminder messages",
+        "helpText": "Players who opt in get a Reddit private message when a new question goes up (at most 200 per day). Turn off to stop all reminders; players can still opt out.",
+        "defaultValue": true
+      },
+      "agoraStrikes": {
+        "type": "number",
+        "label": "Agora: strikes per game (2 to 5)",
+        "helpText": "Wrong guesses a player may make before the game ends. Default 3.\nApplies to games started after the change; games in progress keep their rules.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/strikes",
+        "defaultValue": 3
+      },
+      "agoraBoardSize": {
+        "type": "number",
+        "label": "Agora: tiles per board (5 to 10)",
+        "helpText": "How many top answers each board shows. Default 8.\nApplies from the next board built at rollover.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/boardSize",
+        "defaultValue": 8
+      },
+      "agoraMinAnswers": {
+        "type": "number",
+        "label": "Agora: answers needed for a community board (5 to 100)",
+        "helpText": "Days with fewer answers get a labelled seeded board instead. Default 20.\nLower it for small communities.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/minAnswersForRealBoard",
+        "defaultValue": 20
+      },
+      "agoraMinClusterCount": {
+        "type": "number",
+        "label": "Agora: answers needed for a tile (1 to 5)",
+        "helpText": "An answer group needs at least this many players to appear on the board. Default 2.\n1 lets one-off answers show up as tiles, which can reveal what a single player wrote.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/minClusterCount",
+        "defaultValue": 2
+      },
+      "weeklyRecapPosts": {
+        "type": "boolean",
+        "label": "Agora: weekly recap posts",
+        "helpText": "Every Sunday at 01:00 UTC, post a recap of the week's Agora boards to the subreddit.",
+        "defaultValue": true
+      }
+    }
+  }
+}

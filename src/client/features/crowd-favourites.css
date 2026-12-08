@@ -1,0 +1,92 @@
+/* Feature "crowd-favourites": results card and the ballot modal. */
+.f-crowd-favourites[hidden] {
+  display: none;
+}
+.f-crowd-favourites .card-title {
+  margin: 0;
+}
+.f-crowd-favourites-help,
+.f-crowd-favourites-prompt {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-crowd-favourites-prompt {
+  font-family: var(--serif);
+  font-style: italic;
+}
+.f-crowd-favourites-sub {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+.f-crowd-favourites-top,
+.f-crowd-favourites-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-crowd-favourites-place {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-crowd-favourites-text {
+  overflow-wrap: anywhere;
+}
+.f-crowd-favourites-votes {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+.f-crowd-favourites-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-crowd-favourites-legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.f-crowd-favourites-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-crowd-favourites-entry.is-hidden {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.f-crowd-favourites-check {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--terra);
+}
+.f-crowd-favourites-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.f-crowd-favourites-tag {
+  flex: none;
+  font-size: 0.75rem;
+}
+.f-crowd-favourites-mod {
+  flex: none;
+  min-height: 36px;
+}

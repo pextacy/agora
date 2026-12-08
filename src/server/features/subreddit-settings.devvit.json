@@ -1,0 +1,48 @@
+{
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Upcoming questions",
+        "description": "See the question schedule, remove queued questions or move one to the front.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/subreddit-settings/menu/upcoming"
+      }
+    ]
+  },
+  "forms": {
+    "subredditSettingsUpcomingForm": "/internal/f/subreddit-settings/form/upcoming"
+  },
+  "settings": {
+    "subreddit": {
+      "agoraStrikes": {
+        "type": "number",
+        "label": "Agora: strikes per game (2 to 5)",
+        "helpText": "Wrong guesses a player may make before the game ends. Default 3.\nApplies to games started after the change; games in progress keep their rules.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/strikes",
+        "defaultValue": 3
+      },
+      "agoraBoardSize": {
+        "type": "number",
+        "label": "Agora: tiles per board (5 to 10)",
+        "helpText": "How many top answers each board shows. Default 8.\nApplies from the next board built at rollover.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/boardSize",
+        "defaultValue": 8
+      },
+      "agoraMinAnswers": {
+        "type": "number",
+        "label": "Agora: answers needed for a community board (5 to 100)",
+        "helpText": "Days with fewer answers get a labelled seeded board instead. Default 20.\nLower it for small communities.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/minAnswersForRealBoard",
+        "defaultValue": 20
+      },
+      "agoraMinClusterCount": {
+        "type": "number",
+        "label": "Agora: answers needed for a tile (1 to 5)",
+        "helpText": "An answer group needs at least this many players to appear on the board. Default 2.\n1 lets one-off answers show up as tiles, which can reveal what a single player wrote.",
+        "validationEndpoint": "/internal/f/subreddit-settings/validate/minClusterCount",
+        "defaultValue": 2
+      }
+    }
+  }
+}

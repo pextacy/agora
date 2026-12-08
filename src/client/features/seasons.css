@@ -1,0 +1,198 @@
+/* Feature "seasons": season card under the results and the "Season" hub panel. */
+.f-seasons[hidden] {
+  display: none;
+}
+.f-seasons-card-head,
+.f-seasons-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-seasons-card-title {
+  margin: 0;
+}
+.f-seasons-card-line {
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-seasons-gain {
+  background: var(--olive-wash);
+  color: var(--olive);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-seasons-btn {
+  min-height: var(--tap);
+  align-self: flex-start;
+}
+.f-seasons-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.f-seasons-label {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.f-seasons-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.f-seasons-countdown::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+.f-seasons-me {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+  flex: 1 1 200px;
+}
+.f-seasons-me-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.f-seasons-me-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-seasons-help,
+.f-seasons-count,
+.f-seasons-empty {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-seasons-sub {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.f-seasons-list {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.f-seasons-games {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-seasons-gap {
+  text-align: center;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.f-seasons-champs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-seasons-champ {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-seasons-champ:first-child {
+  border-color: var(--bronze);
+  box-shadow: inset 3px 0 0 var(--bronze);
+}
+.f-seasons-laurel {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.f-seasons-champ-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.f-seasons-champ-season {
+  font-size: 0.78rem;
+}
+.f-seasons-champ-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-seasons-champ-meta {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.f-seasons-rules {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.f-seasons-rules summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+.f-seasons-rules summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-seasons-rules ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.f-seasons-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .f-seasons-btn {
+    align-self: stretch;
+  }
+  .f-seasons-games {
+    display: none;
+  }
+  .f-seasons-champ {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+}
+@media (forced-colors: active) {
+  .f-seasons-countdown::before {
+    background: CanvasText;
+  }
+  .f-seasons-champ:first-child {
+    border: 2px solid Highlight;
+  }
+}

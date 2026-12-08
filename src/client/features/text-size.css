@@ -1,0 +1,27 @@
+/* Feature "text-size": the stylesheet is mostly px, so the scale is a zoom on <body>. */
+html[data-text-size='s'] body {
+  zoom: 0.9;
+}
+html[data-text-size='l'] body {
+  zoom: 1.12;
+}
+html[data-text-size='xl'] body {
+  zoom: 1.25;
+}
+/* Settings picker: the "A" grows with the option. */
+.f-text-size-a {
+  font-family: var(--serif, serif);
+  line-height: 1;
+}
+.f-text-size-a-s {
+  font-size: 0.8rem;
+}
+.f-text-size-a-m {
+  font-size: 0.95rem;
+}
+.f-text-size-a-l {
+  font-size: 1.1rem;
+}
+.f-text-size-a-xl {
+  font-size: 1.3rem;
+}

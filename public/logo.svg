@@ -1,0 +1,12 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1024 1024"
+  role="img"
+  aria-labelledby="t"
+>
+  <title id="t">Agora</title>
+  <rect width="1024" height="1024" fill="#15181D" />
+  <path d="M512 200 764 824H644L512 486 380 824H260Z" fill="#FFFFFF" />
+  <rect x="200" y="584" width="624" height="96" fill="#15181D" />
+  <rect x="228" y="604" width="568" height="56" rx="8" fill="#F2B233" />
+</svg>

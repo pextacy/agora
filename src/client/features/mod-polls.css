@@ -1,0 +1,190 @@
+/* Feature "mod-polls": community poll card (footer), result bars and the mod create panel. */
+.f-mod-polls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.f-mod-polls[hidden] {
+  display: none;
+}
+.f-mod-polls-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.f-mod-polls-meta {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-mod-polls-question {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-mod-polls-note {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Vote buttons: one per row on narrow screens, two columns when there is room. */
+.f-mod-polls-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.f-mod-polls-option {
+  min-height: var(--tap);
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.f-mod-polls-option[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Result bars */
+.f-mod-polls-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-mod-polls-results:focus {
+  outline: none;
+}
+.f-mod-polls-results:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.f-mod-polls-row {
+  display: grid;
+  gap: 4px;
+}
+.f-mod-polls-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+}
+.f-mod-polls-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-mod-polls-row.is-mine .f-mod-polls-label {
+  font-weight: 700;
+}
+.f-mod-polls-pct {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.f-mod-polls-bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-mod-polls-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--bronze);
+  border-radius: inherit;
+  transition: width 600ms var(--ease-out);
+}
+.f-mod-polls-row.is-mine .f-mod-polls-fill {
+  background: var(--terra);
+}
+/* Windows high contrast: keep the filled part visible. */
+@media (forced-colors: active) {
+  .f-mod-polls-fill {
+    background: CanvasText;
+  }
+}
+
+/* Mod controls */
+.f-mod-polls-mod {
+  justify-content: flex-end;
+}
+.f-mod-polls-mod .btn {
+  min-height: var(--tap);
+}
+.f-mod-polls-confirm {
+  justify-content: flex-start;
+}
+.f-mod-polls-confirm-q {
+  flex: 1 1 100%;
+  color: var(--ink);
+}
+.f-mod-polls-danger {
+  background: var(--ostrakon);
+  border-color: var(--ostrakon);
+}
+
+/* Create panel */
+.f-mod-polls-panel-q {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-mod-polls-form-label {
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0;
+}
+.f-mod-polls-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.f-mod-polls-form-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-mod-polls-form-row {
+  flex-wrap: nowrap;
+}
+.f-mod-polls-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.f-mod-polls-remove {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  justify-content: center;
+}
+.f-mod-polls-add {
+  align-self: flex-start;
+  min-height: var(--tap);
+}
+.f-mod-polls-form-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-mod-polls-form-err:empty {
+  display: none;
+}
+.f-mod-polls-form-help {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.f-mod-polls-form-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 160px;
+}

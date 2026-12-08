@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "subreddit": {
+      "remindersEnabled": {
+        "type": "boolean",
+        "label": "Agora: daily reminder messages",
+        "helpText": "Players who opt in get a Reddit private message when a new question goes up (at most 200 per day). Turn off to stop all reminders; players can still opt out.",
+        "defaultValue": true
+      }
+    }
+  }
+}

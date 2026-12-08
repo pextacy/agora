@@ -1,0 +1,319 @@
+{
+  "holidays": [
+    {
+      "id": "h-new-year",
+      "name": "New Year's Day",
+      "emoji": "🎆",
+      "when": {"month": 1, "day": 1},
+      "category": "weekend",
+      "prompt": "Name a New Year's resolution people break first",
+      "seed": [
+        ["Exercise more", 26],
+        ["Eat healthy", 20],
+        ["Save money", 14],
+        ["Read more", 10],
+        ["Less screen time", 8],
+        ["Wake up early", 7],
+        ["Drink more water", 6],
+        ["Learn a language", 4],
+        ["Stop snacking", 3],
+        ["Get organized", 3],
+        ["Keep a journal", 2]
+      ]
+    },
+    {
+      "id": "h-valentines",
+      "name": "Valentine's Day",
+      "emoji": "💌",
+      "when": {"month": 2, "day": 14},
+      "category": "food",
+      "prompt": "Name a gift people give on Valentine's Day",
+      "seed": [
+        ["Chocolate", 30],
+        ["Flowers", 24],
+        ["Card", 13],
+        ["Teddy bear", 9],
+        ["Jewelry", 7],
+        ["Dinner", 6],
+        ["Roses", 5],
+        ["Candles", 4],
+        ["Perfume", 3],
+        ["Love letter", 2],
+        ["Candy hearts", 2]
+      ]
+    },
+    {
+      "id": "h-leap-day",
+      "name": "Leap day",
+      "emoji": "🐸",
+      "when": {"month": 2, "day": 29},
+      "category": "weekend",
+      "prompt": "Name something you'd do with an extra day",
+      "seed": [
+        ["Sleep", 30],
+        ["Travel", 15],
+        ["Read", 12],
+        ["Binge a show", 11],
+        ["Clean", 8],
+        ["Hike", 6],
+        ["Call family", 5],
+        ["Cook", 4],
+        ["Learn something", 3],
+        ["Play games", 3],
+        ["Nothing", 2]
+      ]
+    },
+    {
+      "id": "h-pi-day",
+      "name": "Pi Day",
+      "emoji": "🥧",
+      "when": {"month": 3, "day": 14},
+      "category": "food",
+      "prompt": "Name a pie flavor people love",
+      "seed": [
+        ["Apple", 30],
+        ["Pumpkin", 18],
+        ["Cherry", 14],
+        ["Pecan", 10],
+        ["Key lime", 8],
+        ["Blueberry", 7],
+        ["Lemon meringue", 5],
+        ["Chocolate", 4],
+        ["Peach", 3],
+        ["Strawberry", 3],
+        ["Banana cream", 2]
+      ]
+    },
+    {
+      "id": "h-spring",
+      "name": "First day of spring",
+      "emoji": "🌷",
+      "when": {"month": 3, "day": 20},
+      "category": "weekend",
+      "prompt": "Name a sign that spring is here",
+      "seed": [
+        ["Flowers blooming", 24],
+        ["Birds singing", 18],
+        ["Allergies", 15],
+        ["Rain", 10],
+        ["Warmer weather", 9],
+        ["Longer days", 7],
+        ["Baby animals", 5],
+        ["Spring cleaning", 4],
+        ["Green grass", 3],
+        ["Bees", 3],
+        ["Shorts", 2]
+      ]
+    },
+    {
+      "id": "h-april-fools",
+      "name": "April Fools' Day",
+      "emoji": "🃏",
+      "when": {"month": 4, "day": 1},
+      "category": "nostalgia",
+      "prompt": "Name a harmless April Fools' prank",
+      "seed": [
+        ["Whoopee cushion", 22],
+        ["Rubber spider", 17],
+        ["Salt for sugar", 14],
+        ["Googly eyes", 11],
+        ["Tape on the mouse", 9],
+        ["Swapped keys", 7],
+        ["Fake lottery ticket", 6],
+        ["Sticky notes", 5],
+        ["Wrapped desk", 4],
+        ["Clock change", 3],
+        ["Fake bug", 2]
+      ]
+    },
+    {
+      "id": "h-earth-day",
+      "name": "Earth Day",
+      "emoji": "🌍",
+      "when": {"month": 4, "day": 22},
+      "category": "home",
+      "prompt": "Name an easy way to waste less",
+      "seed": [
+        ["Recycle", 26],
+        ["Reusable bags", 20],
+        ["Water bottle", 14],
+        ["Compost", 10],
+        ["Turn off lights", 8],
+        ["Shorter showers", 7],
+        ["Eat leftovers", 6],
+        ["Thrift shopping", 5],
+        ["Bike to work", 4],
+        ["Fix things", 3],
+        ["Plant a tree", 2]
+      ]
+    },
+    {
+      "id": "h-summer",
+      "name": "First day of summer",
+      "emoji": "☀️",
+      "when": {"month": 6, "day": 21},
+      "category": "weekend",
+      "prompt": "Name something that means summer is here",
+      "seed": [
+        ["Ice cream truck", 22],
+        ["Pool day", 17],
+        ["School's out", 15],
+        ["Sunburn", 12],
+        ["Fireflies", 9],
+        ["Barbecues", 8],
+        ["Mosquitoes", 6],
+        ["Long days", 5],
+        ["Watermelon", 4],
+        ["Flip-flops", 3],
+        ["Fireworks", 2]
+      ]
+    },
+    {
+      "id": "h-autumn",
+      "name": "First day of autumn",
+      "emoji": "🍂",
+      "when": {"month": 9, "day": 22},
+      "category": "weekend",
+      "prompt": "Name a sign that autumn has arrived",
+      "seed": [
+        ["Leaves falling", 26],
+        ["Pumpkin spice", 20],
+        ["Sweaters", 14],
+        ["Cold mornings", 10],
+        ["Football", 8],
+        ["Apple picking", 6],
+        ["Halloween decor", 5],
+        ["Back to school", 5],
+        ["Rain", 3],
+        ["Hot cider", 3],
+        ["Shorter days", 2]
+      ]
+    },
+    {
+      "id": "h-halloween",
+      "name": "Halloween",
+      "emoji": "🎃",
+      "when": {"month": 10, "day": 31},
+      "category": "nostalgia",
+      "prompt": "Name a popular Halloween costume",
+      "seed": [
+        ["Witch", 24],
+        ["Vampire", 18],
+        ["Ghost", 14],
+        ["Zombie", 10],
+        ["Superhero", 9],
+        ["Pirate", 7],
+        ["Cat", 6],
+        ["Skeleton", 5],
+        ["Princess", 4],
+        ["Mummy", 3],
+        ["Clown", 2]
+      ]
+    },
+    {
+      "id": "h-harvest",
+      "name": "Harvest dinner",
+      "emoji": "🌾",
+      "when": {"month": 11, "weekday": 4, "nth": 4},
+      "category": "food",
+      "prompt": "Name a dish people bring to a big shared dinner",
+      "seed": [
+        ["Mashed potatoes", 22],
+        ["Mac and cheese", 18],
+        ["Stuffing", 14],
+        ["Pie", 11],
+        ["Green beans", 9],
+        ["Rolls", 7],
+        ["Salad", 6],
+        ["Casserole", 5],
+        ["Cornbread", 4],
+        ["Cranberry sauce", 3],
+        ["Deviled eggs", 2]
+      ]
+    },
+    {
+      "id": "h-winter-night",
+      "name": "Longest night",
+      "emoji": "❄️",
+      "when": {"month": 12, "day": 21},
+      "category": "home",
+      "prompt": "Name a cozy thing to do on a long winter night",
+      "seed": [
+        ["Hot chocolate", 25],
+        ["Watch a movie", 18],
+        ["Read a book", 14],
+        ["Bake cookies", 11],
+        ["Light candles", 8],
+        ["Puzzles", 7],
+        ["Board games", 6],
+        ["Take a bath", 4],
+        ["Knit", 4],
+        ["Sleep early", 3],
+        ["Call a friend", 2]
+      ]
+    },
+    {
+      "id": "h-winter-gifts",
+      "name": "Holiday eve",
+      "emoji": "🎁",
+      "when": {"month": 12, "day": 24},
+      "category": "home",
+      "prompt": "Name a gift that's always a safe bet",
+      "seed": [
+        ["Gift card", 28],
+        ["Socks", 18],
+        ["Chocolate", 14],
+        ["Candle", 10],
+        ["Book", 9],
+        ["Mug", 6],
+        ["Blanket", 5],
+        ["Headphones", 4],
+        ["Scarf", 4],
+        ["Perfume", 3],
+        ["Puzzle", 2]
+      ]
+    },
+    {
+      "id": "h-winter-holidays",
+      "name": "Winter holidays",
+      "emoji": "✨",
+      "when": {"month": 12, "day": 25},
+      "category": "food",
+      "prompt": "Name a treat people eat during the winter holidays",
+      "seed": [
+        ["Cookies", 24],
+        ["Hot cocoa", 16],
+        ["Ham", 14],
+        ["Gingerbread", 11],
+        ["Candy canes", 9],
+        ["Turkey", 7],
+        ["Eggnog", 6],
+        ["Fruitcake", 5],
+        ["Latkes", 4],
+        ["Pie", 3],
+        ["Chestnuts", 2]
+      ]
+    },
+    {
+      "id": "h-new-years-eve",
+      "name": "New Year's Eve",
+      "emoji": "🕛",
+      "when": {"month": 12, "day": 31},
+      "category": "weekend",
+      "prompt": "Name something people do at midnight on New Year's Eve",
+      "seed": [
+        ["Count down", 28],
+        ["Kiss", 18],
+        ["Cheer", 13],
+        ["Fireworks", 11],
+        ["Make a wish", 8],
+        ["Hug", 7],
+        ["Sing", 6],
+        ["Bang pots", 4],
+        ["Toast", 4],
+        ["Jump", 3],
+        ["Text friends", 2]
+      ]
+    }
+  ]
+}

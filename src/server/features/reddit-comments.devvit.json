@@ -1,0 +1,36 @@
+{
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Post today's results comment",
+        "description": "Post and pin yesterday's results on today's Agora post (if missing).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/reddit-comments/menu/post-results"
+      }
+    ]
+  },
+  "settings": {
+    "subreddit": {
+      "redditCommentsResults": {
+        "type": "boolean",
+        "label": "Agora: post a daily results comment",
+        "helpText": "At each rollover, comment yesterday's top answers, total answers and top 3 players on the new day's post, distinguished and pinned.",
+        "defaultValue": true
+      },
+      "redditCommentsPlayerShare": {
+        "type": "boolean",
+        "label": "Agora: let players comment their result",
+        "helpText": "Shows a \"Post my result\" button after a game. Players choose to post their score as a comment on their own account. While the daily results comment is on, score-only results are replies in that pinned thread (the app creates it if missing); otherwise they are top-level comments.",
+        "defaultValue": true
+      }
+    }
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_COMMENT"]
+    }
+  }
+}

@@ -1,0 +1,210 @@
+/* ---------- flair: Citizen of the Week banner + streak flair card ---------- */
+
+.f-flair-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  margin: 6px 0;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--bronze) 45%, var(--line));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--bronze) 10%, var(--surface));
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.f-flair-banner[hidden] {
+  display: none;
+}
+.f-flair-banner:hover {
+  border-color: var(--bronze);
+}
+.f-flair-banner:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-flair-banner-you {
+  border-color: var(--bronze);
+  background: color-mix(in srgb, var(--bronze) 20%, var(--surface));
+}
+.f-flair-banner-text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.f-flair-banner-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.f-flair-banner-name {
+  overflow: hidden;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-flair-banner-score {
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-flair-glow {
+  animation: f-flair-glow 1.2s var(--ease-out) 2;
+}
+@keyframes f-flair-glow {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--bronze) 35%, transparent);
+  }
+}
+
+/* Results card */
+.f-flair-card[hidden] {
+  display: none;
+}
+.f-flair-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-flair-card-title {
+  margin: 0;
+}
+.f-flair-more {
+  min-height: var(--tap);
+}
+.f-flair-status {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.f-flair-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.f-flair-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-flair-step-earned {
+  border-color: color-mix(in srgb, var(--terra) 55%, var(--line));
+  background: color-mix(in srgb, var(--terra) 12%, var(--surface));
+  color: var(--ink);
+}
+
+/* Modal */
+.f-flair-modal {
+  gap: 14px;
+}
+.f-flair-section {
+  margin: 0;
+}
+.f-flair-h {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+.f-flair-hero {
+  padding: 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--bronze) 40%, var(--line));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--bronze) 8%, var(--surface));
+  text-align: center;
+}
+.f-flair-hero-name {
+  margin: 6px 0 2px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-flair-hero-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.f-flair-podium,
+.f-flair-past,
+.f-flair-how {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.f-flair-podium-row,
+.f-flair-past-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.f-flair-podium-name,
+.f-flair-past-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-flair-podium-pts {
+  font-size: 0.85rem;
+}
+.f-flair-past-row .muted {
+  font-size: 0.85rem;
+}
+.f-flair-how {
+  margin-top: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.f-flair-how li + li {
+  margin-top: 4px;
+}
+.f-flair-switch {
+  min-height: var(--tap);
+  margin-top: 8px;
+}
+.f-flair-switch[aria-checked='true'] {
+  border-color: var(--olive);
+  color: var(--olive);
+}
+.f-flair-loading {
+  margin: 0;
+}
+
+[data-motion='reduced'] .f-flair-glow {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-flair-glow {
+    animation: none;
+  }
+}

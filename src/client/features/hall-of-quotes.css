@@ -1,0 +1,218 @@
+/* Feature "hall-of-quotes": header card with featured answers and its hub panel (archive + mod curation). */
+.f-hall-of-quotes-card[hidden] {
+  display: none;
+}
+.f-hall-of-quotes-card {
+  border-left: 3px solid var(--bronze);
+}
+.f-hall-of-quotes-fresh {
+  animation: f-hall-of-quotes-in 420ms var(--ease-out) both;
+}
+@keyframes f-hall-of-quotes-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-hall-of-quotes-fresh {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-hall-of-quotes-fresh {
+  animation: none;
+}
+.f-hall-of-quotes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-hall-of-quotes-head .card-title {
+  margin: 0;
+}
+.f-hall-of-quotes-hide {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  flex: none;
+}
+.f-hall-of-quotes-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.f-hall-of-quotes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-hall-of-quotes-quote {
+  margin: 0;
+  padding: 8px 12px 8px 30px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.f-hall-of-quotes-quote::before {
+  content: '“';
+  position: absolute;
+  left: 9px;
+  top: 2px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--bronze);
+  font-style: normal;
+}
+.f-hall-of-quotes-quote p {
+  margin: 0;
+}
+.f-hall-of-quotes-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-hall-of-quotes-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Panel */
+.f-hall-of-quotes-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.f-hall-of-quotes-tab.is-active {
+  background: var(--terra-wash);
+  border-color: var(--terra);
+  color: var(--ink);
+}
+.f-hall-of-quotes-days {
+  gap: 12px;
+}
+.f-hall-of-quotes-day {
+  display: grid;
+  gap: 6px;
+}
+.f-hall-of-quotes-day-title {
+  margin: 0;
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+}
+.f-hall-of-quotes-day-num {
+  font-family: var(--serif);
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+.f-hall-of-quotes-day-prompt {
+  font-weight: 400;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.f-hall-of-quotes-more {
+  justify-self: center;
+}
+.f-hall-of-quotes-h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.f-hall-of-quotes-filter-row {
+  display: flex;
+}
+.f-hall-of-quotes-filter {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.f-hall-of-quotes-filter:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.f-hall-of-quotes-cands,
+.f-hall-of-quotes-picked {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-hall-of-quotes-cands {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.f-hall-of-quotes-cand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-hall-of-quotes-picked .f-hall-of-quotes-cand {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.f-hall-of-quotes-cand.is-featured {
+  background: var(--olive-wash);
+  border-color: var(--olive);
+}
+.f-hall-of-quotes-cand-text {
+  overflow-wrap: anywhere;
+}
+.f-hall-of-quotes-cand-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-hall-of-quotes-toggle {
+  min-height: var(--tap);
+  white-space: nowrap;
+}
+.f-hall-of-quotes-empty {
+  padding: 6px 0;
+}
+.f-hall-of-quotes-curate[aria-busy='true'] .f-hall-of-quotes-toggle {
+  opacity: 0.6;
+}
+@media (max-width: 400px) {
+  .f-hall-of-quotes-cand {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .f-hall-of-quotes-cand-count {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .f-hall-of-quotes-cand .f-hall-of-quotes-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

@@ -1,0 +1,58 @@
+/* Feature "feature-toggles": cards of switched-off features, and the mods' switch panel. */
+.f-feature-toggles-off {
+  /* biome-ignore lint/complexity/noImportantStyles: must beat the owning feature's own display rules */
+  display: none !important;
+}
+.f-feature-toggles-intro {
+  margin: 0;
+}
+.f-feature-toggles-status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-feature-toggles-list {
+  display: grid;
+  gap: 14px;
+}
+.f-feature-toggles-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+}
+.f-feature-toggles-legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.f-feature-toggles-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap);
+  border-bottom: 1px solid var(--line);
+}
+.f-feature-toggles-row:last-child {
+  border-bottom: 0;
+}
+.f-feature-toggles-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.f-feature-toggles-icon {
+  width: 1.5em;
+  text-align: center;
+}
+.f-feature-toggles-row .f-settings-switch-input:disabled {
+  cursor: progress;
+}

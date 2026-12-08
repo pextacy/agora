@@ -1,0 +1,86 @@
+/* Feature "prompt-bank": bulk prompt paste, per-line check results. */
+.f-prompt-bank-small {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-prompt-bank-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.f-prompt-bank-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-prompt-bank-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-prompt-bank-count.is-over {
+  color: var(--ostrakon);
+  font-weight: 700;
+}
+.f-prompt-bank-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 9em;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+}
+.f-prompt-bank-err {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-prompt-bank-err:empty,
+.f-prompt-bank-summary:empty,
+.f-prompt-bank-list:empty {
+  display: none;
+}
+.f-prompt-bank-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+.f-prompt-bank-summary {
+  margin: 0;
+  font-weight: 600;
+}
+.f-prompt-bank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.f-prompt-bank-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--olive);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.f-prompt-bank-row.is-bad {
+  border-left-color: var(--ostrakon);
+  background: var(--surface-2);
+}
+.f-prompt-bank-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.f-prompt-bank-row-text {
+  overflow-wrap: anywhere;
+}
+.f-prompt-bank-row-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}

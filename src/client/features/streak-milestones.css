@@ -1,0 +1,110 @@
+/* Feature "streak-milestones": one-time celebration card + hub panel. */
+.f-streak-milestones[hidden] {
+  display: none;
+}
+.f-streak-milestones-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  border: 1px solid var(--bronze);
+  background: var(--surface-2);
+}
+.f-streak-milestones-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.f-streak-milestones-card.is-animated {
+  animation: f-streak-milestones-pop 0.7s var(--ease-out) 1;
+}
+.f-streak-milestones-card.is-animated .f-streak-milestones-icon {
+  animation: f-streak-milestones-flame 1.2s var(--ease-out) 1;
+}
+.f-streak-milestones-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.f-streak-milestones-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.f-streak-milestones-line {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.f-streak-milestones-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.f-streak-milestones-actions .btn {
+  min-height: var(--tap);
+}
+.f-streak-milestones-now {
+  margin: 0;
+}
+.f-streak-milestones-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-streak-milestones-step {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.f-streak-milestones-step.is-reached {
+  border-style: solid;
+  border-color: var(--bronze);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+@keyframes f-streak-milestones-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes f-streak-milestones-flame {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.15);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-streak-milestones-card.is-animated,
+  :root:not([data-motion='full'])
+    .f-streak-milestones-card.is-animated
+    .f-streak-milestones-icon {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-streak-milestones-card.is-animated,
+:root[data-motion='reduced']
+  .f-streak-milestones-card.is-animated
+  .f-streak-milestones-icon {
+  animation: none;
+}

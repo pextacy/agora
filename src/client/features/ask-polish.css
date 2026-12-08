@@ -1,0 +1,96 @@
+/* ask-polish: live grouping preview (#45) + answer position / streak (#46) on the ask card. */
+
+.f-ask-polish-hints {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.f-ask-polish-preview {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.f-ask-polish-preview.is-ok {
+  color: var(--ink-soft);
+}
+
+.f-ask-polish-key {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  background: var(--olive-wash);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.f-ask-polish-preview.is-warn,
+.f-ask-polish-preview.is-block {
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--ostrakon-pale);
+  color: var(--ink);
+  border-left: 3px solid var(--ostrakon);
+}
+
+.f-ask-polish-preview.is-warn {
+  background: var(--terra-wash);
+  border-left-color: var(--bronze);
+}
+
+.f-ask-polish-meta[hidden] {
+  display: none;
+}
+
+.f-ask-polish-meta {
+  gap: 6px;
+}
+
+.f-ask-polish-position,
+.f-ask-polish-streak {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.f-ask-polish-position {
+  font-family: var(--serif);
+}
+
+.f-ask-polish-streak {
+  font-weight: 600;
+}
+
+.f-ask-polish-streak.is-pending {
+  padding: 8px 12px;
+  border-radius: var(--r);
+  background: var(--terra-wash);
+  border-left: 4px solid var(--terra);
+  font-weight: 500;
+}
+
+.f-ask-polish-icon {
+  flex: none;
+}
+
+[data-contrast='high'] .f-ask-polish-preview,
+[data-contrast='high'] .f-ask-polish-preview.is-ok {
+  color: var(--ink);
+}
+
+[data-contrast='high'] .f-ask-polish-key {
+  outline: 1px solid var(--ink);
+}

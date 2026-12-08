@@ -1,0 +1,85 @@
+/* Feature "share-image": results card with a preview of the result PNG + download / copy. */
+.f-share-image[hidden] {
+  display: none;
+}
+.f-share-image .card-title {
+  margin: 0;
+}
+.f-share-image-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-share-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  min-height: 120px;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  overflow: hidden;
+  cursor: zoom-in;
+  color: inherit;
+  font: inherit;
+}
+.f-share-image-preview[aria-busy='true'] {
+  background: linear-gradient(90deg, transparent, var(--glare), transparent)
+    var(--surface-2);
+  background-size: 200% 100%;
+  animation: f-share-image-shimmer 1.4s linear infinite;
+}
+.f-share-image-preview.is-failed {
+  display: none;
+}
+.f-share-image-preview:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-share-image-img,
+.f-share-image-full {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.f-share-image-img[hidden],
+.f-share-image-full[hidden] {
+  display: none;
+}
+.f-share-image-viewer {
+  max-width: 540px;
+  margin: 0 auto;
+}
+.f-share-image-viewer .f-share-image-full {
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+}
+.f-share-image-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-share-image-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+.f-share-image-actions .btn[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+@keyframes f-share-image-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-share-image-preview[aria-busy='true'] {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-share-image-preview[aria-busy='true'] {
+  animation: none;
+}

@@ -1,0 +1,24 @@
+/* Feature "sound": toolbar mute/unmute toggle. */
+.f-sound-btn {
+  position: relative;
+}
+.f-sound-btn.f-sound-on::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--olive);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.f-sound-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .f-sound-btn.f-sound-on::after {
+    background: CanvasText;
+  }
+}

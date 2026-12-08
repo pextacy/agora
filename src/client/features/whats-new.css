@@ -1,0 +1,22 @@
+/* Feature "whats-new": changelog modal and hub panel. */
+.f-whats-new-entry + .f-whats-new-entry {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.f-whats-new-date {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--bronze);
+}
+.f-whats-new-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.f-whats-new-actions {
+  justify-content: flex-end;
+}

@@ -1,0 +1,10 @@
+// TypeScript config for all server code (src/server + src/schedule + config JSON).
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "customConditions": ["server"]
+  },
+  "include": ["./**/*", "../schedule/**/*", "../../config/*.json"],
+  "references": [{"path": "../shared/"}, {"path": "../cluster/"}]
+}

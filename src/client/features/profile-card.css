@@ -1,0 +1,216 @@
+/* Feature "profile-card": hub panel with your card, a privacy switch and a player lookup. */
+.f-profile-card-panel {
+  gap: 16px;
+}
+.f-profile-card-section {
+  gap: 10px;
+}
+.f-profile-card-lookup {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.f-profile-card-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-profile-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.f-profile-card-avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--terra-wash);
+  color: var(--terra);
+  border: 2px solid var(--terra);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.f-profile-card-id {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.f-profile-card-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.f-profile-card-since {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-profile-card-you {
+  flex: 0 0 auto;
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-profile-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.f-profile-card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  min-width: 0;
+}
+.f-profile-card-stat.is-accent {
+  border-color: var(--bronze);
+}
+.f-profile-card-stat dd {
+  margin: 0;
+}
+.f-profile-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.f-profile-card-value {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.f-profile-card-stat.is-accent .f-profile-card-value {
+  color: var(--terra);
+}
+.f-profile-card-sub {
+  font-size: 0.78rem;
+}
+.f-profile-card-empty,
+.f-profile-card-loading,
+.f-profile-card-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-profile-card-privacy {
+  display: grid;
+  gap: 6px;
+}
+.f-profile-card-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: var(--tap);
+  text-align: start;
+}
+.f-profile-card-knob {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--stone-deep);
+  transition: background-color 160ms var(--ease-out);
+}
+.f-profile-card-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 160ms var(--ease-out);
+}
+.f-profile-card-switch[aria-checked='true'] {
+  border-color: var(--olive);
+}
+.f-profile-card-switch[aria-checked='true'] .f-profile-card-knob {
+  background: var(--olive);
+}
+.f-profile-card-switch[aria-checked='true'] .f-profile-card-knob::after {
+  transform: translateX(16px);
+}
+.f-profile-card-switch[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: progress;
+}
+.f-profile-card-form {
+  display: grid;
+  gap: 6px;
+}
+.f-profile-card-form-label {
+  font-weight: 600;
+}
+.f-profile-card-form-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-profile-card-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: var(--tap);
+}
+.f-profile-card-go {
+  flex: 0 0 auto;
+  min-height: var(--tap);
+}
+.f-profile-card-result:empty {
+  display: none;
+}
+.f-profile-card-error {
+  margin: 0;
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+
+@media (max-width: 380px) {
+  .f-profile-card-card {
+    padding: 10px;
+  }
+  .f-profile-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .f-profile-card-go {
+    flex: 1 1 100%;
+  }
+}
+
+[data-motion='reduced'] .f-profile-card-switch .f-profile-card-knob,
+[data-motion='reduced'] .f-profile-card-switch .f-profile-card-knob::after {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-profile-card-switch .f-profile-card-knob,
+  html:not([data-motion='full'])
+    .f-profile-card-switch
+    .f-profile-card-knob::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .f-profile-card-knob,
+  .f-profile-card-knob::after {
+    border: 1px solid CanvasText;
+  }
+  .f-profile-card-switch[aria-checked='true'] .f-profile-card-knob {
+    background: Highlight;
+  }
+}

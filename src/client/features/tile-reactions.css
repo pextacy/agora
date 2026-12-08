@@ -1,0 +1,199 @@
+/* Feature "tile-reactions": per-answer emoji chips + stacked reaction bars under the results. */
+.f-tile-reactions[hidden] {
+  display: none;
+}
+.f-tile-reactions-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f-tile-reactions-top .card-title {
+  margin: 0;
+}
+.f-tile-reactions-total {
+  font-variant-numeric: tabular-nums;
+}
+.f-tile-reactions-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-tile-reactions-list,
+.f-tile-reactions-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-tile-reactions-item {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-tile-reactions-item.is-found {
+  border-color: var(--olive);
+}
+.f-tile-reactions-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.f-tile-reactions-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  min-width: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+.f-tile-reactions-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-tile-reactions-share {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+/* Stacked bar: one segment per reaction, width = its share of the tile's reactions. */
+.f-tile-reactions-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--stone);
+}
+.f-tile-reactions-bar.is-empty {
+  opacity: 0.5;
+}
+.f-tile-reactions-seg {
+  display: block;
+  height: 100%;
+}
+.f-tile-reactions-anim .f-tile-reactions-seg {
+  transition: width 240ms var(--ease-out);
+}
+.f-tile-reactions-seg-laugh {
+  background: var(--bronze);
+}
+.f-tile-reactions-seg-mindblown {
+  background: var(--terra);
+}
+.f-tile-reactions-seg-clap {
+  background: var(--olive);
+}
+.f-tile-reactions-seg-think {
+  background: var(--focus);
+}
+.f-tile-reactions-seg-skull {
+  background: var(--ostrakon);
+}
+
+.f-tile-reactions-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.f-tile-reactions-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--tap);
+  min-width: 52px;
+  flex: 1 1 52px;
+  max-width: 88px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.f-tile-reactions-chip:hover:not(:disabled) {
+  border-color: var(--stone-deep);
+}
+.f-tile-reactions-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-tile-reactions-chip.is-mine {
+  background: var(--terra-wash);
+  border-color: var(--terra);
+  color: var(--ink);
+  font-weight: 700;
+}
+.f-tile-reactions-chip[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.f-tile-reactions-chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.f-tile-reactions-emoji {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.f-tile-reactions-anim .f-tile-reactions-chip.is-fresh .f-tile-reactions-emoji {
+  animation: f-tile-reactions-pop 260ms var(--ease-out);
+}
+@keyframes f-tile-reactions-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Hub panel: most-reacted answers. */
+.f-tile-reactions-board-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-tile-reactions-board-item .f-tile-reactions-bar {
+  grid-column: 1 / -1;
+}
+.f-tile-reactions-top-emoji {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 400px) {
+  .f-tile-reactions-chip {
+    min-width: 44px;
+    flex-basis: 44px;
+    padding: 4px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-tile-reactions-anim .f-tile-reactions-seg,
+  .f-tile-reactions-anim
+    .f-tile-reactions-chip.is-fresh
+    .f-tile-reactions-emoji {
+    transition: none;
+    animation: none;
+  }
+}

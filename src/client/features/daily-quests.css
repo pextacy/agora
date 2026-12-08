@@ -1,0 +1,239 @@
+/* Feature "daily-quests": checklist card under the guess board + hub history panel. */
+.f-daily-quests[hidden] {
+  display: none;
+}
+.f-daily-quests-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-daily-quests-head .card-title {
+  margin: 0;
+}
+.f-daily-quests-score {
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-quests-score.is-all {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-daily-quests-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-daily-quests-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+}
+.f-daily-quests-item.is-done {
+  background: var(--olive-wash);
+}
+.f-daily-quests-check {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  margin-top: 1px;
+  border: 2px solid var(--muted);
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--olive);
+}
+.f-daily-quests-item.is-done .f-daily-quests-check {
+  border-color: var(--olive);
+}
+.f-daily-quests-icon {
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.f-daily-quests-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.f-daily-quests-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-daily-quests-item.is-done .f-daily-quests-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  color: var(--ink-soft);
+}
+.f-daily-quests-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.f-daily-quests-tier {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  background: var(--surface);
+}
+.f-daily-quests-tier-medium {
+  color: var(--bronze);
+}
+.f-daily-quests-tier-hard {
+  color: var(--terra);
+}
+.f-daily-quests-count {
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-quests-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-daily-quests-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  transition: width 300ms var(--ease-out);
+}
+.f-daily-quests-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-daily-quests-login {
+  min-height: var(--tap);
+}
+.f-daily-quests-fresh {
+  animation: f-daily-quests-pop 480ms var(--ease-out) both;
+}
+@keyframes f-daily-quests-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Hub panel */
+.f-daily-quests-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-daily-quests-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  text-align: center;
+}
+.f-daily-quests-stat-value {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-quests-stat-label {
+  font-size: 0.8rem;
+}
+.f-daily-quests-sub {
+  margin: 0;
+  font-size: 1rem;
+}
+.f-daily-quests-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.f-daily-quests-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.f-daily-quests-day-1,
+.f-daily-quests-day-2 {
+  background: var(--terra-wash);
+  color: var(--ink-soft);
+}
+.f-daily-quests-day-2 {
+  border-color: var(--bronze);
+}
+.f-daily-quests-day-3 {
+  background: var(--olive-wash);
+  border-color: var(--olive);
+  color: var(--ink);
+}
+
+[data-motion='reduced'] .f-daily-quests-fresh,
+[data-motion='reduced'] .f-daily-quests-bar-fill {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-daily-quests-fresh,
+  html:not([data-motion='full']) .f-daily-quests-bar-fill {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 360px) {
+  .f-daily-quests-item {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .f-daily-quests-stat-value {
+    font-size: 1.25rem;
+  }
+}
+@media (forced-colors: active) {
+  .f-daily-quests-check,
+  .f-daily-quests-bar,
+  .f-daily-quests-day {
+    border-color: CanvasText;
+  }
+  .f-daily-quests-bar-fill {
+    background: Highlight;
+  }
+}

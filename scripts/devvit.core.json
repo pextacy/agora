@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "agora-daily",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {"entry": "splash.html", "height": "tall"},
+      "game": {"entry": "game.html"}
+    }
+  },
+  "server": {},
+  "marketingAssets": {"icon": "assets/icon.png"},
+  "permissions": {"redis": true, "reddit": true},
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Create today's post",
+        "description": "Post today's Agora game (if missing).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/new-post"
+      },
+      {
+        "label": "Agora: Review today's answers",
+        "description": "Merge or reject answer groups before tonight's board is built.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/review"
+      },
+      {
+        "label": "Agora: Queue a prompt",
+        "description": "Add a custom question for an upcoming day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/queue-prompt"
+      },
+      {
+        "label": "Agora: Roll over to next day now",
+        "description": "Close today's answers, build the board and start the next day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/rollover-now"
+      },
+      {
+        "label": "Agora: Remove an answer from this board",
+        "description": "Hide an inappropriate tile from this post's board.",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/remove-tile"
+      }
+    ]
+  },
+  "forms": {
+    "reviewForm": "/internal/form/review",
+    "queuePromptForm": "/internal/form/queue-prompt",
+    "rolloverForm": "/internal/form/rollover",
+    "removeTileForm": "/internal/form/remove-tile"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-rollover": {
+        "endpoint": "/internal/scheduler/rollover",
+        "cron": "*/5 * * * *"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on/app/install",
+    "onAppUpgrade": "/internal/on/app/upgrade"
+  },
+  "scripts": {"dev": "npm run watch"}
+}

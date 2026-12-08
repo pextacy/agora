@@ -1,0 +1,9 @@
+// TypeScript config for all client code.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "customConditions": ["browser"]
+  },
+  "references": [{"path": "../shared/"}, {"path": "../cluster/"}]
+}

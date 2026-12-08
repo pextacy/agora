@@ -1,0 +1,16 @@
+// TypeScript config for test code (final build phase only).
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["DOM", "ES2023"],
+    "types": ["node"],
+    "customConditions": ["server"]
+  },
+  "include": ["./**/*"],
+  "exclude": ["${configDir}/node_modules/", "${configDir}/dist/"],
+  "references": [
+    {"path": "../src/shared/"},
+    {"path": "../src/cluster/"},
+    {"path": "../src/server/"}
+  ]
+}

@@ -1,0 +1,180 @@
+/* Feature "board-rating": star rating card under the results and the mod-only summary panel. */
+.f-board-rating[hidden] {
+  display: none;
+}
+.f-board-rating-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-board-rating-head .card-title {
+  margin: 0;
+}
+.f-board-rating-avg {
+  font-variant-numeric: tabular-nums;
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-board-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.f-board-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+.f-board-rating-star {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--stone-deep);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.12s var(--ease-out),
+    transform 0.12s var(--ease-out);
+}
+.f-board-rating-star.is-on {
+  color: var(--bronze);
+}
+.f-board-rating-star:hover:not([aria-disabled='true']) {
+  transform: scale(1.08);
+}
+.f-board-rating-star:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-board-rating-star[aria-disabled='true'] {
+  cursor: default;
+}
+.f-board-rating-stars[aria-disabled='true'] .f-board-rating-star {
+  opacity: 0.75;
+}
+.f-board-rating-pop {
+  animation: f-board-rating-pop 0.32s var(--ease-out);
+}
+@keyframes f-board-rating-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.f-board-rating-word {
+  min-width: 4ch;
+  font-size: 0.95rem;
+}
+.f-board-rating-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-board-rating-dist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.f-board-rating-dist-row {
+  display: grid;
+  grid-template-columns: 2.4ch 1fr 4ch;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-board-rating-dist-n {
+  text-align: right;
+}
+.f-board-rating-dist-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-board-rating-dist-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  border-radius: inherit;
+}
+
+/* Mod panel */
+.f-board-rating-mod-overall {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.f-board-rating-mod-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-board-rating-mod-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.f-board-rating-mod-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.f-board-rating-mod-day {
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-board-rating-mod-avg {
+  color: var(--bronze);
+  font-weight: 600;
+}
+.f-board-rating-mod-n {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+.f-board-rating-mod-prompt {
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.f-board-rating-mod-prompt .badge {
+  margin-left: 6px;
+}
+
+@media (max-width: 380px) {
+  .f-board-rating-star {
+    min-width: 40px;
+    font-size: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-board-rating-star,
+  :root:not([data-motion='full']) .f-board-rating-pop {
+    transition: none;
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-board-rating-star,
+:root[data-motion='reduced'] .f-board-rating-pop {
+  transition: none;
+  animation: none;
+}

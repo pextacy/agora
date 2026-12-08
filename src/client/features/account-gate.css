@@ -1,0 +1,109 @@
+/* Feature "account-gate": eligibility note under the ask card, mod-only status panel. */
+.f-account-gate-note[hidden] {
+  display: none;
+}
+.f-account-gate-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--bronze);
+}
+.f-account-gate-note-text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.f-account-gate-panel {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.f-account-gate-status {
+  display: grid;
+  gap: var(--gap);
+}
+.f-account-gate-badge {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-account-gate-on {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-account-gate-off {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-account-gate-list {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-account-gate-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.f-account-gate-row:last-child {
+  border-bottom: 0;
+}
+.f-account-gate-label {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.f-account-gate-value {
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.f-account-gate-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-account-gate-help {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.f-account-gate-error {
+  margin: 0;
+  color: var(--ostrakon);
+}
+.f-account-gate-enter {
+  animation: f-account-gate-in 180ms var(--ease-out);
+}
+@keyframes f-account-gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-account-gate-enter {
+    animation: none;
+  }
+}
+@media (max-width: 380px) {
+  .f-account-gate-row {
+    grid-template-columns: 1fr;
+  }
+  .f-account-gate-value {
+    text-align: left;
+  }
+}

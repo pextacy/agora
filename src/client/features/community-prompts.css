@@ -1,0 +1,346 @@
+/* Feature "community-prompts": suggestion card (footer), vote buttons, mod actions, credit lines. */
+.f-community-prompts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-community-prompts-title {
+  margin: 0;
+}
+.f-community-prompts-lede {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.f-community-prompts-count-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form */
+.f-community-prompts-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.f-community-prompts-row {
+  flex-wrap: wrap;
+}
+.f-community-prompts-input {
+  flex: 1 1 200px;
+}
+.f-community-prompts-row .btn {
+  flex: 0 0 auto;
+}
+.f-community-prompts-under {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-community-prompts-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.f-community-prompts-hint-error {
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-community-prompts-counter {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-community-prompts-counter-over {
+  color: var(--ostrakon);
+}
+.f-community-prompts-done {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--olive-wash);
+  border: 1px solid color-mix(in srgb, var(--olive) 30%, transparent);
+}
+.f-community-prompts-done p {
+  margin: 0;
+}
+.f-community-prompts-done-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.f-community-prompts-done .btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Tabs */
+.f-community-prompts-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.f-community-prompts-tab {
+  flex: 1 1 0;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: calc(var(--r) - 3px);
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.f-community-prompts-tab-on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.f-community-prompts-tab:focus-visible,
+.f-community-prompts-vote:focus-visible,
+.f-community-prompts-approved-sum:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* List */
+.f-community-prompts-listwrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-community-prompts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-community-prompts-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.f-community-prompts-item-mine {
+  border-color: color-mix(in srgb, var(--terra) 45%, transparent);
+}
+.f-community-prompts-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f-community-prompts-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-community-prompts-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.f-community-prompts-meta {
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.f-community-prompts-mine {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-community-prompts-status {
+  background: var(--olive-wash);
+  color: var(--olive);
+}
+.f-community-prompts-asked {
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+
+/* Vote */
+.f-community-prompts-vote {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.12s var(--ease-out);
+}
+.f-community-prompts-vote:active:not([aria-disabled='true']) {
+  transform: scale(0.94);
+}
+.f-community-prompts-voted {
+  background: var(--terra);
+  border-color: transparent;
+  color: var(--terra-ink);
+}
+.f-community-prompts-vote[aria-disabled='true'],
+.f-community-prompts-vote-static {
+  cursor: default;
+  opacity: 0.75;
+}
+.f-community-prompts-vote[aria-busy='true'] {
+  opacity: 0.7;
+}
+.f-community-prompts-arrow {
+  font-size: 0.8rem;
+}
+.f-community-prompts-count {
+  font-size: 0.95rem;
+}
+
+/* Mod actions */
+.f-community-prompts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.f-community-prompts-act {
+  min-height: var(--tap);
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+.f-community-prompts-danger {
+  background: var(--ostrakon-pale);
+  color: var(--ostrakon);
+  border-color: var(--ostrakon);
+}
+.f-community-prompts-modnote {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.f-community-prompts-more {
+  align-self: center;
+}
+.f-community-prompts-empty {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+}
+.f-community-prompts-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  background: var(--ostrakon-pale);
+  color: var(--ink);
+}
+.f-community-prompts-error p {
+  margin: 0;
+}
+
+/* Skeleton */
+.f-community-prompts-skeleton {
+  height: 64px;
+  background: var(--surface-2);
+}
+.f-community-prompts-shimmer {
+  animation: f-community-prompts-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes f-community-prompts-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-community-prompts-shimmer {
+    animation: none;
+  }
+}
+[data-motion='reduced'] .f-community-prompts-shimmer,
+[data-motion='reduced'] .f-community-prompts-vote {
+  animation: none;
+  transition: none;
+}
+
+/* Approved */
+.f-community-prompts-approved {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.f-community-prompts-approved-sum {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.f-community-prompts-approved .f-community-prompts-list {
+  margin-top: 6px;
+}
+
+/* Credit lines on the ask card / guess board */
+.f-community-prompts-credit-wrap[hidden] {
+  display: none;
+}
+.f-community-prompts-credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.f-community-prompts-credit strong {
+  color: var(--terra);
+}
+.f-community-prompts-credit-icon {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 360px) {
+  .f-community-prompts-item {
+    padding: 8px;
+    gap: 8px;
+  }
+  .f-community-prompts-row .btn {
+    flex: 1 1 100%;
+  }
+}

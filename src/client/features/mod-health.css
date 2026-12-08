@@ -1,0 +1,108 @@
+/* Feature "mod-health": moderators-only rollover health panel. */
+.f-mod-health {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.f-mod-health-level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+}
+.f-mod-health-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--muted);
+}
+.f-mod-health-level-ok .f-mod-health-dot {
+  background: var(--olive);
+}
+.f-mod-health-level-ok {
+  background: var(--olive-wash);
+}
+.f-mod-health-level-warn .f-mod-health-dot {
+  background: var(--bronze);
+}
+.f-mod-health-level-error .f-mod-health-dot {
+  background: var(--ostrakon);
+}
+.f-mod-health-level-error {
+  background: var(--ostrakon-pale);
+}
+.f-mod-health-notes,
+.f-mod-health-steps {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.9rem;
+}
+.f-mod-health-failed {
+  color: var(--ostrakon);
+  font-weight: 600;
+}
+.f-mod-health-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.f-mod-health-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) 1fr;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.f-mod-health-row dt,
+.f-mod-health-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.f-mod-health-h {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+.f-mod-health-errlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.f-mod-health-errlist li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 6px 8px;
+  min-width: 0;
+}
+.f-mod-health-count {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-mod-health-msg {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.f-mod-health-msg code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.f-mod-health-top {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}

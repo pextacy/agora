@@ -1,0 +1,65 @@
+/* Feature "first-guess": most common first guesses on a board. */
+.f-first-guess[hidden] {
+  display: none;
+}
+.f-first-guess .card-title {
+  margin: 0;
+}
+.f-first-guess-you {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-first-guess-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-first-guess-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-first-guess-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-first-guess-row.is-you {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-first-guess-row.is-miss {
+  border-style: dashed;
+}
+.f-first-guess-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-first-guess-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.f-first-guess-fill {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+}
+.f-first-guess-row.is-miss .f-first-guess-fill {
+  background: var(--terra);
+}
+.f-first-guess-pct {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,38 @@
+{
+  "menu": {
+    "items": [
+      {
+        "label": "Agora: Pick Citizen of the Week now",
+        "description": "Crown the top scorer of the last 7 game days (normally automatic on Sundays).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/flair/menu-pick"
+      },
+      {
+        "label": "Agora: Remove Agora flairs",
+        "description": "Take back the streak and Citizen flairs Agora set (flairs players chose themselves are untouched).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/f/flair/menu-clear"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "flair-citizen-weekly": {
+        "endpoint": "/internal/f/flair/citizen-weekly",
+        "cron": "30 0 * * 0"
+      }
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "flairRewards": {
+        "type": "boolean",
+        "label": "Agora: flair rewards",
+        "helpText": "Give players a user flair for 3/7/14/30-day streaks and for Citizen of the Week. Flairs players chose themselves are never replaced. When turned off, Agora takes its flairs back over time (or at once via the 'Remove Agora flairs' menu item).",
+        "defaultValue": false
+      }
+    }
+  }
+}

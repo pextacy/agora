@@ -1,0 +1,11 @@
+/node_modules/
+/dist/
+/public/*.js*
+/.env
+/public/features.css
+/public/splash-features.css
+/docs/
+/.claude/
+/SUBMISSION.md
+.DS_Store
+*.log

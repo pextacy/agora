@@ -1,0 +1,181 @@
+/* Feature "near-miss": long-tail card (results-extra) and modal. */
+.f-near-miss-card .card-sub {
+  margin: 0;
+}
+
+.f-near-miss-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--bronze);
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.f-near-miss-open {
+  min-height: var(--tap);
+  align-self: flex-start;
+}
+
+.f-near-miss-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+}
+
+.f-near-miss-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 120px;
+}
+
+.f-near-miss-intro {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.f-near-miss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-near-miss-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.f-near-miss-row.is-guessed {
+  border-color: var(--bronze);
+  box-shadow: inset 3px 0 0 var(--bronze);
+}
+
+.f-near-miss-rank {
+  flex: 0 0 auto;
+  min-width: 2.6em;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-near-miss-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.f-near-miss-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.f-near-miss-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.f-near-miss-you {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+}
+
+.f-near-miss-share {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.f-near-miss-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--stone);
+}
+
+.f-near-miss-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bronze);
+  transform-origin: left center;
+}
+
+.f-near-miss-row.is-guessed .f-near-miss-bar {
+  background: var(--terra);
+}
+
+.f-near-miss-list.is-animated .f-near-miss-bar {
+  animation: f-near-miss-grow 520ms var(--ease-out) both;
+  animation-delay: var(--f-near-miss-delay, 0ms);
+}
+
+@keyframes f-near-miss-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full'])
+    .f-near-miss-list.is-animated
+    .f-near-miss-bar {
+    animation: none;
+  }
+}
+
+:root[data-motion='reduced'] .f-near-miss-list.is-animated .f-near-miss-bar {
+  animation: none;
+}
+
+.f-near-miss-remove {
+  flex: 0 0 auto;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 10px;
+  font-size: 0.85rem;
+}
+
+.f-near-miss-remove.is-armed {
+  border-color: var(--ostrakon);
+  color: var(--ostrakon);
+}
+
+.f-near-miss-foot {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 360px) {
+  .f-near-miss-row {
+    gap: 6px;
+    padding: 6px;
+  }
+  .f-near-miss-rank {
+    min-width: 2.2em;
+  }
+}

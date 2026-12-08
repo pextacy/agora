@@ -1,0 +1,70 @@
+/* Feature "tile-breakdown": spellings merged into each tile. */
+.f-tile-breakdown[hidden] {
+  display: none;
+}
+.f-tile-breakdown .card-title {
+  margin: 0;
+}
+.f-tile-breakdown-help,
+.f-tile-breakdown-sum,
+.f-tile-breakdown-others {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-tile-breakdown-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.f-tile-breakdown-btn {
+  min-height: var(--tap);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-tile-breakdown-tap {
+  cursor: pointer;
+}
+.f-tile-breakdown-tap:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-tile-breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-tile-breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-tile-breakdown-text {
+  overflow-wrap: anywhere;
+}
+.f-tile-breakdown-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.f-tile-breakdown-fill {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+}
+.f-tile-breakdown-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  min-width: 2ch;
+  text-align: right;
+}

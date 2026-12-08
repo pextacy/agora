@@ -1,0 +1,232 @@
+/* results-polish: results bar chart, score count-up, share actions, end-of-game board settle.
+   Core files src/client/results.ts and src/client/board.ts emit these classes. */
+
+/* ---------- Bar chart ---------- */
+
+.f-results-polish-chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.f-results-polish-chart-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.f-results-polish-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.f-results-polish-bar {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.f-results-polish-bar-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--muted);
+}
+
+.f-results-polish-bar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.f-results-polish-bar-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.f-results-polish-bar-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.f-results-polish-bar-mark {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--olive);
+}
+
+.f-results-polish-bar-pct {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.f-results-polish-bar-track {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.f-results-polish-bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--f-results-polish-w, 0%);
+  border-radius: inherit;
+  background: var(--stone-deep);
+  transform-origin: left center;
+}
+
+.f-results-polish-bar.is-found .f-results-polish-bar-fill {
+  background: var(--olive);
+}
+
+.f-results-polish-bar.is-found .f-results-polish-bar-rank {
+  color: var(--olive);
+}
+
+.f-results-polish-bar.is-missed .f-results-polish-bar-label,
+.f-results-polish-bar.is-hidden .f-results-polish-bar-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.f-results-polish-bar.is-hidden .f-results-polish-bar-fill {
+  background: transparent;
+  border-right: 2px dashed var(--stone-deep);
+}
+
+/* Colour-blind mode needs no rules here: settings remaps --olive to blue; the ✓ text stays. */
+
+.f-results-polish-chart-note {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* Grow-in: only when results.ts opts in (first view, motion allowed). */
+/* biome-ignore lint/style/noDescendingSpecificity: sets only transform/transition, which the state colour rules above never touch. */
+.f-results-polish-animate .f-results-polish-bar-fill {
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-out);
+  transition-delay: var(--f-results-polish-delay, 0ms);
+}
+.f-results-polish-animate.f-results-polish-go .f-results-polish-bar-fill {
+  transform: scaleX(1);
+}
+
+.f-results-polish-hero-score,
+.f-results-polish-count {
+  font-variant-numeric: tabular-nums;
+}
+.f-results-polish-hero-score {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Share actions ---------- */
+
+.f-results-polish-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-results-polish-actions .btn-primary {
+  grid-column: 1 / -1;
+}
+.f-results-polish-actions .btn {
+  min-width: 0;
+  padding-inline: 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+@media (max-width: 359px) {
+  .f-results-polish-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- End-of-game board polish (board.ts) ---------- */
+
+/* While the missed plaques flip in, the ones already found step back a touch. */
+.board.f-results-polish-revealing .tile.is-found:not(.just-revealed) {
+  opacity: 0.82;
+  transition: opacity 0.3s ease-out;
+}
+
+/* After the flips land, a short bronze sweep runs across the plaques the player found. */
+.board.f-results-polish-settled .tile.is-found {
+  border-radius: var(--r);
+  animation: f-results-polish-settle 0.7s var(--settle-delay, 0ms)
+    var(--ease-out) both;
+}
+
+@keyframes f-results-polish-settle {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  45% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 3px var(--bronze);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Reduced motion: no grow-in, count-up or settle — final states only. */
+:root[data-motion='reduced']
+  .f-results-polish-animate
+  .f-results-polish-bar-fill {
+  transform: none;
+}
+:root[data-motion='reduced'] .board.f-results-polish-settled .tile.is-found {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full'])
+    .f-results-polish-animate
+    .f-results-polish-bar-fill {
+    transform: none;
+  }
+  :root:not([data-motion='full'])
+    .board.f-results-polish-settled
+    .tile.is-found {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .f-results-polish-bar-fill {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .f-results-polish-bar.is-found .f-results-polish-bar-fill {
+    background: Highlight;
+  }
+}

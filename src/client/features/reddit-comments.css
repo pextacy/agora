@@ -1,0 +1,120 @@
+/* Feature "reddit-comments": "Post my result" card (results-extra slot). */
+.f-reddit-comments[hidden] {
+  display: none;
+}
+
+.f-reddit-comments-card {
+  gap: 10px;
+}
+
+.f-reddit-comments-card .card-sub {
+  margin: 0;
+}
+
+.f-reddit-comments-lead,
+.f-reddit-comments-hint,
+.f-reddit-comments-status {
+  margin: 0;
+}
+
+.f-reddit-comments-preview {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.f-reddit-comments-message {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--tap, 44px);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r, 10px);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--sans);
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.f-reddit-comments-message::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.f-reddit-comments-message:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.f-reddit-comments-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.f-reddit-comments-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-reddit-comments-over {
+  color: var(--terra);
+  font-weight: 600;
+}
+
+.f-reddit-comments-status:empty {
+  display: none;
+}
+
+.f-reddit-comments-status {
+  color: var(--ostrakon);
+  font-size: 0.9rem;
+}
+
+.f-reddit-comments-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f-reddit-comments-actions .btn {
+  min-height: var(--tap, 44px);
+  flex: 1 1 auto;
+}
+
+.f-reddit-comments-done {
+  margin: 0;
+  color: var(--ink);
+}
+
+.f-reddit-comments-check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--olive-wash);
+  color: var(--olive);
+  font-weight: 700;
+}
+
+.f-reddit-comments-offscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .f-reddit-comments-meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

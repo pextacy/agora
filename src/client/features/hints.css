@@ -1,0 +1,156 @@
+/* Feature "hints": hint button, hint patterns and "Reveal the board" confirm step. */
+.f-hints[hidden] {
+  display: none;
+}
+.f-hints-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-hints-head .card-title {
+  margin: 0;
+}
+.f-hints-penalty {
+  background: var(--terra-wash);
+  color: var(--terra);
+  font-variant-numeric: tabular-nums;
+}
+.f-hints-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-hints-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-hints-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+.f-hints-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-hints-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-hints-item.is-found {
+  background: var(--olive-wash);
+}
+.f-hints-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  min-width: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+/* Bronze is under 4.5:1 on the olive wash: found rows use the soft ink instead. */
+.f-hints-item.is-found .f-hints-rank {
+  color: var(--ink-soft);
+}
+.f-hints-pattern {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  max-width: 100%;
+}
+.f-hints-word {
+  display: inline-flex;
+  gap: 2px;
+}
+.f-hints-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.5em;
+  border-bottom: 2px solid var(--muted);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--ink);
+}
+.f-hints-cell-first {
+  border-bottom-color: var(--terra);
+  color: var(--terra);
+}
+.f-hints-count {
+  font-size: 0.85rem;
+}
+.f-hints-status {
+  margin-inline-start: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.f-hints-found {
+  color: var(--olive);
+}
+.f-hints-confirm {
+  padding: 10px 12px;
+  border: 1px solid var(--terra);
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+}
+.f-hints-confirm-q {
+  margin: 0;
+  font-weight: 600;
+}
+.f-hints-danger {
+  font-weight: 700;
+}
+.f-hints-fresh {
+  animation: f-hints-pop 420ms var(--ease-out) both;
+}
+@keyframes f-hints-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+[data-motion='reduced'] .f-hints-fresh {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-hints-fresh {
+    animation: none;
+  }
+}
+@media (max-width: 360px) {
+  .f-hints-cell {
+    width: 1em;
+    font-size: 0.85rem;
+  }
+}
+@media (forced-colors: active) {
+  .f-hints-cell,
+  .f-hints-cell-first {
+    border-bottom-color: CanvasText;
+  }
+  .f-hints-danger {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* Busy buttons stay focusable (aria-disabled instead of disabled) but look disabled. */
+.f-hints .btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: progress;
+}

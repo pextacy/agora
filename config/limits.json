@@ -1,0 +1,14 @@
+{
+  "answerMaxLength": 30,
+  "guessMaxLength": 40,
+  "boardSize": 8,
+  "strikes": 3,
+  "minAnswersForRealBoard": 20,
+  "minClusterCount": 2,
+  "guessesPerMinute": 30,
+  "answersPerMinute": 5,
+  "leaderboardSize": 10,
+  "rolloverHourUtc": 0,
+  "minDayHours": 6,
+  "userDataTtlDays": 30
+}

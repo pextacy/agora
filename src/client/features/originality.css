@@ -1,0 +1,182 @@
+/* Feature "originality": the "Original thinker" hub panel. */
+.f-originality {
+  gap: 12px;
+}
+.f-originality-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.f-originality-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--terra-wash);
+  color: var(--terra);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.f-originality-hero-text {
+  min-width: 0;
+}
+.f-originality-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.f-originality-summary {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+.f-originality-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.f-originality-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  text-align: center;
+}
+.f-originality-stat-value {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-originality-stat-label {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+.f-originality-meter {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-originality-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--terra);
+  border-radius: inherit;
+}
+.f-originality-animate {
+  animation: f-originality-grow 600ms var(--ease-out) both;
+  transform-origin: left center;
+}
+@keyframes f-originality-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+[data-motion='reduced'] .f-originality-animate {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-originality-animate {
+    animation: none;
+  }
+}
+.f-originality-heading {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.f-originality-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-originality-item {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-originality-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-originality-day {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-originality-chip {
+  background: var(--terra-wash);
+  color: var(--terra);
+  font-size: 0.75rem;
+}
+.f-originality-prompt {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+.f-originality-answer {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.f-originality-empty,
+.f-originality-note,
+.f-originality-status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.f-originality-status:empty {
+  display: none;
+}
+.f-originality-actions {
+  justify-content: flex-end;
+}
+.f-originality-actions .btn {
+  min-height: var(--tap);
+}
+@media (max-width: 360px) {
+  .f-originality-glyph {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+  .f-originality-stat-value {
+    font-size: 1.15rem;
+  }
+  .f-originality-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+@media (forced-colors: active) {
+  .f-originality-meter-fill {
+    background: Highlight;
+  }
+  .f-originality-glyph,
+  .f-originality-stat,
+  .f-originality-item {
+    border-color: CanvasText;
+  }
+}

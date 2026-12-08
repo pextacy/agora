@@ -1,0 +1,319 @@
+/* Settings modal (feature: settings). Palette/theme tokens live in public/styles.css. */
+
+.f-settings {
+  gap: 14px;
+}
+
+.f-settings-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.f-settings-legend {
+  padding: 0;
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.f-settings-note,
+.f-settings-small {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* Segmented radio control */
+.f-settings-seg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.f-settings-seg-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 6px 4px;
+  border-radius: calc(var(--r) - 4px);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.f-settings-seg-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.f-settings-seg-opt:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.f-settings-seg-opt:has(.f-settings-seg-input:checked) {
+  background: var(--surface);
+  color: var(--terra);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--terra) 55%, transparent);
+}
+
+.f-settings-seg-opt:has(.f-settings-seg-input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.f-settings-seg-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Toggle rows */
+.f-settings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.f-settings-toggle:first-of-type {
+  border-top: 0;
+}
+
+.f-settings-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.f-settings-toggle-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-settings-hint {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.f-settings-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+
+.f-settings-switch-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.f-settings-switch-track {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--stone);
+  border: 1.5px solid var(--stone-deep);
+  transition: background-color 0.18s;
+}
+
+.f-settings-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s var(--ease-out);
+}
+
+.f-settings-switch-input:checked + .f-settings-switch-track {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+
+.f-settings-switch-input:checked + .f-settings-switch-track::after {
+  transform: translateX(22px);
+}
+
+.f-settings-switch-input:focus-visible + .f-settings-switch-track {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Palette preview */
+.f-settings-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.f-settings-preview-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.f-settings-sample {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.f-settings-sample b {
+  color: var(--olive);
+}
+
+.f-settings-sample-found {
+  background: var(--olive-wash);
+  border: 1px solid color-mix(in srgb, var(--olive) 45%, var(--line));
+  box-shadow: inset 4px 0 0 var(--olive);
+}
+
+.f-settings-sample-missed {
+  background: var(--surface);
+  border: 1px dashed var(--stone-deep);
+  color: var(--muted);
+}
+
+.f-settings-sample-missed b {
+  color: var(--muted);
+}
+
+.f-settings-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.f-settings-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 4px 10px 6px 12px;
+  background: var(--ostrakon-pale);
+  color: var(--ostrakon);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.f-settings-strikes {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.f-settings-strike {
+  width: 20px;
+  height: 17px;
+  background: var(--ostrakon-pale);
+  clip-path: polygon(
+    8% 18%,
+    46% 0,
+    92% 12%,
+    100% 58%,
+    74% 100%,
+    22% 92%,
+    0 60%
+  );
+}
+
+.f-settings-strike.is-used {
+  background: var(--ostrakon);
+}
+
+.f-settings-emoji {
+  margin-inline-start: auto;
+  letter-spacing: 2px;
+  font-size: 1rem;
+}
+
+.f-settings-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 360px) {
+  .f-settings-seg-icon {
+    display: none;
+  }
+  .f-settings-emoji {
+    margin-inline-start: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .f-settings-seg-opt:has(.f-settings-seg-input:checked) {
+    outline: 2px solid Highlight;
+  }
+  .f-settings-switch-track {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .f-settings-switch-track::after {
+    background: CanvasText;
+  }
+  .f-settings-switch-input:checked + .f-settings-switch-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

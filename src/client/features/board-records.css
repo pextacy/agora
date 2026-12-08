@@ -1,0 +1,83 @@
+/* Feature "board-records": "Board records" hub panel. */
+.f-board-records-intro {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.f-board-records-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .f-board-records-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.f-board-records-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.f-board-records-card.is-fresh {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+
+.f-board-records-card.is-empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.f-board-records-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.f-board-records-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.f-board-records-new {
+  margin-left: auto;
+  background: var(--olive);
+  color: var(--terra-ink);
+}
+
+.f-board-records-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-board-records-prompt,
+.f-board-records-top {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.f-board-records-top {
+  font-weight: 600;
+}
+
+.f-board-records-blurb,
+.f-board-records-empty,
+.f-board-records-meta {
+  margin: 0;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,113 @@
+/* Feature "first-finders": "First to find" card under the results and its hub modal. */
+.f-first-finders[hidden] {
+  display: none;
+}
+.f-first-finders-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-first-finders-head .card-title {
+  margin: 0;
+}
+.f-first-finders-badge {
+  background: var(--olive-wash);
+  color: var(--olive);
+  font-variant-numeric: tabular-nums;
+}
+.f-first-finders-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-first-finders-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-first-finders-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-first-finders-row.is-you {
+  background: var(--olive-wash);
+  border-color: var(--olive);
+}
+.f-first-finders-row.is-open {
+  background: transparent;
+  border-style: dashed;
+}
+.f-first-finders-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.2em;
+}
+.f-first-finders-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.f-first-finders-label {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-first-finders-who {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.f-first-finders-who.muted {
+  color: var(--muted);
+}
+.f-first-finders-you {
+  color: var(--olive);
+}
+.f-first-finders-time {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-first-finders-actions {
+  justify-content: flex-end;
+}
+.f-first-finders-refresh {
+  min-height: var(--tap);
+}
+.f-first-finders-refresh[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.f-first-finders-fresh {
+  animation: f-first-finders-glow 1.2s var(--ease-out) 1;
+}
+@keyframes f-first-finders-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--olive);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-first-finders-fresh {
+    animation: none;
+  }
+}
+@media (max-width: 400px) {
+  .f-first-finders-row {
+    padding: 8px;
+    gap: 4px 8px;
+  }
+}

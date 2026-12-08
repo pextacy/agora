@@ -1,0 +1,122 @@
+/* Menu: grouped lists, one row per entry. */
+.f-hub {
+  gap: 16px;
+}
+.f-hub-search-input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* prevents iOS zoom */
+}
+.f-hub-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+.f-hub-groups {
+  display: grid;
+  gap: 18px;
+}
+.f-hub-group {
+  display: grid;
+  gap: 6px;
+}
+.f-hub-head {
+  margin: 0;
+  padding-left: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.f-hub-grid {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.f-hub-cell {
+  position: relative;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.f-hub-cell:first-child {
+  border-top: 0;
+}
+.f-hub-tile {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  min-height: 48px;
+  padding: 9px 48px 9px 12px;
+  border: 0;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.f-hub-tile:hover {
+  background: var(--surface-2);
+}
+.f-hub-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.f-hub-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.f-hub-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.f-hub-badge {
+  position: absolute;
+  top: 50%;
+  right: 44px;
+  transform: translateY(-50%);
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+.f-hub-pin {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--line-strong);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.f-hub-pin.is-pinned {
+  color: var(--accent);
+}
+.f-hub-pin:hover {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.f-hub-pin:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.f-hub-empty {
+  margin: 0;
+}

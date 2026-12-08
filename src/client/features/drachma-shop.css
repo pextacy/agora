@@ -1,0 +1,365 @@
+/* Feature "drachma-shop": board skins (data-drachma-shop-skin on <html>), the shop panel and
+   the "drachmas earned" results card. Skins only restyle the hidden plaques' face and the
+   revealed plaques' accent bar; high contrast mode always wins (skins step aside). */
+
+/* ---------- Skin palettes (board + shop swatches) ---------- */
+
+:root[data-drachma-shop-skin='marble'] .board,
+.f-drachma-shop-swatch[data-skin='marble'] {
+  --f-drachma-shop-face:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.7), transparent 45%),
+    linear-gradient(
+      118deg,
+      transparent 30%,
+      rgba(110, 112, 120, 0.22) 31%,
+      transparent 33.5%
+    ),
+    linear-gradient(
+      62deg,
+      transparent 64%,
+      rgba(110, 112, 120, 0.16) 65%,
+      transparent 66.5%
+    ),
+    #f4f2ee;
+  --f-drachma-shop-edge: #bdb9b2;
+  --f-drachma-shop-inset: #fbfaf8;
+  --f-drachma-shop-num: #4b4a48;
+  --f-drachma-shop-num-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  --f-drachma-shop-accent: #7d7a74;
+}
+
+:root[data-drachma-shop-skin='papyrus'] .board,
+.f-drachma-shop-swatch[data-skin='papyrus'] {
+  --f-drachma-shop-face:
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 104, 40, 0.09) 0 2px,
+      transparent 2px 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(140, 104, 40, 0.07) 0 2px,
+      transparent 2px 9px
+    ),
+    #ead9a8;
+  --f-drachma-shop-edge: #b8975a;
+  --f-drachma-shop-inset: #f1e4bd;
+  --f-drachma-shop-num: #5a3f14;
+  --f-drachma-shop-num-shadow: 0 1px 0 rgba(255, 248, 225, 0.7);
+  --f-drachma-shop-accent: #9a6b22;
+}
+
+:root[data-drachma-shop-skin='olive'] .board,
+.f-drachma-shop-swatch[data-skin='olive'] {
+  --f-drachma-shop-face:
+    radial-gradient(
+      ellipse 9px 4px at 22% 30%,
+      rgba(214, 224, 170, 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 9px 4px at 76% 70%,
+      rgba(214, 224, 170, 0.3),
+      transparent 70%
+    ),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 50%), #5d6b2e;
+  --f-drachma-shop-edge: #3f4a1d;
+  --f-drachma-shop-inset: #6c7a39;
+  --f-drachma-shop-num: #f7f4e1;
+  --f-drachma-shop-num-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --f-drachma-shop-accent: #6f8a2c;
+}
+
+:root[data-drachma-shop-skin='night-sky'] .board,
+.f-drachma-shop-swatch[data-skin='night-sky'] {
+  --f-drachma-shop-face:
+    radial-gradient(1px 1px at 18% 28%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 72% 22%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 84% 64%, #f6e7b4 99%, transparent),
+    radial-gradient(1px 1px at 38% 78%, #fff 99%, transparent),
+    radial-gradient(
+      1px 1px at 58% 46%,
+      rgba(255, 255, 255, 0.7) 99%,
+      transparent
+    ),
+    linear-gradient(170deg, #26306a, #111634 70%);
+  --f-drachma-shop-edge: #0b0f26;
+  --f-drachma-shop-inset: #1d2552;
+  --f-drachma-shop-num: #f3e6bd;
+  --f-drachma-shop-num-shadow: 0 0 6px rgba(243, 230, 189, 0.35);
+  --f-drachma-shop-accent: #4c5bb3;
+}
+
+/* The classic swatch mirrors the game's own stone plaque. */
+.f-drachma-shop-swatch[data-skin='classic'] {
+  --f-drachma-shop-face:
+    linear-gradient(160deg, var(--glare-soft), transparent 45%), var(--stone);
+  --f-drachma-shop-edge: var(--stone-deep);
+  --f-drachma-shop-inset: color-mix(in srgb, var(--stone) 70%, var(--surface));
+  --f-drachma-shop-num: color-mix(
+    in srgb,
+    var(--stone-deep) 20%,
+    var(--ink-soft)
+  );
+  --f-drachma-shop-num-shadow:
+    0 1px 0 var(--carve-light), 0 -1px 0 var(--carve-dark);
+}
+
+/* Dark theme: soften the two light skins so they do not glare. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-drachma-shop-skin='marble'] .board {
+    --f-drachma-shop-inset: #dedbd5;
+  }
+  :root:not([data-theme='light'])[data-drachma-shop-skin='papyrus'] .board {
+    --f-drachma-shop-inset: #dccb98;
+  }
+}
+:root[data-theme='dark'][data-drachma-shop-skin='marble'] .board {
+  --f-drachma-shop-inset: #dedbd5;
+}
+:root[data-theme='dark'][data-drachma-shop-skin='papyrus'] .board {
+  --f-drachma-shop-inset: #dccb98;
+}
+
+/* ---------- Applying a skin to the board ---------- */
+
+:root[data-drachma-shop-skin]:not([data-contrast='high']) .board .tile-front {
+  background: var(--f-drachma-shop-face, var(--stone));
+  border-color: var(--f-drachma-shop-edge, var(--stone-deep));
+  box-shadow:
+    inset 0 0 0 4px var(--f-drachma-shop-inset, var(--stone)),
+    inset 0 0 0 5px var(--f-drachma-shop-edge, var(--stone-deep)),
+    0 2px 0 var(--f-drachma-shop-edge, var(--stone-deep));
+}
+
+:root[data-drachma-shop-skin]:not([data-contrast='high'])
+  .board
+  .tile-front
+  :is(.tile-rank, .tile-label) {
+  color: var(--f-drachma-shop-num, var(--ink-soft));
+  text-shadow: var(--f-drachma-shop-num-shadow, none);
+}
+
+:root[data-drachma-shop-skin]:not([data-contrast='high'])
+  .board
+  .tile:not(.is-missed)
+  .tile-back {
+  box-shadow:
+    inset 4px 0 0 var(--f-drachma-shop-accent, var(--olive)),
+    0 2px 0 var(--stone-deep);
+}
+
+/* ---------- Shop panel ---------- */
+
+.f-drachma-shop-panel {
+  gap: 14px;
+}
+
+.f-drachma-shop-balance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--bronze) 40%, var(--line));
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.f-drachma-shop-coin {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3b2a08;
+  background: radial-gradient(circle at 35% 30%, #f3dc9a, #c8a14a 70%);
+  border: 1px solid #8a6a2c;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.f-drachma-shop-amount {
+  font-size: 0.98rem;
+}
+
+.f-drachma-shop-amount strong {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-drachma-shop-help {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.f-drachma-shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.f-drachma-shop-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'swatch info'
+    'swatch act';
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (min-width: 480px) {
+  .f-drachma-shop-item {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'swatch info act';
+  }
+}
+
+.f-drachma-shop-item.is-equipped {
+  border-color: color-mix(in srgb, var(--olive) 55%, var(--line));
+  background: var(--olive-wash);
+}
+
+.f-drachma-shop-swatch {
+  grid-area: swatch;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.f-drachma-shop-swatch-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 40px;
+  border-radius: 6px;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--f-drachma-shop-face, var(--stone));
+  border: 1px solid var(--f-drachma-shop-edge, var(--stone-deep));
+  box-shadow: inset 0 0 0 2px var(--f-drachma-shop-inset, var(--stone));
+  color: var(--f-drachma-shop-num, var(--ink-soft));
+  text-shadow: var(--f-drachma-shop-num-shadow, none);
+}
+
+.f-drachma-shop-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.f-drachma-shop-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.f-drachma-shop-blurb {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.f-drachma-shop-act,
+.f-drachma-shop-equipped {
+  grid-area: act;
+  justify-self: start;
+}
+
+@media (min-width: 480px) {
+  .f-drachma-shop-act,
+  .f-drachma-shop-equipped {
+    justify-self: end;
+  }
+}
+
+.f-drachma-shop-act {
+  min-height: var(--tap);
+  padding: 8px 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-drachma-shop-act[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.f-drachma-shop-equipped {
+  background: var(--olive-wash);
+  color: var(--olive);
+  border-color: color-mix(in srgb, var(--olive) 40%, transparent);
+}
+
+/* ---------- Results card ---------- */
+
+.f-drachma-shop-card[hidden] {
+  display: none;
+}
+
+.f-drachma-shop-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.f-drachma-shop-head .card-title {
+  margin: 0;
+}
+
+.f-drachma-shop-purse {
+  font-variant-numeric: tabular-nums;
+  color: var(--bronze);
+}
+
+.f-drachma-shop-open {
+  flex: 1 1 160px;
+}
+
+.f-drachma-shop-fresh {
+  animation: f-drachma-shop-glint 0.9s var(--ease-out) both;
+}
+
+@keyframes f-drachma-shop-glint {
+  0% {
+    transform: translateY(6px);
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--bronze) 50%, transparent),
+      var(--shadow);
+  }
+  60% {
+    transform: none;
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--bronze) 0%, transparent),
+      var(--shadow);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .f-drachma-shop-fresh {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-drachma-shop-fresh {
+  animation: none;
+}

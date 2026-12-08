@@ -1,0 +1,81 @@
+/* Feature "holiday-prompts": special day chip under the ask card + "Special days" panel. */
+.f-holiday-prompts-chip-box[hidden] {
+  display: none;
+}
+
+.f-holiday-prompts-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: var(--tap);
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--bronze) 40%, transparent);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.f-holiday-prompts-chip:hover {
+  border-color: var(--bronze);
+}
+
+.f-holiday-prompts-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.f-holiday-prompts-chip strong {
+  color: var(--bronze);
+}
+
+.f-holiday-prompts-intro {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.f-holiday-prompts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.f-holiday-prompts-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.f-holiday-prompts-row.is-today {
+  border-color: var(--bronze);
+  background: var(--terra-wash);
+}
+
+.f-holiday-prompts-emoji {
+  grid-row: span 2;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.f-holiday-prompts-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.f-holiday-prompts-date {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}

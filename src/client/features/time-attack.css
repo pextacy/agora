@@ -1,0 +1,275 @@
+/* Feature "time-attack": 60-second practice runs on past boards (hub panel). */
+.f-time-attack {
+  display: grid;
+  gap: 12px;
+  color: var(--ink);
+}
+.f-time-attack-note {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.f-time-attack-empty {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.f-time-attack-start {
+  align-self: flex-start;
+}
+.f-time-attack-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+/* ---------- bests ---------- */
+.f-time-attack-best-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-time-attack-best {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-time-attack-best-text {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+.f-time-attack-best-prompt {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-time-attack-retry {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+}
+
+/* ---------- playing ---------- */
+.f-time-attack-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.f-time-attack-clock {
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink);
+}
+.f-time-attack-clock.is-low {
+  color: var(--ostrakon);
+}
+.f-time-attack-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.f-time-attack-pb {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.f-time-attack-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-time-attack-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--terra);
+  transform-origin: left center;
+  transition: transform 0.2s linear;
+}
+.f-time-attack-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.f-time-attack-form .btn {
+  flex: 0 0 auto;
+}
+.f-time-attack-misses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.f-time-attack-miss {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ostrakon-pale);
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-decoration: line-through;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.f-time-attack-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-time-attack-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.f-time-attack-tile.is-found {
+  background: var(--olive-wash);
+  border-color: color-mix(in srgb, var(--olive) 40%, transparent);
+}
+.f-time-attack-tile.is-missed {
+  color: var(--ink-soft);
+  border-style: dashed;
+}
+.f-time-attack-rank {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--bronze);
+  min-width: 1.8em;
+  font-variant-numeric: tabular-nums;
+}
+/* Bronze is under 4.5:1 on the olive wash: found rows use the soft ink instead. */
+.f-time-attack-tile.is-found .f-time-attack-rank {
+  color: var(--ink-soft);
+}
+.f-time-attack-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.f-time-attack-share {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.f-time-attack-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-time-attack-actions .btn {
+  flex: 1 1 140px;
+}
+
+/* ---------- results ---------- */
+.f-time-attack-final {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.f-time-attack-final-score {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--terra);
+  margin-inline-end: 4px;
+}
+.f-time-attack-newbest {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- motion ---------- */
+.f-time-attack-pop {
+  animation: f-time-attack-pop 360ms var(--ease-out) both;
+}
+.f-time-attack-hit {
+  animation: f-time-attack-glow 420ms var(--ease-out);
+}
+.f-time-attack-wrong {
+  animation: f-time-attack-nudge 300ms ease-in-out;
+}
+@keyframes f-time-attack-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes f-time-attack-glow {
+  from {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--olive) 45%, transparent);
+  }
+}
+@keyframes f-time-attack-nudge {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+[data-motion='reduced'] .f-time-attack-bar-fill,
+[data-motion='reduced'] .f-time-attack-pop,
+[data-motion='reduced'] .f-time-attack-hit,
+[data-motion='reduced'] .f-time-attack-wrong {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-time-attack-bar-fill,
+  html:not([data-motion='full']) .f-time-attack-pop,
+  html:not([data-motion='full']) .f-time-attack-hit,
+  html:not([data-motion='full']) .f-time-attack-wrong {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .f-time-attack-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .f-time-attack-clock {
+    font-size: 1.45rem;
+  }
+  .f-time-attack-best {
+    flex-wrap: wrap;
+  }
+}
+@media (forced-colors: active) {
+  .f-time-attack-bar-fill {
+    background: Highlight;
+  }
+  .f-time-attack-tile.is-found {
+    border: 2px solid CanvasText;
+  }
+}

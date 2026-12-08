@@ -1,0 +1,232 @@
+/* Feature "xp-levels": rank card under the results and the "Ranks" ladder panel. */
+.f-xp-levels[hidden] {
+  display: none;
+}
+.f-xp-levels-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-xp-levels-rank {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+}
+.f-xp-levels-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.f-xp-levels-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-xp-levels-rank .f-xp-levels-name {
+  font-size: 1.15rem;
+}
+.f-xp-levels-lvl {
+  font-size: 0.85rem;
+}
+.f-xp-levels-gain {
+  background: var(--olive-wash);
+  color: var(--olive);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-xp-levels-bar {
+  display: block;
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.f-xp-levels-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--bronze), var(--terra));
+  transition: width 700ms var(--ease-out);
+}
+.f-xp-levels-next,
+.f-xp-levels-help {
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-xp-levels-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.f-xp-levels-part {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+.f-xp-levels-num {
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f-xp-levels-promo {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--terra);
+}
+.f-xp-levels-btn {
+  min-height: var(--tap);
+  align-self: flex-start;
+}
+.f-xp-levels-up {
+  animation: f-xp-levels-glow 1200ms var(--ease-out) both;
+}
+@keyframes f-xp-levels-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--bronze);
+  }
+  40% {
+    box-shadow: 0 0 0 4px var(--bronze);
+  }
+  100% {
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Ladder panel */
+.f-xp-levels-summary {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.f-xp-levels-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  justify-content: start;
+  gap: 0 18px;
+  margin: 0;
+}
+.f-xp-levels-stats dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.f-xp-levels-stats dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.f-xp-levels-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.f-xp-levels-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-xp-levels-step:not(.is-reached) {
+  opacity: 0.72;
+}
+.f-xp-levels-step.is-reached {
+  background: var(--olive-wash);
+}
+.f-xp-levels-step.is-current {
+  border-color: var(--terra);
+  box-shadow: inset 3px 0 0 var(--terra);
+  opacity: 1;
+}
+.f-xp-levels-step-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.f-xp-levels-blurb {
+  font-size: 0.82rem;
+}
+.f-xp-levels-sub {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+.f-xp-levels-rules {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.f-xp-levels-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-motion='reduced'] .f-xp-levels-fill {
+  transition: none;
+}
+[data-motion='reduced'] .f-xp-levels-up {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-xp-levels-fill {
+    transition: none;
+  }
+  html:not([data-motion='full']) .f-xp-levels-up {
+    animation: none;
+  }
+}
+@media (max-width: 360px) {
+  .f-xp-levels-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 10px;
+  }
+  .f-xp-levels-step {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .f-xp-levels-btn {
+    align-self: stretch;
+  }
+}
+@media (forced-colors: active) {
+  .f-xp-levels-bar {
+    border-color: CanvasText;
+  }
+  .f-xp-levels-fill {
+    background: Highlight;
+  }
+  .f-xp-levels-step.is-current {
+    border: 2px solid Highlight;
+  }
+}

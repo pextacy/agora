@@ -1,0 +1,125 @@
+/* Feature "blitz": call past answers on or off the board against the clock (hub panel). */
+.f-blitz-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.f-blitz-clock {
+  font-family: var(--mono);
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.f-blitz-clock.is-low {
+  color: var(--ostrakon);
+}
+.f-blitz-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-blitz-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.f-blitz-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--terra);
+  transform-origin: left center;
+  transition: transform 200ms linear;
+}
+.f-blitz-prompt,
+.f-blitz-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.f-blitz-card {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.f-blitz-card.is-right {
+  animation: f-blitz-right 360ms var(--ease-out, ease-out);
+}
+.f-blitz-card.is-wrong {
+  animation: f-blitz-wrong 360ms var(--ease-out, ease-out);
+}
+@keyframes f-blitz-right {
+  from {
+    border-color: var(--olive);
+    background: var(--olive-wash);
+  }
+}
+@keyframes f-blitz-wrong {
+  from {
+    border-color: var(--ostrakon);
+    background: var(--ostrakon-pale);
+  }
+}
+.f-blitz-calls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.f-blitz-calls .btn {
+  min-height: 52px;
+}
+.f-blitz-hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.f-blitz-final {
+  margin: 0;
+  font-weight: 700;
+}
+.f-blitz-best {
+  margin: 0;
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-blitz-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-blitz-tile {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.f-blitz-share {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-blitz-bar-fill {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .f-blitz-bar-fill {
+  transition: none;
+}

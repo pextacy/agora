@@ -1,0 +1,95 @@
+/* Feature "survival": past boards in a row with three shared strikes (hub panel). */
+.f-survival-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f-survival-strikes {
+  color: var(--ostrakon);
+  letter-spacing: 4px;
+  font-size: 1.1rem;
+}
+.f-survival-prompt,
+.f-survival-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.f-survival-form {
+  display: flex;
+  gap: 8px;
+}
+.f-survival-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.f-survival-feedback {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.f-survival-feedback[data-kind='hit'],
+.f-survival-feedback[data-kind='clear'] {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-survival-feedback[data-kind='miss'] {
+  color: var(--ostrakon);
+}
+.f-survival-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-survival-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+.f-survival-tile.is-found {
+  border-color: var(--olive);
+  background: var(--olive-wash);
+}
+.f-survival-tile.is-missed {
+  opacity: 0.75;
+  border-style: dashed;
+}
+.f-survival-rank {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-survival-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.f-survival-share {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.f-survival-final {
+  margin: 0;
+  font-weight: 700;
+}
+.f-survival-best {
+  margin: 0;
+  color: var(--olive);
+  font-weight: 700;
+}

@@ -1,0 +1,212 @@
+/* Inline splash (public/splash.html, src/client/splash.ts): mini-board pips, countdown,
+   quick answer. Everything must fit the "tall" post height without inner scrolling. */
+
+.f-splash-body {
+  gap: 10px;
+}
+
+.f-splash-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.f-splash-has-form .f-splash-prompt {
+  font-size: clamp(1.15rem, 5vw, 1.55rem);
+}
+
+/* ---------- Mini-board pips ---------- */
+
+.f-splash-board-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.f-splash-pips {
+  --f-splash-n: 8;
+  --f-splash-cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--f-splash-cols), minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 420px) {
+  .f-splash-pips {
+    grid-template-columns: repeat(var(--f-splash-n), minmax(0, 1fr));
+  }
+}
+
+.f-splash-pip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 30px;
+  margin: 0;
+  padding: 0 7px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.f-splash-pip.skeleton {
+  height: 30px;
+  margin: 0;
+  border-color: transparent;
+}
+
+.f-splash-pip-rank {
+  font-variant-numeric: tabular-nums;
+}
+
+.f-splash-pip-mark {
+  font-size: 0.85rem;
+}
+
+.f-splash-pip.is-found {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.f-splash-pip.is-missed {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.f-splash-pip.is-entering {
+  animation: f-splash-pip-in 0.36s var(--ease-out) both;
+  animation-delay: calc(var(--f-splash-i, 0) * 45ms);
+}
+
+@keyframes f-splash-pip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}
+
+.f-splash-note {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-splash-skel-note {
+  width: 55%;
+}
+
+.f-splash-skel-status {
+  width: 120px;
+}
+
+/* ---------- Quick answer ---------- */
+
+.f-splash-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.f-splash-answer-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.f-splash-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.f-splash-submit {
+  flex: 0 0 auto;
+}
+
+.f-splash-answer-msg {
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.f-splash-answer-msg:empty {
+  min-height: 0;
+}
+
+.f-splash-answer-msg.is-error {
+  color: var(--ostrakon);
+}
+
+.f-splash-answered {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.f-splash-answered:focus {
+  outline: none;
+}
+
+.f-splash-answered:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+
+.f-splash-countdown {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f-splash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.f-splash-today {
+  min-height: 50px;
+}
+
+@media (max-width: 359px) {
+  .f-splash-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .f-splash-answer-row .btn {
+    padding: 10px 12px;
+  }
+}
+
+/* Short inline heights: drop the eyebrow before anything important gets clipped. */
+@media (max-height: 460px) {
+  .page-splash .splash-eyebrow {
+    display: none;
+  }
+}
+
+:root[data-contrast='high'] .f-splash-pip.is-hidden {
+  border-width: 1.5px;
+}

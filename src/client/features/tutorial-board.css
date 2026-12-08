@@ -1,0 +1,247 @@
+/* Feature "tutorial-board": first-timer offer card (header slot) and the practice board modal
+   with guided callouts. Own classes only, so the real board's styles and selectors are never hit. */
+
+/* ------------------------------------------------------------ offer card */
+.f-tutorial-board-offer[hidden] {
+  display: none;
+}
+.f-tutorial-board-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--olive);
+  background: var(--surface);
+  color: var(--ink);
+}
+.f-tutorial-board-offer-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+.f-tutorial-board-offer-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-tutorial-board-offer-actions .btn {
+  min-height: var(--tap);
+}
+
+/* ------------------------------------------------------------ practice modal */
+.f-tutorial-board {
+  gap: 12px;
+}
+.f-tutorial-board-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-tutorial-board-q {
+  min-width: 0;
+}
+.f-tutorial-board-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.f-tutorial-board-prompt {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.f-tutorial-board-score {
+  flex: none;
+  background: var(--olive-wash);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.f-tutorial-board-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  border-radius: var(--r);
+}
+.f-tutorial-board-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--stone-deep);
+  background: var(--stone);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 var(--carve-light),
+    inset 0 -2px 0 var(--carve-dark);
+}
+.f-tutorial-board-tile.is-found {
+  background: var(--olive-wash);
+  border-color: var(--olive);
+}
+.f-tutorial-board-tile.is-missed {
+  background: var(--surface);
+  border-style: dashed;
+}
+.f-tutorial-board-rank {
+  flex: none;
+  min-width: 1.4em;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.f-tutorial-board-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.f-tutorial-board-share {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--olive);
+}
+.f-tutorial-board-tile.is-hidden .f-tutorial-board-label {
+  color: var(--muted);
+}
+.f-tutorial-board-tile.is-missed .f-tutorial-board-label,
+.f-tutorial-board-tile.is-missed .f-tutorial-board-share {
+  color: var(--muted);
+}
+.f-tutorial-board-fresh {
+  animation: f-tutorial-board-flip 480ms var(--ease-out) both;
+}
+@keyframes f-tutorial-board-flip {
+  from {
+    transform: rotateX(90deg);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.f-tutorial-board-strikes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.f-tutorial-board-misses {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.f-tutorial-board-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  border-radius: var(--r);
+}
+.f-tutorial-board-form[hidden] {
+  display: none;
+}
+.f-tutorial-board-go {
+  min-height: var(--tap);
+  flex: none;
+}
+
+.f-tutorial-board-end[hidden] {
+  display: none;
+}
+.f-tutorial-board-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-tutorial-board-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 140px;
+}
+
+/* ------------------------------------------------------------ guided callout */
+.f-tutorial-board-callout {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bronze);
+  background: var(--terra-wash);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.f-tutorial-board-callout-title {
+  color: var(--ink);
+}
+/* Arrow pointing down at the highlighted part (not for the end-of-game summary). */
+.f-tutorial-board-callout:not([data-target='score'])::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--terra-wash);
+  border-right: 1px solid var(--bronze);
+  border-bottom: 1px solid var(--bronze);
+  transform: rotate(45deg);
+}
+.f-tutorial-board-next {
+  display: flex;
+  margin-top: 8px;
+  min-height: var(--tap);
+}
+.f-tutorial-board-target {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+.f-tutorial-board-end.f-tutorial-board-target {
+  outline: none;
+}
+
+/* ------------------------------------------------------------ motion, sizes, contrast */
+[data-motion='reduced'] .f-tutorial-board-fresh {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-tutorial-board-fresh {
+    animation: none;
+  }
+}
+@media (max-width: 360px) {
+  .f-tutorial-board-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .f-tutorial-board-prompt {
+    font-size: 1.1rem;
+  }
+  .f-tutorial-board-offer-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+@media (forced-colors: active) {
+  .f-tutorial-board-callout,
+  .f-tutorial-board-tile {
+    border: 1px solid CanvasText;
+  }
+  .f-tutorial-board-target {
+    outline-color: Highlight;
+  }
+  .f-tutorial-board-callout::after {
+    display: none;
+  }
+}

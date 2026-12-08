@@ -1,0 +1,11 @@
+{
+  // Only build references.
+  "files": [],
+  "references": [
+    {"path": "./src/shared/"},
+    {"path": "./src/cluster/"},
+    {"path": "./src/client/"},
+    {"path": "./src/server/"},
+    {"path": "./test/"}
+  ]
+}

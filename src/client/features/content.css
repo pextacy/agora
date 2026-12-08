@@ -1,0 +1,162 @@
+/* Feature "content": theme chip under the ask card + "Themes" modal. */
+.f-content-box[hidden] {
+  display: none;
+}
+
+.f-content-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: var(--tap);
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--olive) 35%, transparent);
+  border-radius: 999px;
+  background: var(--olive-wash);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.f-content-chip:hover {
+  border-color: var(--olive);
+}
+
+.f-content-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.f-content-lead {
+  color: var(--ink-soft);
+}
+
+.f-content-chip strong {
+  color: var(--olive);
+}
+
+.f-content-modal,
+.f-content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+}
+
+.f-content-loading {
+  margin: auto;
+}
+
+.f-content-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--terra-ink);
+}
+
+.f-content-error .btn {
+  min-height: var(--tap);
+}
+
+.f-content-intro,
+.f-content-blurb {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.f-content-h {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.f-content-recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-content-recent-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.f-content-recent-theme {
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.f-content-recent-label {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.f-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f-content-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.f-content-item.is-current {
+  border-color: var(--olive);
+  border-left-width: 4px;
+  background: var(--olive-wash);
+}
+
+.f-content-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.f-content-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.f-content-count {
+  font-size: 0.8rem;
+}
+
+.f-content-today {
+  min-height: 0;
+  padding: 1px 8px;
+  color: var(--olive);
+}

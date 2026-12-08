@@ -1,0 +1,132 @@
+/* Feature "bookmarks": results-card toggle and the hub list of bookmarked boards. */
+.f-bookmarks-card[hidden] {
+  display: none;
+}
+.f-bookmarks-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.f-bookmarks-copy {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.f-bookmarks-copy .card-title {
+  margin: 0;
+}
+.f-bookmarks-note {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+.f-bookmarks-toggle {
+  flex: 0 1 auto;
+  min-height: var(--tap);
+}
+.f-bookmarks-toggle[aria-disabled='true'] {
+  opacity: 0.75;
+  cursor: progress;
+}
+.f-bookmarks-pop {
+  animation: f-bookmarks-pop 0.32s var(--ease-out);
+}
+@keyframes f-bookmarks-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.f-bookmarks-summary {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-bookmarks-summary:focus {
+  outline: none;
+}
+.f-bookmarks-summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-bookmarks-error {
+  margin: 0;
+  color: var(--ostrakon);
+}
+.f-bookmarks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-bookmarks-item {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.f-bookmarks-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.f-bookmarks-here {
+  background: var(--terra-wash);
+  color: var(--terra);
+}
+.f-bookmarks-prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-bookmarks-score {
+  margin: 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.f-bookmarks-pts {
+  color: var(--olive);
+  font-weight: 700;
+}
+.f-bookmarks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.f-bookmarks-actions .btn {
+  min-height: var(--tap);
+  padding: 8px 14px;
+  flex: 0 1 auto;
+}
+.f-bookmarks-remove[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@media (max-width: 400px) {
+  .f-bookmarks-toggle,
+  .f-bookmarks-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-bookmarks-pop {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .f-bookmarks-pop {
+  animation: none;
+}

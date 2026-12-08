@@ -1,0 +1,147 @@
+/* Feature "bonus-round": results card with a past board's prompt and one shot at its #1 answer. */
+.f-bonus-round[hidden] {
+  display: none;
+}
+.f-bonus-round-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f-bonus-round-head .card-title {
+  margin: 0;
+}
+.f-bonus-round-badges {
+  background: var(--olive-wash);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-bonus-round-prompt {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bronze);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-bonus-round-from {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.f-bonus-round-q {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.f-bonus-round-form {
+  gap: 6px;
+}
+.f-bonus-round-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.f-bonus-round-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f-bonus-round-input {
+  flex: 1 1 180px;
+}
+.f-bonus-round-submit {
+  min-height: var(--tap);
+  flex: 0 1 auto;
+}
+.f-bonus-round-note,
+.f-bonus-round-record {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.f-bonus-round-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+.f-bonus-round-result:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-bonus-round-result.is-correct {
+  background: var(--olive-wash);
+}
+.f-bonus-round-result.is-miss {
+  background: var(--terra-wash);
+}
+.f-bonus-round-mark {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.f-bonus-round-result.is-miss .f-bonus-round-mark {
+  color: var(--terra);
+  font-weight: 700;
+}
+.f-bonus-round-verdict {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-bonus-round-pop {
+  animation: f-bonus-round-pop 0.45s var(--ease-out);
+}
+@keyframes f-bonus-round-pop {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-bonus-round-pop {
+    animation: none;
+  }
+}
+.f-bonus-round-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.f-bonus-round-stat {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  text-align: center;
+}
+.f-bonus-round-stat dt {
+  font-size: 0.8rem;
+}
+.f-bonus-round-stat dd {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.f-bonus-round-status {
+  margin: 0;
+}
+@media (max-width: 400px) {
+  .f-bonus-round-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .f-bonus-round-submit {
+    flex: 1 1 100%;
+  }
+}

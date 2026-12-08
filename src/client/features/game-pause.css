@@ -1,0 +1,49 @@
+/* Feature "game-pause": player banner while paused, and the moderators' pause panel. */
+.f-game-pause {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 var(--gap);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bronze);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-game-pause[hidden] {
+  display: none;
+}
+.f-game-pause-text {
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.f-game-pause-panel {
+  display: grid;
+  gap: var(--gap);
+}
+.f-game-pause-panel p {
+  margin: 0;
+}
+.f-game-pause-state {
+  font-weight: 700;
+}
+.f-game-pause-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.f-game-pause-days {
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.f-game-pause-panel .btn {
+  min-height: var(--tap);
+}

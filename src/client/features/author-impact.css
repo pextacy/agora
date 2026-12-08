@@ -1,0 +1,19 @@
+/* Feature "author-impact": how many players found the tile your answer built. */
+.f-author-impact[hidden] {
+  display: none;
+}
+.f-author-impact {
+  border-left: 4px solid var(--olive);
+}
+.f-author-impact-head {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--ink);
+}
+.f-author-impact-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}

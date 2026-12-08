@@ -1,0 +1,114 @@
+/* Feature "typo-guard": inline "you already tried that" chip under the board + hub panel. */
+.f-typo-guard[hidden] {
+  display: none;
+}
+.f-typo-guard {
+  margin-bottom: var(--gap);
+}
+.f-typo-guard-chip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 6px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ostrakon);
+  border-left-width: 4px;
+  border-radius: var(--r-sm) var(--r) var(--r) var(--r-sm);
+  background: var(--ostrakon-pale);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  animation: f-typo-guard-in 180ms var(--ease-out);
+}
+.f-typo-guard-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.f-typo-guard-text strong {
+  color: var(--ostrakon);
+}
+.f-typo-guard-hint {
+  font-size: 0.85rem;
+}
+.f-typo-guard-actions {
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+.f-typo-guard-actions .btn {
+  min-height: var(--tap);
+  flex: 1 1 130px;
+}
+@keyframes f-typo-guard-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-motion='reduced'] .f-typo-guard-chip {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .f-typo-guard-chip {
+    animation: none;
+  }
+}
+:root[data-contrast='high'] .f-typo-guard-chip {
+  border-width: 2px;
+  border-left-width: 6px;
+}
+
+/* Hub panel */
+.f-typo-guard-panel p {
+  margin: 0;
+}
+.f-typo-guard-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  font-weight: 600;
+  cursor: pointer;
+}
+.f-typo-guard-toggle {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--terra);
+  flex: none;
+}
+.f-typo-guard-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.f-typo-guard-live:empty {
+  display: none;
+}
+.f-typo-guard-sub {
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+.f-typo-guard-stats {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.f-typo-guard-stat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.f-typo-guard-stat dt {
+  font-weight: 600;
+}
+.f-typo-guard-stat dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
