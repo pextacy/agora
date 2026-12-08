@@ -1,5 +1,5 @@
 // Feature "ask-polish" (#46): answer streaks + answer position.
-// - onAnswerAccepted: numbers each accepted answer per day ("You were the 58th citizen to answer")
+// - onAnswerAccepted: numbers each accepted answer per day ("You were the 58th player to answer")
 //   and tracks consecutive days answered per player.
 // - StateRsp.extras['ask-polish'] and GET api/f/ask-polish/me expose the player's record for the
 //   viewed post's day (the client re-fetches after answering because AnswerRsp has no extras).

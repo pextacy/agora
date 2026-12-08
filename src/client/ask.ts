@@ -77,7 +77,7 @@ function updateMeta(): void {
           'p',
           {class: 'f-ask-polish-position'},
           h('span', {
-            text: `You were the ${ordinal(x.position)} citizen to answer ${when}${early}`,
+            text: `You were the ${ordinal(x.position)} player to answer ${when}${early}`,
           }),
         ),
       )

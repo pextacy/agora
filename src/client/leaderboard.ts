@@ -365,9 +365,7 @@ function renderAggregatePanel(panel: HTMLElement, scope: 'week' | 'all'): void {
     } else {
       panel.append(
         loadingRow(
-          scope === 'week'
-            ? 'Loading this week…'
-            : 'Loading the hall of citizens…',
+          scope === 'week' ? 'Loading this week…' : 'Loading the leaderboard…',
         ),
       )
     }

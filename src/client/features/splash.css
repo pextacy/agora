@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: auto;
+  margin-top: 6px;
 }
 
 .f-splash-pips {
